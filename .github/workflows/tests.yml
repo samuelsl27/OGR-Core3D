@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Samuel Sáez López
 #
-# There is no code yet: these jobs only say whether GitHub's machines start. Specification 001
-# replaces them with the real tests, on one Python version.
+# All the tests with every change, prepared with the orders of AGENTS.md. On a Mac
+# only for a version, or by hand. With a version, also its packages, left here to be
+# downloaded: nothing is published from this file.
 name: tests
 
 on:
@@ -14,23 +16,118 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  RUST: "1.99.1"
+  PYTHONUTF8: "1"
+  PYTHONUNBUFFERED: "1"
+  # what each thread was doing, if Python itself stops
+  PYTHONFAULTHANDLER: "1"
+
+defaults:
+  run:
+    shell: bash
+
 jobs:
-  hello:
-    name: Hello (${{ matrix.os }})
+  tests:
+    name: Tests (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 5
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest]
+        # ubuntu-22.04 is the oldest Linux that is promised. GitHub takes it away on
+        # 17 April 2027: https://github.com/actions/runner-images/issues/14254
+        os: ${{ fromJSON((github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v'))
+          && '["windows-latest", "ubuntu-22.04", "macos-15"]' || '["windows-latest", "ubuntu-22.04"]') }}
     steps:
-      - run: echo "Hello from ${{ runner.os }}"
+      - uses: actions/checkout@v7
+        with:
+          # the whole history, with its tags: there are tests that read it
+          fetch-depth: 0
 
-  hello-mac:
-    # Mac only for a release, or by hand.
-    name: Hello (macOS)
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
-    runs-on: macos-15
-    timeout-minutes: 5
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Rust
+        run: |
+          rustup toolchain install "$RUST" --profile minimal
+          rustup default "$RUST"
+
+      - name: What Qt needs from Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libegl1 libgl1 libxkbcommon-x11-0 libdbus-1-3 \
+            libxcb-icccm4 libxcb-image0 libxcb-keysyms1 \
+            libxcb-randr0 libxcb-render-util0 libxcb-shape0 \
+            libxcb-xinerama0 libxcb-cursor0
+
+      - name: A Python for this repository
+        run: |
+          python -m venv .venv
+          echo "${{ github.workspace }}/.venv/${{ runner.os == 'Windows' && 'Scripts' || 'bin' }}" >> "$GITHUB_PATH"
+
+      - name: Libraries
+        run: python -m pip install --only-deps "./core[test]" ./gui "./engine/python[test]"
+
+      - name: The engine
+        run: python -m maturin develop --release --skip-install -m engine/python/Cargo.toml
+
+      - name: Tests
+        run: python tests/_runner.py
+
+      - name: Pictures of the window, for a person to look at
+        if: runner.os == 'Linux' && !cancelled()
+        env:
+          PYTHONPATH: core:gui:engine/python:tests
+          QT_QPA_PLATFORM: xcb
+        run: |
+          sudo apt-get install -y --no-install-recommends xvfb xauth
+          xvfb-run --auto-servernum --server-args "-screen 0 1366x768x24" \
+            python tools/pictures.py _window:PROGRAM pictures
+
+      - uses: actions/upload-artifact@v7
+        if: runner.os == 'Linux' && !cancelled()
+        with:
+          name: pictures
+          path: pictures
+          if-no-files-found: error
+
+  packages:
+    name: Packages (${{ matrix.os }})
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: tests
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        # what is compiled in a new Linux may not start in an old one
+        os: [windows-latest, ubuntu-22.04]
     steps:
-      - run: echo "Hello from ${{ runner.os }}"
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Rust
+        run: |
+          rustup toolchain install "$RUST" --profile minimal
+          rustup default "$RUST"
+
+      - name: Packages
+        run: |
+          python -m pip install --only-deps "./engine/python[test]"
+          python tools/packages.py packages
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages-${{ runner.os }}
+          path: packages
+          if-no-files-found: error

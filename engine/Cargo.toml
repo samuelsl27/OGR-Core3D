@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Samuel Sáez López
+#
+# The engine: one crate for each piece. Which one may use which is in pieces.toml.
+
+[workspace]
+members = ["base", "terrain", "cli", "door", "python", "promised"]
+resolver = "2"
+
+[workspace.package]
+# The version of the whole repository. The packages of Python say the same one.
+version = "0.1.0-dev.0"
+edition = "2021"
+rust-version = "1.99"
+license = "AGPL-3.0-or-later"
+authors = ["Samuel Sáez López"]
+repository = "https://github.com/samuelsl27/OGR-Core3D"
+publish = false
+
+[workspace.dependencies]
+ogr3d-base = { path = "base" }
+ogr3d-door = { path = "door" }
+ogr3d-terrain = { path = "terrain" }
+numpy = "0.30.0"
+pyo3 = "0.30.1"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+# What is public and what is promised are the same thing.
+unreachable_pub = "deny"
+
+[profile.release]
+codegen-units = 1
+lto = "fat"

@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Samuel Sáez López
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ogr3d-core"
+description = "The core of the 3D programs of the OpenGeoRock suite, without a window"
+requires-python = "==3.14.*"
+license = "AGPL-3.0-or-later"
+authors = [{name = "Samuel Sáez López"}]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+# The runner of the tests and its leak check. No program needs it.
+test = ["ogr-core @ git+https://github.com/samuelsl27/OGR-Core@refs/tags/v0.2.39"]
+
+[tool.setuptools.dynamic]
+version = {attr = "ogr3d_core.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["ogr3d_core*"]
+
+[tool.setuptools.package-data]
+ogr3d_core = ["promised.toml", "checks/forbidden.txt"]

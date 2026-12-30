@@ -5,7 +5,8 @@ model, the files, the results and the window.
 
 [Versión en español](README.es.md)
 
-> **Status: no code yet.** The constitution is approved and the first specification comes next.
+> **Status: the skeleton, in progress.** It compiles, tests itself and opens a window. It computes
+> nothing yet.
 
 ## What it is, and what it is not
 
@@ -28,6 +29,15 @@ its own:
 
 All the computation is written in Rust; the window and the files, in Python with Qt.
 
+## How to build it
+
+[`AGENTS.md`](AGENTS.md) has the orders to prepare, compile and test it, in Spanish. It needs Python
+3.14 and Rust 1.99. It is made for Windows 11 and for 64-bit Linux with glibc 2.34 or later (Ubuntu
+22.04, Debian 12). So far it has only been tried on Windows.
+
+What a program may use is listed in [`promised.toml`](core/ogr3d_core/promised.toml), and what changes
+from one version to the next, in [`CHANGELOG.md`](CHANGELOG.md).
+
 ## Where to read
 
 The working documents are in Spanish:
@@ -42,7 +52,7 @@ The working documents are in Spanish:
 ## Licence
 
 **GNU Affero General Public License v3.0 or later** (AGPL-3.0-or-later). The full text is in
-[`LICENSE`](LICENSE).
+[`LICENSE`](LICENSE), and the works of others that it uses, in [`THIRD_PARTY.md`](THIRD_PARTY.md).
 
 - You may use it freely, **including for professional engineering work**, and bill that work
   without paying or publishing anything.

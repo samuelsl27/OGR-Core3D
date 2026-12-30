@@ -8,7 +8,7 @@ Tres estados: **decidido**, por la propietaria el 2026-12-30; **propuesto**, que
 
 | Qué | Decisión |
 |---|---|
-| Repositorios | Cinco: este, con lo común, y uno por programa. Nacen en privado. Un programa se abre cuando sirva, y el común, con el primero |
+| Repositorios | Cinco: este, con lo común, y uno por programa. Nacen en privado. El común y Slip3D se abren con el esqueleto; los demás, cuando sirvan |
 | Programas | Cuatro, que se instalan por separado, con la misma ventana y el mismo tipo de archivo por dentro |
 | Cálculo | Todo en Rust, desde el primer día |
 | Ventana y archivos | Python con Qt 6 |
@@ -41,7 +41,7 @@ Las flechas van de quien usa a lo usado. Nadie conoce a quien tiene encima. Lo v
 
 - `engine/`, `core/` o `gui/` nombran a un programa;
 - `core/` importa Qt, o algo de `gui/`;
-- una pieza del motor que no sea la puerta depende de Python;
+- una pieza del motor que no sea la puerta, o lo que las puertas comparten, depende de Python;
 - una pieza del motor usa otra que no tiene en su lista.
 
 Cada programa lleva la suya, que falla si usa a otro programa, o algo del común que no está en la lista de lo prometido.
@@ -60,6 +60,7 @@ Cada programa lleva la suya, que falla si usa a otro programa, o algo del común
 | `equations` | Matriz dispersa y cómo se resuelve | FEM3D y la filtración |
 | `seepage` | Flujo de agua, permanente y transitorio | Slip3D y FEM3D |
 | `cli` | El motor desde la línea de órdenes, sin Python | Los cuatro |
+| `door` | Lo que comparten las puertas a Python: leer las tablas que llegan y devolver los errores | Solo las puertas, la de aquí y la de cada programa |
 | `python` | La puerta | El núcleo |
 
 Los métodos viven en su programa: `equilibrium` en Slip3D, `rockfall` en MoveBlock, `runout` en Move y `elements` en FEM3D. Por eso `seepage` no depende de los elementos de FEM3D, y Slip3D calcula su agua sin cargar con él.
@@ -141,7 +142,7 @@ Una biblioteca que no esté en esta tabla no entra sin mirar antes su licencia y
 
 La versión de Python se vuelve a mirar una vez al año. Quien use un instalador no lo nota, porque lleva la suya dentro.
 
-**Mientras los repositorios estén en privado**, las máquinas de GitHub de un programa no pueden leer este: el permiso de cada trabajo solo vale para su propio repositorio ([ayuda de GitHub](https://docs.github.com/en/actions/concepts/security/github_token)). Hace falta una llave de solo lectura, o abrir el común antes.
+**Este repositorio se abre antes que los programas**, porque sus máquinas de GitHub tienen que leerlo y en privado no podrían: el permiso de cada trabajo solo vale para su propio repositorio ([ayuda de GitHub](https://docs.github.com/en/actions/concepts/security/github_token)).
 
 **Tiempos máximos.** Cada especificación de motor o de vista escribe cuánto puede tardar, con qué tamaño de modelo, con cuántos hilos y en qué equipo. El de referencia tiene 16 núcleos, 64 GB, gráfica integrada y Windows 11. Las pruebas de tiempo corren solas, sin otra cosa en marcha, y no cuentan en las máquinas de GitHub, que cambian de una vez a otra.
 

@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Samuel Sáez López
+
+[package]
+name = "ogr3d-cli"
+description = "ogr3d: the engine from the command line, without Python"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "ogr3d"
+path = "src/main.rs"
+
+[dependencies]
+ogr3d-base.workspace = true
+ogr3d-terrain.workspace = true
+
+[build-dependencies]
+ogr3d-base.workspace = true

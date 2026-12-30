@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Samuel Sáez López
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ogr3d-gui"
+description = "The window that the 3D programs of the OpenGeoRock suite share"
+requires-python = "==3.14.*"
+license = "AGPL-3.0-or-later"
+authors = [{name = "Samuel Sáez López"}]
+dynamic = ["version"]
+dependencies = [
+    # OGR-GUI asks for the whole of Qt; only its basic package is used here.
+    "PySide6-Essentials>=6.12.1,<6.13",
+    "ogr-gui @ git+https://github.com/samuelsl27/OGR-GUI@refs/tags/v0.2.11",
+]
+
+[tool.setuptools.dynamic]
+version = {attr = "ogr3d_gui.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["ogr3d_gui*"]

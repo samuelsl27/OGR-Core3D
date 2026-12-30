@@ -1,0 +1,108 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Samuel Sáez López
+#
+# What a program may use of this repository: its name, what it takes, what it
+# gives and its errors. What is not here can change without warning.
+#
+# It is written by hand. To add, remove or change something, first the number of
+# the version goes up if it has to, then its line in CHANGELOG.md, which says
+# what each program has to do, and then this file and the code. The tests
+# test_promised_*.py compare all of them, and say what to write here.
+
+[python]
+
+# ---- the engine
+
+"ogr3d_engine.version" = "() -> str"
+"ogr3d_engine.pieces" = "() -> tuple[Piece, ...]"
+"ogr3d_engine.Piece" = "class(name: str, version: str, stamp: str) of tuple"
+"ogr3d_engine.probe_table" = '''
+(table: numpy.ndarray | Sequence[Sequence[float]]) -> tuple[int, tuple[float, ...]]
+Raises ``ValueError`` if the table is empty, its rows are not all as long, or it has something that is not a finite number.
+'''
+
+# ---- the core
+
+"ogr3d_core.__version__" = "str"
+"ogr3d_core.engines.Engine" = "class(name: str, module: str, version: str) of tuple"
+"ogr3d_core.engines.SHARED" = "Engine"
+"ogr3d_core.engines.check" = "(engine: Engine) -> Report"
+"ogr3d_core.engines.Report" = """
+class(engine: Engine, problem: Problem | None, expected: str, found: str, detail: str, folder: Path | None) of tuple"""
+"ogr3d_core.engines.Problem" = "enum(MISSING, VERSION, SHARED, CODE)"
+"ogr3d_core.engines.linked" = "() -> Path | None"
+"ogr3d_core.promised.load" = "() -> Promised"
+"ogr3d_core.promised.Promised" = "class(python: dict[str, str], rust: dict[str, str]) of tuple"
+
+# ---- the core: what each repository checks about itself
+
+"ogr3d_core.checks.licence.problems" = "(root: Path) -> list[str]"
+"ogr3d_core.checks.links.problems" = "(root: Path) -> list[str]"
+"ogr3d_core.checks.public.problems" = "(root: Path) -> list[str]"
+"ogr3d_core.checks.public.warnings" = "(root: Path) -> list[str]"
+"ogr3d_core.checks.history.missing" = "(root: Path) -> str"
+"ogr3d_core.checks.history.problems" = "(root: Path) -> list[str]"
+"ogr3d_core.checks.history.warnings" = "(root: Path) -> list[str]"
+"ogr3d_core.checks.names.sample" = "() -> str"
+"ogr3d_core.checks.qt.problems" = "(root: Path) -> list[str]"
+"ogr3d_core.checks.verdict.cli" = """
+(tests_dir: Path, argv: Sequence[str] | None = None, **config: object) -> int"""
+
+# ---- the window
+
+"ogr3d_gui.__version__" = "str"
+"ogr3d_gui.app.Program" = """
+class(name: str, version: str, engines: tuple[Engine, ...], spanish: Mapping[str, str], settings: str) of tuple"""
+"ogr3d_gui.app.run" = "(program: Program) -> int"
+"ogr3d_gui.testing.config" = "() -> dict[str, object]"
+"ogr3d_gui.testing.opened" = "(program: Program, settings: Path | None = None) -> Iterator[QMainWindow]"
+"ogr3d_gui.testing.seconds_to_open" = '''
+(order: Sequence[str]) -> float
+Raises ``RuntimeError`` if it ends, or a minute goes by, without having drawn it.
+'''
+
+[rust]
+
+# ---- the base: errors, version, stamp, and no panic gets out
+
+"ogr3d_base::Error" = "struct(..) is Clone, Debug, Eq, PartialEq, fmt::Display, std::error::Error"
+"ogr3d_base::Error::new" = "fn(message: impl Into<String>) -> Self"
+"ogr3d_base::Failure" = """
+enum { Given(Error), Inside(Option<String>) } is Clone, Debug, Eq, PartialEq, fmt::Display, std::error::Error"""
+"ogr3d_base::run" = '''
+fn<T>(work: impl FnOnce() -> Result<T, Error>) -> Result<T, Failure>
+Errors: The error of `work`, or the message of its panic.
+'''
+"ogr3d_base::VERSION" = "const &str"
+"ogr3d_base::PIECE" = "const Piece"
+"ogr3d_base::Piece" = """
+struct { name: &'static str, version: &'static str, stamp: &'static str } is Clone, Copy, Debug, Eq, PartialEq"""
+"ogr3d_base::piece!" = "macro ()"
+"ogr3d_base::stamp::leave" = "fn()"
+"ogr3d_base::stamp::of" = '''
+fn(folder: &Path) -> io::Result<String>
+Errors: If one of its files cannot be read.
+'''
+
+# ---- the terrain
+
+"ogr3d_terrain::PIECE" = "const Piece"
+"ogr3d_terrain::Probe" = "struct { rows: usize, sums: Vec<f64> } is Clone, Debug, PartialEq"
+"ogr3d_terrain::probe_table" = '''
+fn<R: AsRef<[f64]>>(rows: impl IntoIterator<Item = R>) -> Result<Probe, Error>
+Errors: If the table has no rows or no columns, a row is longer or shorter than the first one, or a value is not a finite number. It says where.
+'''
+
+# ---- the door: what the doors from Python to an engine share. Only a door uses it
+
+"ogr3d_door::PIECE" = "const Piece"
+"ogr3d_door::Table" = "struct<'py>(..)"
+"ogr3d_door::Table::from_python" = '''
+fn(table: &Bound<'py, PyAny>) -> PyResult<Self>
+Errors: A `ValueError` that says in which row and column there is something that is not a number. Whether the rows are as long as each other is for who uses them.
+'''
+"ogr3d_door::Table::rows" = "fn(&self) -> Box<dyn Iterator<Item = &[f64]> + Send + '_>"
+"ogr3d_door::run" = '''
+fn<T: Send>(py: Python<'_>, work: impl FnOnce() -> Result<T, Error> + Send) -> PyResult<T>
+Errors: A `ValueError` with the error of `work`, or a `RuntimeError` with the message of its panic. A program can catch both, and go on.
+'''

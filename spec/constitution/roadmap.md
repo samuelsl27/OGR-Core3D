@@ -12,7 +12,7 @@ Una fila por sesión, **antes de empezar**. Quien toque el formato del modelo, l
 
 | Qué | Pieza | ¿Toca algo de todos? | Desde |
 |---|---|---|---|
-| — | | | |
+| [001](../features/001-esqueleto/spec.md), esqueleto, a la vez que la de Slip3D | Todas | Sí: crea la lista de lo prometido y las puertas entre piezas | 2026-12-30 |
 
 ## 1. Para la primera entrega de OGR Slip3D
 
@@ -22,10 +22,10 @@ Esto es lo que pone el común. Lo que pone Slip3D está en su hoja de ruta.
 
 | N.º | Especificación | Funciones | Necesita | Estado |
 |---|---|---|---|---|
-| **001** | **Esqueleto.** Motor, núcleo e interfaz vacíos, la lista de lo prometido y la línea de órdenes. Pruebas de las capas, de nombres prohibidos y de licencia. Lanzador y máquinas de GitHub. **Se hace a la vez que la 001 de Slip3D**, que arranca usándolo: ahí se comprueba cómo se junta lo compilado de los dos, en Windows y Linux | — | — | Sin empezar |
+| **001** | **Esqueleto.** Motor, núcleo e interfaz vacíos, la lista de lo prometido y la línea de órdenes. Pruebas de las capas, de nombres prohibidos y de licencia. Lanzador y máquinas de GitHub. **Se hace a la vez que la 001 de Slip3D**, que arranca usándolo: ahí se comprueba cómo se junta lo compilado de los dos, en Windows y Linux | — | — | [Especificación](../features/001-esqueleto/spec.md) y [plan](../features/001-esqueleto/plan.md) aprobados; en [implementación](../features/001-esqueleto/tasks.md) |
 | **002** | **Formato del modelo y lista de órdenes**, con materiales, unidades y avisos, y un ejemplo de cada tipo de cálculo | INT-01, INT-02, INT-03, INT-06, INT-16, AUT-01, AUT-02, GEO-21, MAT-01, MAT-02 | 001 · preguntas B y C | Sin empezar |
 | **003** | **Superficies**: leer un terreno, triangular, simplificar, reparar y qué cota hay aquí | GEO-09, GEO-10, GEO-12, IOX-01, IOX-03 | 001 · *002* | Sin empezar |
-| **004** | **Lista de piezas**: estratos desde sondeos, límite, prioridad, nivel de agua, y **qué hay en cada columna** | GEO-01, GEO-02, GEO-07, GEO-14, GEO-15, AGU-01 | 002, 003 · pregunta G | Sin empezar |
+| **004** | **Lista de piezas**: estratos desde sondeos, límite, prioridad, nivel de agua, y **qué hay en cada columna** | GEO-01, GEO-02, GEO-07, GEO-14, GEO-15, AGU-01 | 002, 003 | Sin empezar |
 | **005** | **Resistencia de Mohr-Coulomb**, con su versión de comprobación en Python | MAT-05 | 001 | Sin empezar |
 | **006** | **Vista 3D y corte**, partiendo de la de los programas de bloques, con el reloj previsto | INT-05, INT-08, INT-12, INT-14, RES-01, RES-02 | 001 · *003* | Sin empezar |
 | **007** | **Ventana común**: pestañas, árbol, selección, buscador, temas y tablas que se copian | INT-04, INT-07, INT-10, INT-11, RES-24 | 002, 006 | Sin empezar |
@@ -33,7 +33,7 @@ Esto es lo que pone el común. Lo que pone Slip3D está en su hoja de ruta.
 
 En «Necesita», lo normal es una dependencia dura: sin ella no se empieza. En *cursiva*, una blanda: se puede empezar, y hay que ajustarlo después.
 
-**El prototipo de la lista de piezas ya está hecho** (2026-12-30), fuera de este repositorio, y no frena nada. Era una prueba sin cálculo, para saber si quien no ha diseñado la lista entiende que su orden decide el terreno. Lo probaron dos agentes de IA, que cumplieron lo que se pedía; **no lo ha probado ninguna persona**. Se recomienda que lo haga una, durante una hora, antes de aprobar la 004. Para escribirla hacen falta las cinco respuestas de la pregunta G.
+**El prototipo de la lista de piezas ya está hecho** (2026-12-30), fuera de este repositorio, y no frena nada. Era una prueba sin cálculo, para saber si quien no ha diseñado la lista entiende que su orden decide el terreno. Lo probaron dos agentes de IA, que cumplieron lo que se pedía; **no lo ha probado ninguna persona**. Se recomienda que lo haga una, durante una hora, antes de aprobar la 004. Las cinco preguntas que la frenaban [están contestadas](#4-preguntas-abiertas-que-frenan-algo).
 
 **Lo que hace el reloj aquí**: la vista enseña «el instante *t*» desde el principio. Slip3D casi no lo usa, pero MoveBlock y Move viven de él, y añadirlo después obliga a rehacer la escena.
 
@@ -64,7 +64,24 @@ Lo que no se sabe todavía está aquí, y por eso no se deja para el final. No s
 
 Los tres últimos esperan la pregunta D.
 
-**Aparte, el mallador propio en Rust**, para la pieza `mesh`. No frena a nadie: mientras tanto se usa Gmsh ([tecnología, §6](tech-stack.md#6-licencias-de-lo-que-se-usa)), y la primera entrega de Slip3D no usa mallas. El estudio está hecho, y la propietaria decidió el orden el 2026-12-30: **primero por capas**, que sirve para el terreno en capas, y **al final el general**, el de los túneles y los cuerpos cerrados. Qué especificaciones pide depende de la pregunta H.
+**Aparte, el mallador propio en Rust**, para la pieza `mesh`. No frena a nadie: mientras tanto se usa Gmsh ([tecnología, §6](tech-stack.md#6-licencias-de-lo-que-se-usa)), y la primera entrega de Slip3D no usa mallas. El estudio está hecho, y la propietaria decidió el orden el 2026-12-30: **primero por capas**, que sirve para el terreno en capas, y **al final el general**, el de los túneles y los cuerpos cerrados.
+
+Estas son las especificaciones que pide, en orden. Su número se les da al empezarlas. Las cinco primeras hacen falta también con Gmsh, y ninguna va antes de la primera entrega de Slip3D.
+
+| Orden | Especificación | Necesita |
+|---|---|---|
+| 1 | **La puerta del mallador**: qué entra, qué sale y qué errores da, con su sitio. Detrás, Gmsh | 001, 004 |
+| 2 | **Medir una malla**: volumen, contactos, ángulos menor y mayor, vecinos y huella | La 1 |
+| 3 | **Limpiar el contorno**: espesor y ángulo mínimos, y aviso de lo que se mueve o se quita | La 2. Para cuerpos y superficies que se cruzan, el ensayo 3 |
+| 4 | **Nudos medios**, en mitad de la arista | La 2 y el ensayo 1 |
+| 5 | **Juntas desdobladas** | La 2 y el ensayo 2 |
+| 6 | **Triángulos en planta** con líneas obligadas, en Rust | La 1 |
+| 7 | **Mallador por capas**: capas que se acuñan, y excavaciones y pilotes de pared vertical | La 3 y la 6 |
+| 8 | **Mejora de la calidad**, también metiendo nudos nuevos. Vale también para las mallas de Gmsh | La 2 |
+| 9 | **Saltos y cruces**: capas que acaban en seco, fallas y taludes de excavación | La 7 |
+| 10 | **Mallador general** con contorno obligado, para túneles y cuerpos cerrados | La 3 y la 8 |
+
+La filtración de Slip3D, en su segunda fase, necesita las tres primeras.
 
 ## 3. Los demás programas
 
@@ -89,7 +106,15 @@ Las tres primeras columnas no se suman: muchas funciones las comparten varios pr
 
 ## 4. Preguntas abiertas que frenan algo
 
-La A, sobre [tecnología](tech-stack.md#1-lo-decidido), se contestó el 2026-12-30. Las letras no se reutilizan.
+Contestadas el 2026-12-30: la **A**, sobre [tecnología](tech-stack.md#1-lo-decidido); la **G**, sobre la lista de piezas; y la **H**, sobre el mallador. Las letras no se reutilizan.
+
+Lo que dice la G, para la 004: un cuerpo puede asomar por encima del terreno si se le marca; las zonas y las fallas van por encima de los cuerpos; las capas se alargan solas hasta el límite, y las fallas solo si se pide; si la boca de un sondeo no coincide con el terreno, vale la cota de la tabla, y se avisa; y ocultar una pieza solo la oculta.
+
+Lo que dice la H, para la pieza `mesh`:
+
+- **Las piezas que también necesita Gmsh van antes**, en el orden de la [tabla del mallador](#2-en-paralelo-los-ensayos-de-fem3d).
+- **Vale la prueba de paso** para decidir cuándo se deja Gmsh en cada clase de modelo. Son once casillas frente a él, con el mismo contorno. En los casos fijos se pasan todas. En cien al azar, las que no admiten excepción se pasan en todos, y las que comparan, en 95. Además, tres mil al azar del propio solo.
+- **Una capa deja de seguirse donde es más fina que una décima parte del elemento de ese sitio**, y siempre se avisa. **Si es más débil que alguna de sus vecinas, no se quita sola**: el programa para y pregunta. En un talud con solución exacta, quitarla daba unas dos veces y media la resistencia real. En la filtración, igual con una capa mucho más o menos permeable que las de al lado.
 
 | | Pregunta | Recomendación | Qué frena |
 |---|---|---|---|
@@ -98,5 +123,3 @@ La A, sobre [tecnología](tech-stack.md#1-lo-decidido), se contestó el 2026-12-
 | **D** | ¿Se pueden instalar, en una carpeta aparte que luego se borra, los paquetes de los ensayos? | Sí | Los ensayos 3, 4 y 5 |
 | **E** | ¿Sigue la malla el límite de cada estrato, de fábrica? | Sí: si no lo sigue y el terreno rompe por ahí, da un 20 % más de seguridad de la que hay | `mesh` y FEM3D |
 | **F** | ¿Hay un Mac para probar la ventana? | Antes de publicar para Mac | La primera versión para Mac |
-| **G** | Cinco sobre la lista de piezas. ¿Puede un cuerpo asomar por encima del terreno si se le marca? ¿Suben las zonas y las fallas por encima de los cuerpos? ¿Se alargan solas las capas, y las fallas solo si se pide? Si la boca de un sondeo no coincide con el terreno, ¿vale la cota de la tabla? ¿Ocultar una pieza solo la oculta? | Sí a las cinco | 004 |
-| **H** | Tres sobre el mallador. ¿Se hacen antes las piezas que también necesita Gmsh: la puerta, medir la malla, limpiar el contorno, y las juntas con los nudos medios? ¿Vale la prueba de paso escrita para decidir cuándo se deja Gmsh? ¿Se deja de seguir una capa cuando es más fina que una décima parte del elemento, avisando siempre? | Sí a las tres | `mesh` |

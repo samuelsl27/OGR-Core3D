@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Samuel Sáez López
+
+[package]
+name = "ogr3d-python"
+description = "The door from Python to the engine: the module ogr3d_engine._native"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "ogr3d_python"
+crate-type = ["cdylib"]
+# it is tested from Python: tests/test_engine_*.py
+test = false
+doctest = false
+
+[dependencies]
+ogr3d-base.workspace = true
+ogr3d-door.workspace = true
+ogr3d-terrain.workspace = true
+pyo3 = { workspace = true, features = ["extension-module"] }
+
+[build-dependencies]
+ogr3d-base.workspace = true

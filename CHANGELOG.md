@@ -1,0 +1,14 @@
+# Registro de cambios
+
+Una parte por versión, la más nueva arriba. Mientras no sale, lleva «en desarrollo» en lugar de la fecha.
+
+Lo que un programa puede usar de este repositorio está en [`promised.toml`](core/ogr3d_core/promised.toml). Hasta la 1.0, quitar o cambiar algo de esa lista sube el segundo número de la versión; lo demás, el tercero. Todo cambio de la lista se dice aquí con su nombre entero, y si se quita o se cambia algo, con «**Qué hay que hacer:**» y lo que le toca a cada programa. Una prueba lo comprueba contra la última etiqueta.
+
+## 0.1.0 (en desarrollo)
+
+La primera. Todo lo que promete es nuevo, así que ningún programa tiene que cambiar nada.
+
+- El motor, `ogr3d_engine`: su versión, sus piezas y una operación de prueba, que se quitará cuando haya una de verdad.
+- El núcleo, `ogr3d_core`: la versión, la lista de lo prometido, comprobar que un motor es el esperado, saber si este repositorio está enlazado, y lo que cada repositorio comprueba de sí mismo.
+- La ventana, `ogr3d_gui`: los datos de un programa y abrirla, con sus menús, los dos idiomas, los dos temas, «Acerca de» y el aviso de un motor que falta o no es el esperado. También lo que necesita un programa para probar la suya.
+- Las piezas de Rust que puede usar el motor de un programa: `ogr3d-base`, `ogr3d-terrain` y `ogr3d-door`, que es para su puerta a Python.

@@ -5,7 +5,7 @@ del terreno, los archivos, los resultados y la ventana.
 
 [English version](README.md)
 
-> **Estado: sin código.** La constitución está aprobada y lo siguiente es la primera especificación.
+> **Estado: el esqueleto, en curso.** Se compila, se prueba y abre una ventana. Todavía no calcula nada.
 
 ## Qué es y qué no es
 
@@ -27,6 +27,15 @@ No es un programa. Sobre él se harán cuatro, cada uno en su repositorio y con 
 
 Todo el cálculo se escribe en Rust; la ventana y los archivos, en Python con Qt.
 
+## Cómo se compila
+
+Las órdenes para prepararlo, compilarlo y probarlo están en [`AGENTS.md`](AGENTS.md). Pide Python 3.14 y
+Rust 1.99. Está pensado para Windows 11 y para Linux de 64 bits con glibc 2.34 o posterior (Ubuntu
+22.04, Debian 12). Por ahora solo se ha probado en Windows.
+
+Lo que puede usar un programa está en [`promised.toml`](core/ogr3d_core/promised.toml), y lo que cambia
+de una versión a otra, en el [registro de cambios](CHANGELOG.md).
+
 ## Dónde leer
 
 - [Misión](spec/constitution/mission.md), [principios](spec/constitution/principles.md) y
@@ -39,7 +48,7 @@ Todo el cálculo se escribe en Rust; la ventana y los archivos, en Python con Qt
 ## Licencia
 
 **GNU Affero General Public License v3.0 o posterior** (AGPL-3.0-or-later). El texto completo está en
-[`LICENSE`](LICENSE).
+[`LICENSE`](LICENSE), y las obras de otros que usa, en [`THIRD_PARTY.md`](THIRD_PARTY.md) (en inglés).
 
 - Se puede usar libremente, **también para trabajo profesional de ingeniería**, y cobrar ese trabajo
   sin pagar ni publicar nada.

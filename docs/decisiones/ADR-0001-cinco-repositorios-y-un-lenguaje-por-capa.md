@@ -10,7 +10,7 @@ Había que decidir dónde vive lo común, y en qué lenguaje va cada capa.
 
 ## Lo que se decide
 
-1. **Un repositorio con lo común y uno por programa: cinco.** Nacen en privado. Un programa se abre cuando sirva, y el común, con el primero.
+1. **Un repositorio con lo común y uno por programa: cinco.** Nacen en privado. Un programa se abre cuando sirva, y el común, con el primero. **Cambiado el mismo día**: el común y Slip3D se abren con el esqueleto, para poder probarlos en las máquinas de GitHub. Los demás siguen la regla.
 2. **Cuatro programas que se instalan por separado**, con la misma ventana y el mismo tipo de archivo por dentro.
 3. **Todo el cálculo en Rust**, desde el primer día.
 4. **La ventana y los archivos en Python**, con Qt 6.
@@ -63,7 +63,7 @@ Empezar por un solo programa abarata justo eso: mientras solo exista Slip3D, cad
 | Una copia «de momento» | No se copia. Lo que usa un solo programa nace en el suyo, y sube cuando otro lo pide |
 | Quien cambie un programa necesita el común compilado | Cada versión publica sus paquetes compilados |
 | El primer programa público necesita que el común también lo sea | Se abren los dos a la vez |
-| En privado, las máquinas de GitHub de un programa no pueden leer el común | Una llave de solo lectura, o abrir el común antes. **Sin resolver** |
+| En privado, las máquinas de GitHub de un programa no pueden leer el común | Se abre el común antes que los programas |
 | Dos lenguajes, y dos motores compilados que juntar en cada programa | Entre ellos pasan tablas de números y el modelo escrito. **Sin probar**: es lo primero que comprueba la especificación 001 |
 
 ## Cómo se deshace

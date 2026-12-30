@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Samuel Sáez López
+#
+# Which piece of the engine may use which. A new piece, or a new use, is written
+# here before it is in its Cargo.toml: tests/test_pieces_v010.py compares them.
+
+# The only ones that may depend on Python: the door, and what the doors share.
+python = ["ogr3d-door", "ogr3d-python"]
+
+[uses]
+ogr3d-base = []
+ogr3d-terrain = ["ogr3d-base"]
+ogr3d-cli = ["ogr3d-base", "ogr3d-terrain"]
+ogr3d-door = ["ogr3d-base"]
+ogr3d-python = ["ogr3d-base", "ogr3d-door", "ogr3d-terrain"]
+# it reads the code of the others, and uses none
+ogr3d-promised = []
