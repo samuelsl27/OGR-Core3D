@@ -13,17 +13,16 @@ Tres estados: **decidido**, por la propietaria el 2026-12-30; **propuesto**, que
 | Cálculo | Todo en Rust, desde el primer día |
 | Ventana y archivos | Python con Qt 6 |
 | Por dónde se empieza | OGR Slip3D |
-| Pruebas en GitHub | Una sola versión de Python. Windows y Linux en cada cambio; Mac, solo al sacar una versión |
+| Pruebas en GitHub | Una sola versión de Python, la **3.14**. Windows y Linux en cada cambio; Mac, solo al sacar una versión |
+| Windows | Se exige **Windows 11**. Es lo que pide Qt 6.12, la versión que ya se usa para desarrollar los programas 2D |
+| OGR-Core | Se usa **sin que las pruebas de 3D frenen sus versiones**, como los programas de bloques. Si una versión rompe algo aquí, se sigue con la anterior hasta arreglarlo |
 | Otras condiciones | Se conserva la opción de ofrecer algún día un servicio de pago con otras condiciones, como en 2D. Por eso no se enlaza código GPL o AGPL de otros (§6), y cada repositorio lleva `CLA.md` y `CONTRIBUTING.md`, como OGR-GUI y OGR-Core |
 
 El porqué, y lo que se descartó, en el [ADR-0001](../../docs/decisiones/ADR-0001-cinco-repositorios-y-un-lenguaje-por-capa.md).
 
 ## 2. Lo propuesto, que espera respuesta
 
-| Pregunta | Recomendación | Qué cambia aquí si es que no |
-|---|---|---|
-| ¿Se exige Windows 11? | Sí. Es lo que pide Qt 6.12, la versión que ya se usa para desarrollar los programas 2D | Una versión anterior de Qt, con menos años de arreglos por delante |
-| ¿Se usa OGR-Core sin que las pruebas de 3D frenen sus versiones? | Sí, como se decidió con los programas de bloques | Cada versión de OGR-Core espera también a las pruebas de 3D |
+Nada por ahora. Las tres últimas (Windows 11, Python 3.14 y las versiones de OGR-Core) las contestó la propietaria el 2026-12-30 y están en §1. Lo que siga sin decidir se cierra en su especificación.
 
 ## 3. Las capas
 
@@ -131,10 +130,10 @@ Una biblioteca que no esté en esta tabla no entra sin mirar antes su licencia y
 
 | Qué | Cómo | Estado |
 |---|---|---|
-| Python | **Una sola versión.** Se propone la 3.14: Python no tiene versiones de largo soporte, y esta recibe arreglos hasta octubre de 2030. Los paquetes declaran solo esa, para que nadie los instale con otra sin probar | Decidido que sea una; la 3.14, propuesta |
+| Python | **Una sola versión, la 3.14.** Python no tiene versiones de largo soporte, y esta recibe arreglos hasta octubre de 2030. Los paquetes declaran solo esa, para que nadie los instale con otra sin probar | Decidido |
 | Máquinas de GitHub, en cada cambio | Windows y Linux | Decidido |
 | Máquinas de GitHub, al sacar una versión | Lo mismo, y además Mac. Se corrige lo que salga antes de publicar | Decidido |
-| Windows | Windows 11 | Propuesto (§2) |
+| Windows | Windows 11 | Decidido |
 | macOS | 14.4 o posterior, solo con procesador de Apple | Por especificar |
 | Linux | Lo que admita Qt 6.12 | Por especificar |
 | Lanzador de pruebas de Python | El de OGR-Core, como en la suite. Sin `pytest` | Por especificar (001) |

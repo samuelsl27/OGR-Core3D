@@ -89,9 +89,10 @@ Las tres primeras columnas no se suman: muchas funciones las comparten varios pr
 
 ## 4. Preguntas abiertas que frenan algo
 
+La A, sobre [tecnología](tech-stack.md#1-lo-decidido), se contestó el 2026-12-30. Las letras no se reutilizan.
+
 | | Pregunta | Recomendación | Qué frena |
 |---|---|---|---|
-| **A** | Las dos de [tecnología, §2](tech-stack.md#2-lo-propuesto-que-espera-respuesta): Windows 11 y las pruebas de OGR-Core | Sí a las dos | Cerrar la constitución |
 | **B** | ¿Se guardan apoyos, cargas y sostenimiento como una regla («toda la cara de la excavación») y no como una lista de caras? | Sí: al mover un sondeo se vuelven a aplicar solos | 002 |
 | **C** | ¿Se guarda dentro del proyecto una copia de cada terreno o plano que se importe? | Sí: el proyecto se abre siempre | 002 |
 | **D** | ¿Se pueden instalar, en una carpeta aparte que luego se borra, los paquetes de los ensayos? | Sí | Los ensayos 3, 4 y 5 |
