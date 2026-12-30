@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# There is no code yet: these jobs only say whether GitHub's machines start. Specification 001
+# replaces them with the real tests, on one Python version.
+name: tests
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hello:
+    name: Hello (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    steps:
+      - run: echo "Hello from ${{ runner.os }}"
+
+  hello-mac:
+    # Mac only for a release, or by hand.
+    name: Hello (macOS)
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: macos-15
+    timeout-minutes: 5
+    steps:
+      - run: echo "Hello from ${{ runner.os }}"
