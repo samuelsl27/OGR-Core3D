@@ -23,17 +23,17 @@ Esto es lo que pone el común. Lo que pone Slip3D está en su hoja de ruta.
 | N.º | Especificación | Funciones | Necesita | Estado |
 |---|---|---|---|---|
 | **001** | **Esqueleto.** Motor, núcleo e interfaz vacíos, la lista de lo prometido y la línea de órdenes. Pruebas de las capas, de nombres prohibidos y de licencia. Lanzador y máquinas de GitHub. **Se hace a la vez que la 001 de Slip3D**, que arranca usándolo: ahí se comprueba cómo se junta lo compilado de los dos, en Windows y Linux | — | — | Sin empezar |
-| **002** | **Formato del modelo y lista de órdenes**, con materiales, unidades y avisos, y un ejemplo de cada tipo de cálculo | INT-01, INT-02, INT-03, INT-06, INT-16, AUT-01, AUT-02, GEO-21, MAT-01, MAT-02 | 001 · preguntas B y C · *el prototipo* | Sin empezar |
+| **002** | **Formato del modelo y lista de órdenes**, con materiales, unidades y avisos, y un ejemplo de cada tipo de cálculo | INT-01, INT-02, INT-03, INT-06, INT-16, AUT-01, AUT-02, GEO-21, MAT-01, MAT-02 | 001 · preguntas B y C | Sin empezar |
 | **003** | **Superficies**: leer un terreno, triangular, simplificar, reparar y qué cota hay aquí | GEO-09, GEO-10, GEO-12, IOX-01, IOX-03 | 001 · *002* | Sin empezar |
-| **004** | **Lista de piezas**: estratos desde sondeos, límite, prioridad, nivel de agua, y **qué hay en cada columna** | GEO-01, GEO-02, GEO-07, GEO-14, GEO-15, AGU-01 | 002, 003 · **el prototipo** | Espera al prototipo |
+| **004** | **Lista de piezas**: estratos desde sondeos, límite, prioridad, nivel de agua, y **qué hay en cada columna** | GEO-01, GEO-02, GEO-07, GEO-14, GEO-15, AGU-01 | 002, 003 · pregunta G | Sin empezar |
 | **005** | **Resistencia de Mohr-Coulomb**, con su versión de comprobación en Python | MAT-05 | 001 | Sin empezar |
 | **006** | **Vista 3D y corte**, partiendo de la de los programas de bloques, con el reloj previsto | INT-05, INT-08, INT-12, INT-14, RES-01, RES-02 | 001 · *003* | Sin empezar |
-| **007** | **Ventana común**: pestañas, árbol, selección, buscador, temas y tablas que se copian | INT-04, INT-07, INT-10, INT-11, RES-24 | 002, 006 · **el prototipo** | Espera al prototipo |
+| **007** | **Ventana común**: pestañas, árbol, selección, buscador, temas y tablas que se copian | INT-04, INT-07, INT-10, INT-11, RES-24 | 002, 006 | Sin empezar |
 | **008** | **Archivo de resultados** | IOX-09 | 001 · *002* | Sin empezar |
 
 En «Necesita», lo normal es una dependencia dura: sin ella no se empieza. En *cursiva*, una blanda: se puede empezar, y hay que ajustarlo después.
 
-**El prototipo** es una prueba de la lista de piezas, sin cálculo, con alguien que no la haya diseñado. Se está haciendo fuera de este repositorio. **La 004 y la 007 no se escriben sin él.** La 002 puede empezar, y deja abierto cómo se guarda la lista hasta que el prototipo enseñe qué lleva cada fila. La 001, la 003, la 005 y la 006 no lo necesitan.
+**El prototipo de la lista de piezas ya está hecho** (2026-12-30), fuera de este repositorio, y no frena nada. Era una prueba sin cálculo, para saber si quien no ha diseñado la lista entiende que su orden decide el terreno. Lo probaron dos agentes de IA, que cumplieron lo que se pedía; **no lo ha probado ninguna persona**. Se recomienda que lo haga una, durante una hora, antes de aprobar la 004. Para escribirla hacen falta las cinco respuestas de la pregunta G.
 
 **Lo que hace el reloj aquí**: la vista enseña «el instante *t*» desde el principio. Slip3D casi no lo usa, pero MoveBlock y Move viven de él, y añadirlo después obliga a rehacer la escena.
 
@@ -64,7 +64,7 @@ Lo que no se sabe todavía está aquí, y por eso no se deja para el final. No s
 
 Los tres últimos esperan la pregunta D.
 
-**Aparte, el mallador propio en Rust**, para la pieza `mesh`. No frena a nadie: mientras tanto se usa Gmsh ([tecnología, §6](tech-stack.md#6-licencias-de-lo-que-se-usa)), y la primera entrega de Slip3D no usa mallas. Empieza por un estudio, que dirá qué especificaciones pide.
+**Aparte, el mallador propio en Rust**, para la pieza `mesh`. No frena a nadie: mientras tanto se usa Gmsh ([tecnología, §6](tech-stack.md#6-licencias-de-lo-que-se-usa)), y la primera entrega de Slip3D no usa mallas. El estudio está hecho, y la propietaria decidió el orden el 2026-12-30: **primero por capas**, que sirve para el terreno en capas, y **al final el general**, el de los túneles y los cuerpos cerrados. Qué especificaciones pide depende de la pregunta H.
 
 ## 3. Los demás programas
 
@@ -98,3 +98,5 @@ La A, sobre [tecnología](tech-stack.md#1-lo-decidido), se contestó el 2026-12-
 | **D** | ¿Se pueden instalar, en una carpeta aparte que luego se borra, los paquetes de los ensayos? | Sí | Los ensayos 3, 4 y 5 |
 | **E** | ¿Sigue la malla el límite de cada estrato, de fábrica? | Sí: si no lo sigue y el terreno rompe por ahí, da un 20 % más de seguridad de la que hay | `mesh` y FEM3D |
 | **F** | ¿Hay un Mac para probar la ventana? | Antes de publicar para Mac | La primera versión para Mac |
+| **G** | Cinco sobre la lista de piezas. ¿Puede un cuerpo asomar por encima del terreno si se le marca? ¿Suben las zonas y las fallas por encima de los cuerpos? ¿Se alargan solas las capas, y las fallas solo si se pide? Si la boca de un sondeo no coincide con el terreno, ¿vale la cota de la tabla? ¿Ocultar una pieza solo la oculta? | Sí a las cinco | 004 |
+| **H** | Tres sobre el mallador. ¿Se hacen antes las piezas que también necesita Gmsh: la puerta, medir la malla, limpiar el contorno, y las juntas con los nudos medios? ¿Vale la prueba de paso escrita para decidir cuándo se deja Gmsh? ¿Se deja de seguir una capa cuando es más fina que una décima parte del elemento, avisando siempre? | Sí a las tres | `mesh` |

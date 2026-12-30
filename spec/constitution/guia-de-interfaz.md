@@ -38,7 +38,7 @@ La propietaria aceptó esto el 2026-12-30. Una especificación lo desarrolla, y 
 14. **Un aviso que se da por visto queda escrito en lo que se exporta.**
 15. **Las propiedades del terreno nacen vacías**, y sin ellas no se calcula.
 
-El reparto de la ventana, los nombres de las pestañas y lo que hace cada fila de la lista son todavía una propuesta. Se cierran con lo que enseñe el prototipo de la lista de piezas, en las especificaciones 004 y 007 de la [hoja de ruta](roadmap.md).
+El reparto de la ventana, los nombres de las pestañas y lo que hace cada fila de la lista son todavía una propuesta. El prototipo de la lista ya está hecho, y se cierran con lo que ha enseñado, en las especificaciones 004 y 007 de la [hoja de ruta](roadmap.md).
 
 ## 3. Lo que se comprueba en cada pieza
 

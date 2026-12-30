@@ -124,7 +124,7 @@ Los cinco repositorios son AGPL-3.0-or-later. Esto es una lectura técnica, no u
 
 Una biblioteca que no esté en esta tabla no entra sin mirar antes su licencia y anotarla aquí.
 
-**El mallador va en un programa aparte**, al que se le pasa un archivo y devuelve otro. Se entiende que así su licencia no alcanza al resto, y además se puede cambiar por otro sin tocar lo demás. **Se quiere uno propio, en Rust**, que lo sustituya; empieza por un estudio. Consultar a un abogado solo hará falta si un día se ofrece un servicio de pago con Gmsh todavía dentro. Decidido el 2026-12-30; la primera entrega de Slip3D no usa mallas.
+**El mallador va en un programa aparte**, al que se le pasa un archivo y devuelve otro. Se entiende que así su licencia no alcanza al resto, y además se puede cambiar por otro sin tocar lo demás. **Se quiere uno propio, en Rust**, que lo sustituya: primero por capas, y el general al final. Consultar a un abogado solo hará falta si un día se ofrece un servicio de pago con Gmsh todavía dentro. Decidido el 2026-12-30; la primera entrega de Slip3D no usa mallas.
 
 ## 7. Sistemas y pruebas
 
