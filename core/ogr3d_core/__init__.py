@@ -6,4 +6,4 @@ __all__ = ["__version__"]
 
 #: The version of the shared repository: the same one in every package and in
 #: the engine. Between two tags it is that of the next one, marked ``.dev``.
-__version__ = "0.1.0"
+__version__ = "0.1.1.dev0"

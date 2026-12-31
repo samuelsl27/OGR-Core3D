@@ -4,6 +4,10 @@ Una parte por versión, la más nueva arriba. Mientras no sale, lleva «en desar
 
 Lo que un programa puede usar de este repositorio está en [`promised.toml`](core/ogr3d_core/promised.toml). Hasta la 1.0, quitar o cambiar algo de esa lista sube el segundo número de la versión; lo demás, el tercero. Todo cambio de la lista se dice aquí con su nombre entero, y si se quita o se cambia algo, con «**Qué hay que hacer:**» y lo que le toca a cada programa. Una prueba lo comprueba contra la última etiqueta.
 
+## 0.1.1 (en desarrollo)
+
+- Todavía nada.
+
 ## 0.1.0 (2026-12-31)
 
 La primera. Todo lo que promete es nuevo, así que ningún programa tiene que cambiar nada.

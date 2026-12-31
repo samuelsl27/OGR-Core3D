@@ -104,7 +104,7 @@ En orden de dependencia. Media hora como mucho cada una, la prueba primero, y se
   - Hecho cuando: pasan todas, y la ventana se ha visto en los dos idiomas y los dos temas.
 - [x] **T38** Romper a propósito, una a una, las pruebas del reparto. RF-31
   - Hecho cuando: está escrito qué dijo cada una, y todo vuelve a verde. En [faltas](faltas.md).
-- [ ] **T39** La etiqueta v0.1.0 y sus paquetes para Windows y Linux. RF-18, RF-19, RF-21. **Pide permiso aparte** para guardar en git, subir, etiquetar y publicar
+- [x] **T39** La etiqueta v0.1.0 y sus paquetes para Windows y Linux. RF-18, RF-19, RF-21. **Pide permiso aparte** para guardar en git, subir, etiquetar y publicar
   - Hecho cuando: la última pasada dice «vale para publicar», la etiqueta está en GitHub y el registro de cambios dice qué ha salido en Mac.
 - [ ] **T40** Validación final. Todos los requisitos. **Espera a Slip3D T17**, que pasa sus pruebas con la etiqueta
   - Hecho cuando: cada requisito tiene su prueba en verde, los tiempos están medidos, la lista de interfaz está marcada, el ADR-0001 y [tecnología](../../constitution/tech-stack.md) dicen qué ha salido de las tres preguntas, y la especificación está en `spec/completed/`.
