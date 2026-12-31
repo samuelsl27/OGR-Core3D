@@ -64,7 +64,19 @@ Empezar por un solo programa abarata justo eso: mientras solo exista Slip3D, cad
 | Quien cambie un programa necesita el común compilado | Cada versión publica sus paquetes compilados |
 | El primer programa público necesita que el común también lo sea | Se abren los dos a la vez |
 | En privado, las máquinas de GitHub de un programa no pueden leer el común | Se abre el común antes que los programas |
-| Dos lenguajes, y dos motores compilados que juntar en cada programa | Entre ellos pasan tablas de números y el modelo escrito. **Sin probar**: es lo primero que comprueba la especificación 001 |
+| Dos lenguajes, y dos motores compilados que juntar en cada programa | Entre ellos pasan tablas de números y el modelo escrito. **Comprobado**: [funciona](#lo-que-ha-salido-de-la-especificación-001) |
+
+## Lo que ha salido de la especificación 001
+
+Este documento daba por buenas tres cosas que nadie había probado. Se probaron con OGR Slip3D y la etiqueta v0.1.0, el 2026-12-31, en Windows 11, en Ubuntu 22.04 y en Mac. **Las tres salen bien, y la decisión no cambia.**
+
+| Pregunta | Qué ha salido |
+|---|---|
+| ¿Puede el motor de un programa compilarse aparte, con piezas de aquí, y convivir con el motor común? | **Sí.** Los dos dan lo mismo, dígito a dígito, también usados a la vez |
+| ¿Basta una etiqueta para la parte de Rust y la de Python? | **Sí.** Cada una la pide por su lado, y las dos reciben el mismo commit |
+| ¿Pueden las máquinas de GitHub de un programa leer este repositorio? | **Sí, porque es público.** En privado haría falta una llave |
+
+**Lo que cuesta llevar piezas repetidas.** El motor común ocupa 262 kB en Windows y 422 kB en Linux. El de Slip3D, 250 kB en Windows. Todavía no lleva nada suyo, así que esos 250 kB son lo que se repite. Crecerá con cada pieza de aquí que use un programa: se vuelve a medir cuando Slip3D tenga su primer método.
 
 ## Cómo se deshace
 
@@ -73,5 +85,5 @@ Mientras las capas se respeten, una pieza se puede cambiar de repositorio con su
 ## Cuándo se vuelve a mirar
 
 - **La ventana en Rust**: en el primer trimestre de 2027, y después una vez al año. Se cambia si aparece una unión con Qt Widgets **que alguien mantenga**. Se podría pasar por partes, porque la ventana no lleva cálculo.
-- **Cómo se junta lo compilado**: al terminar la especificación 001. Si no funciona, se cambia este documento antes de escribir nada encima.
+- **Cómo se junta lo compilado**: mirado al terminar la especificación 001, y [no cambia](#lo-que-ha-salido-de-la-especificación-001). Otra vez, si lo que se repite llega a notarse en el instalador.
 - **El orden de MoveBlock, Move y FEM3D**: cuando Slip3D tenga su primera entrega.

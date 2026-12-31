@@ -65,21 +65,21 @@ Cada programa lleva la suya, que falla si usa a otro programa, o algo del común
 
 Los métodos viven en su programa: `equilibrium` en Slip3D, `rockfall` en MoveBlock, `runout` en Move y `elements` en FEM3D. Por eso `seepage` no depende de los elementos de FEM3D, y Slip3D calcula su agua sin cargar con él.
 
-La lista exacta de quién puede usar a quién se fija en la especificación 001, en un archivo que lee la prueba.
+La lista exacta de quién puede usar a quién está en [`engine/pieces.toml`](../../engine/pieces.toml), que lee la prueba. Hay una pieza más, `promised`, que solo sirve a las pruebas: lee lo que ofrecen las demás.
 
-Los nombres son una propuesta. Los paquetes de Python, también: `ogr3d_engine`, `ogr3d_core` y `ogr3d_gui`.
+Con la especificación 001 quedaron cerrados los nombres de `base`, `terrain`, `door`, `cli` y `python`, y los de los paquetes de Python: `ogr3d_engine`, `ogr3d_core` y `ogr3d_gui`. Los de las piezas que todavía no existen son una propuesta.
 
 ## 4. Lo que el común promete a los programas
 
-Es una propuesta. Se cierra en la especificación 001, antes de escribir nada encima.
+Cerrado con la especificación 001, y comprobado con OGR Slip3D el 2026-12-31. Falta solo el modelo de ejemplo de cada tipo de cálculo, que llega con la 002.
 
 | Qué | Cómo |
 |---|---|
-| **La lista de lo prometido** | Un archivo con todo lo que un programa puede usar, de Python y de Rust. Una prueba falla si cambia sin querer |
+| **La lista de lo prometido** | [Un archivo](../../core/ogr3d_core/promised.toml) con todo lo que un programa puede usar, de Python y de Rust. Una prueba falla si cambia sin querer |
 | **El número de versión** | Quitar o cambiar algo de la lista sube el número y se escribe en el registro de cambios, con lo que hay que hacer en el programa |
 | **Cómo se fija** | Cada programa pide una etiqueta de este repositorio, la misma para la parte de Rust y la de Python |
-| **Lo compilado** | Cada versión publica sus paquetes compilados para los tres sistemas. Para tocar la ventana de un programa basta con Python; Rust solo hace falta para tocar su cálculo |
-| **El motor de cada programa** | Se compila aparte, y coge de aquí el código de las piezas que necesita. Entre los dos pasan tablas de números y el modelo escrito, no objetos de Rust. El precio: algunas piezas van dos veces en el instalador. **Sin probar todavía** |
+| **Lo compilado** | Cada versión da sus paquetes compilados para Windows y Linux. Para tocar la ventana de un programa basta con Python; Rust solo hace falta para tocar su cálculo |
+| **El motor de cada programa** | Se compila aparte, y coge de aquí el código de las piezas que necesita. Entre los dos pasan tablas de números y el modelo escrito, no objetos de Rust. El precio: algunas piezas van dos veces en el instalador. **Comprobado** en Windows y en Linux; hoy se repiten 250 kB ([medida](../../docs/decisiones/ADR-0001-cinco-repositorios-y-un-lenguaje-por-capa.md#lo-que-ha-salido-de-la-especificación-001)) |
 | **Qué hace falta para etiquetar** | Las pruebas de este repositorio, que llevan un modelo de ejemplo de cada tipo de cálculo. No se espera a las de los programas |
 
 Para que un cambio aquí no cueste horas en llegar al programa:
@@ -94,7 +94,8 @@ Ninguna biblioteca entra hasta que la pide una especificación aprobada, y la pr
 
 | Para qué | Qué | Licencia | Entra con |
 |---|---|---|---|
-| Puerta entre Rust y Python | PyO3 0.30.1, con maturin* | MIT o Apache-2.0 | 001 |
+| Puerta entre Rust y Python | PyO3 0.30.1, con maturin 1.17.3 | MIT o Apache-2.0 | 001 |
+| Pasar tablas entre Rust y Python | NumPy 2.6.0 y, en Rust, `numpy` 0.30.0 | BSD-3 y BSD-2 | 001 |
 | Ventana | PySide6 Essentials 6.12.1 | LGPL-3 | 001 |
 | Interfaz común de la suite | OGR-GUI, fijada por etiqueta | AGPL-3 | 001 |
 | Unidades, DXF, informe y modelos 2D | OGR-Core, fijada por etiqueta | AGPL-3 | 002 |
@@ -136,9 +137,9 @@ Una biblioteca que no esté en esta tabla no entra sin mirar antes su licencia y
 | Máquinas de GitHub, al sacar una versión | Lo mismo, y además Mac. Se corrige lo que salga antes de publicar | Decidido |
 | Windows | Windows 11 | Decidido |
 | macOS | 14.4 o posterior, solo con procesador de Apple | Por especificar |
-| Linux | Lo que admita Qt 6.12 | Por especificar |
-| Lanzador de pruebas de Python | El de OGR-Core, como en la suite. Sin `pytest` | Por especificar (001) |
-| Pruebas de Rust | `cargo test` | Por especificar (001) |
+| Linux | x86-64 con glibc 2.34 o posterior, como Ubuntu 22.04 y Debian 12. Es lo que pide Qt 6.12.1 | Decidido (001) |
+| Lanzador de pruebas de Python | El de OGR-Core, como en la suite. Sin `pytest` | Decidido (001) |
+| Pruebas de Rust | `cargo test`, desde el mismo lanzador | Decidido (001) |
 
 La versión de Python se vuelve a mirar una vez al año. Quien use un instalador no lo nota, porque lleva la suya dentro.
 
