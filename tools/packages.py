@@ -7,7 +7,8 @@
 
 They are made from a copy with only what git would keep, without the folders of
 this computer, and looked at before they are left in the folder: if something in
-them cannot be public, nothing is left there. It needs Rust, and the packages of
+them cannot be public, or they need a newer Linux than the oldest that is
+promised, nothing is left there. It needs Rust, and the packages of
 ``.venv``. To make those that are not compiled, pip brings setuptools for a while.
 """
 from __future__ import annotations
@@ -27,8 +28,6 @@ WORK = ROOT / "engine" / "target" / "packages"
 PACKAGES = ("core", "gui", "engine/python")
 #: What the libraries of others ask to be said of them.
 NOTICES = "THIRD_PARTY.md"
-#: The oldest Linux that is promised: Ubuntu 22.04, Debian 12.
-GLIBC = "manylinux_2_34"
 
 sys.path.insert(0, str(ROOT / "core"))
 
@@ -50,7 +49,7 @@ def main(folder: Path) -> int:
             return _stop("\n".join(wrong))
         found = packages.problems(Path(made))
         if found:
-            return _stop("this cannot be public:\n  " + "\n  ".join(found))
+            return _stop("this cannot be handed out:\n  " + "\n  ".join(found))
         shutil.copytree(made, folder, dirs_exist_ok=True)
     print(f"In {folder}, and nothing in them says where they were made:")
     print("\n".join(f"  {path.name}  {path.stat().st_size / 1024:.0f} kB" for path in sorted(folder.iterdir())))
@@ -92,7 +91,7 @@ def _compiled(source: Path, made: str) -> str:
              for written in dict.fromkeys((str(path), Path(path).as_posix()))]
     environment = {**os.environ, "CARGO_ENCODED_RUSTFLAGS": "\x1f".join(flags), "PYO3_PYTHON": sys.executable,
                    "CARGO_TARGET_DIR": str(WORK / "compiled"), "CARGO_PROFILE_RELEASE_STRIP": "symbols"}
-    old = ["--compatibility", GLIBC] if sys.platform == "linux" else []
+    old = ["--compatibility", "manylinux_" + "_".join(map(str, packages.GLIBC))] if sys.platform == "linux" else []
     wrong = _run([sys.executable, "-m", "maturin", "build", "--release", "--locked", *old,
                   "--interpreter", sys.executable, "--manifest-path", str(source / "engine/python/Cargo.toml"),
                   "--out", made], source, environment)

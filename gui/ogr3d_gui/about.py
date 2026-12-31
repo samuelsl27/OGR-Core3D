@@ -10,6 +10,7 @@ from ogr3d_core import __version__
 from ogr3d_core.engines import Report, linked
 from ogr_ui.i18n import tr
 from PySide6.QtCore import Qt, qVersion
+from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (QApplication, QDialog, QDialogButtonBox, QGridLayout, QLabel, QPushButton, QVBoxLayout,
                                QWidget)
 
@@ -67,6 +68,7 @@ class About(QDialog):
         buttons.rejected.connect(self.reject)
         column.addWidget(buttons)
         close = buttons.button(QDialogButtonBox.StandardButton.Close)
+        close.setIcon(QIcon())  # that of some Linux is dark also in the dark theme
         close.setDefault(True)
         close.setFocus()
         self.resize(_WIDTH, column.totalHeightForWidth(_WIDTH))

@@ -13,7 +13,7 @@ from ogr3d_gui import testing
 from ogr3d_gui.about import About
 from ogr_ui.testing.columns import interface_fonts
 from PySide6.QtCore import qVersion
-from PySide6.QtWidgets import QApplication, QLabel
+from PySide6.QtWidgets import QApplication, QLabel, QPushButton
 
 #: 1366 x 768 at 150 %, without the taskbar of Windows (48) and the title (32).
 ROOM = (1366 / 1.5, 768 / 1.5 - 48 - 32)
@@ -57,6 +57,19 @@ class TestAbout:
                 assert dialog.copy.text() == "Copied"
             finally:
                 clipboard.setText(before)
+
+    def test_no_button_has_an_icon(self):
+        """Some Linux put their own ones, dark also in the dark theme."""
+        with testing.opened(PROGRAM) as window:
+            app = QApplication.instance()
+            before = app.styleSheet()
+            app.setStyleSheet(before + "QDialogButtonBox { dialogbuttonbox-buttons-have-icons: 1; }")
+            try:
+                dialog = About(window._name, window._version, window._reports, window)
+                buttons = dialog.findChildren(QPushButton)
+                assert len(buttons) == 2 and all(button.icon().isNull() for button in buttons)
+            finally:
+                app.setStyleSheet(before)
 
     def test_it_fits_in_a_small_screen(self):
         with testing.opened(PROGRAM) as window, interface_fonts() as letters:

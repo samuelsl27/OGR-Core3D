@@ -33,7 +33,7 @@ All the computation is written in Rust; the window and the files, in Python with
 
 [`AGENTS.md`](AGENTS.md) has the orders to prepare, compile and test it, in Spanish. It needs Python
 3.14 and Rust 1.99. It is made for Windows 11 and for 64-bit Linux with glibc 2.34 or later (Ubuntu
-22.04, Debian 12). So far it has only been tried on Windows.
+22.04, Debian 12). So far it has been tried on Windows 11 and on Ubuntu 22.04.
 
 What a program may use is listed in [`promised.toml`](core/ogr3d_core/promised.toml), and what changes
 from one version to the next, in [`CHANGELOG.md`](CHANGELOG.md).

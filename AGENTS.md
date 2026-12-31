@@ -64,7 +64,7 @@ py -3.14 -m venv .venv
 |---|---|
 | Pasar solo unas pruebas | Se añade parte del nombre del archivo, o `-k` y parte del nombre de la prueba. Así no vale para publicar |
 | Fiarse de las de tiempo | Se pasan sin compilar ni calcular nada más a la vez |
-| Dar por bueno algo de Rust | Además, en `engine/`, `cargo fmt --check` y `cargo clippy --all-targets`, sin avisos |
+| Dar por bueno algo de Rust | Además, se activa la `.venv` (`.venv\Scripts\Activate.ps1`) y, en `engine/`, `cargo fmt --check` y `cargo clippy --all-targets`, sin avisos |
 | Usar el motor sin Python | En `engine/`, `cargo run --release -p ogr3d-cli -- --help` |
 | Hacer los paquetes de una versión | `.venv\Scripts\python tools/packages.py` y una carpeta nueva. Se instalan sin Rust |
 | Trabajar a la vez aquí y en un programa | `.venv\Scripts\python tools/link.py` y la carpeta del programa. Para soltarlo, lo mismo con `--undo` |
@@ -75,7 +75,7 @@ py -3.14 -m venv .venv
 
 1. Un solo número, el mismo en Rust, en Python y en la etiqueta, y sin «en desarrollo». Una prueba lo mira.
 2. La línea del [registro de cambios](CHANGELOG.md), con su fecha y con lo que se ha probado y lo que no.
-3. Una pasada entera en Windows y otra en Linux que digan «vale para publicar» (`GOOD TO PUBLISH`).
+3. Una pasada entera en Windows que diga «vale para publicar» (`GOOD TO PUBLISH`), y otra en Linux, en GitHub, a la que solo le falten las de tiempo, que allí no se miden.
 4. La etiqueta y los paquetes, con el sí de la propietaria.
 5. El número siguiente, ya «en desarrollo».
 

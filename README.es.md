@@ -31,7 +31,7 @@ Todo el cálculo se escribe en Rust; la ventana y los archivos, en Python con Qt
 
 Las órdenes para prepararlo, compilarlo y probarlo están en [`AGENTS.md`](AGENTS.md). Pide Python 3.14 y
 Rust 1.99. Está pensado para Windows 11 y para Linux de 64 bits con glibc 2.34 o posterior (Ubuntu
-22.04, Debian 12). Por ahora solo se ha probado en Windows.
+22.04, Debian 12). Por ahora se ha probado en Windows 11 y en Ubuntu 22.04.
 
 Lo que puede usar un programa está en [`promised.toml`](core/ogr3d_core/promised.toml), y lo que cambia
 de una versión a otra, en el [registro de cambios](CHANGELOG.md).

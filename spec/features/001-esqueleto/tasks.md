@@ -100,7 +100,7 @@ En orden de dependencia. Media hora como mucho cada una, la prueba primero, y se
   - Hecho cuando: siguiendo `AGENTS.md` desde una copia nueva, se compila y pasan las pruebas.
 - [x] **T36** Ver la ventana en Windows, con `/ux-review`: dos idiomas, dos temas y solo con el teclado. RF-9 a RF-15
   - Hecho cuando: la lista de interfaz está marcada, con sus capturas miradas.
-- [ ] **T37** Todas las pruebas y la ventana, en Linux, en las máquinas de GitHub. La ventana, en capturas que hace `tools/pictures.py`
+- [x] **T37** Todas las pruebas y la ventana, en Linux, en las máquinas de GitHub. La ventana, en capturas que hace `tools/pictures.py`
   - Hecho cuando: pasan todas, y la ventana se ha visto en los dos idiomas y los dos temas.
 - [ ] **T38** Romper a propósito, una a una, las pruebas del reparto. RF-31
   - Hecho cuando: está escrito qué dijo cada una, y todo vuelve a verde.

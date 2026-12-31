@@ -125,9 +125,19 @@ class TestWhatIsNot:
         assert found and all(f"p/{module.name} (compiled)" in line for line in found), found
         assert any("path of a computer" in line for line in found), found
 
-    def test_the_program_made_without_the_recipe(self):
-        with tree({"ogr3d.exe": _rust.program().read_bytes()}) as root:
-            assert any("path of a computer" in line for line in check.problems(root))
+    def test_a_path_in_the_program(self):
+        """Put there: whether the compiler leaves one depends on how Rust was installed."""
+        program = _rust.program().read_bytes()
+        for path, said in (("q:" + "\\work", "q:" + "\\"), ("/ho" + "me/quim", "/ho" + "me/q")):
+            with tree({"ogr3d.exe": program + b"\0" + path.encode("ascii") + b"\0"}) as root:
+                found = check.problems(root)
+            assert f"ogr3d.exe (compiled): path of a computer: {said}" in found, found
+
+    def test_a_linux_newer_than_the_oldest_that_is_promised(self):
+        for asked, answer in (("2.2.5", []), ("2.34", []), ("2.35", ["2.35"]), ("2.100", ["2.100"]), ("3.0", ["3.0"])):
+            found = _found({"p/a.so": b"\x7fELF\0GLIBC_2.17\0GLIBC_" + asked.encode("ascii") + b"\0"})
+            assert found == [f"p-1-py3-none-any.whl: p/a.so (compiled): it needs glibc {newer}, and 2.34 is promised"
+                             for newer in answer], (asked, found)
 
     def test_a_good_one(self):
         assert _found({}) == []
