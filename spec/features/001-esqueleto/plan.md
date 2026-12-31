@@ -58,6 +58,7 @@ Aprobados con este plan. Ya están escritos allí.
 | Un motor que falta o no es el esperado se dice en una franja dentro de la ventana, con las dos versiones y qué hacer, y también en «Acerca de» | Un cuadro que hay que cerrar: se cierra sin leer, y después no queda rastro | RF-14 |
 | La ventana rehace sus menús y textos al cambiar de idioma | Avisar de que hay que reiniciar, como los programas 2D: la especificación pide que sea al momento, y una ventana vacía lo pone fácil | RF-10 |
 | Los datos que da un programa van en un solo objeto: nombre, versión, motores, textos en español y nombre para sus preferencias | Heredar de la ventana: el programa dependería de cómo está hecha por dentro | RF-8, RF-11 |
+| La ventana le dice a Windows su nombre y la orden que la abre, con `ctypes`, que viene con Python. Añadida el 2026-12-31 | Dejarlo para el acceso directo del instalador: sin instalar seguiría saliendo «Python». Otra biblioteca: sería una dependencia más para una sola llamada | RF-37 |
 
 ## Capas y archivos
 

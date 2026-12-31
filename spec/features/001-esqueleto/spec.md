@@ -63,6 +63,7 @@ Esta especificación crea un motor, un núcleo y una ventana **vacíos**, que no
 - **RF-13** (ubicuo): EL SISTEMA enseñará en «Acerca de», y dejará copiar, el nombre y la versión del programa, la del común, la de cada motor cargado, la de OGR-GUI y la de Qt, la licencia y el autor.
 - **RF-14** (no deseado): SI un motor no se puede cargar o es de otra versión que la esperada, ENTONCES EL SISTEMA abrirá la ventana igualmente y dirá cuál es, qué versión esperaba, cuál ha encontrado y qué hay que hacer.
 - **RF-15** (ubicuo): EL SISTEMA pasará todo texto visible por la función de traducción, y tendrá cada acción en un menú y en el buscador.
+- **RF-37** (ubicuo): EL SISTEMA dirá a Windows el nombre del programa y la orden que lo abre, para que la barra de tareas enseñe ese nombre, y no el de Python, y lo vuelva a abrir si alguien lo ancla.
 
 ### Lo que se promete a los programas
 
@@ -136,7 +137,7 @@ De la [guía de interfaz](../../constitution/guia-de-interfaz.md) aplica el §1 
 - [x] «Acerca de» se lee entero en una pantalla de 1366 × 768 y con la escala de Windows al 150 %.
 - [x] Todo se puede hacer con el teclado.
 
-**Vista en Windows el 2026-12-30**, con `/ux-review`: a 1366 × 768, con la escala al 100 % y al 150 %, en los dos idiomas y los dos temas, y recorrida entera con el teclado. Un solo hallazgo, de detalle, que es de OGR-GUI y está en las [peticiones](peticiones.md#a-ogr-gui). En Linux se mira con la tarea T37.
+**Vista en Windows el 2026-12-30**, con `/ux-review`: a 1366 × 768, con la escala al 100 % y al 150 %, en los dos idiomas y los dos temas, y recorrida entera con el teclado. Un solo hallazgo, de detalle, que es de OGR-GUI y está en las [peticiones](peticiones.md#a-ogr-gui). **En Ubuntu 22.04, el 2026-12-31**, en las capturas de GitHub: bien, en los dos idiomas y los dos temas.
 
 ## Casos límite
 
@@ -146,6 +147,7 @@ De la [guía de interfaz](../../constitution/guia-de-interfaz.md) aplica el §1 
 - La línea de órdenes con un archivo que no existe, y con uno cuya ruta lleva espacios, tildes y eñes.
 - Un tema o un idioma guardado que ya no existe: se usa el de partida.
 - Dos programas abiertos a la vez, cada uno con su tema y su idioma.
+- Un programa en una carpeta tan larga que su orden pasa de 255 letras, las que admite la barra de tareas de Windows: se abre igual, y allí se sigue llamando «Python».
 - Un nombre prohibido en mayúsculas, partido con un guion, pegado a un número, en el nombre de una rama o en los datos de una imagen. Los casos de prueba usan nombres inventados.
 - Un nombre prohibido borrado hoy, que sigue en el historial: la prueba falla. No hay lista de excepciones. Si ya se había subido, se para y se avisa a la propietaria, porque reescribir el historial lo decide ella.
 - Una copia descargada sin historial: la prueba cuenta como «no hecha», y esa pasada no vale para publicar.
@@ -204,3 +206,4 @@ Dudas de la revisión del 2026-12-30. La propietaria pidió que se contestaran c
 | 14 | ¿Solo se ocultan los nombres comerciales? ¿Quién guarda la lista que se puede leer? | Se oculta todo lo que se busca, y los datos personales no van ni en huella. La lista la guarda la propietaria fuera del repositorio, y quien colabora no la necesita. La prueba de los programas de bloques, de la que se parte, no mira correos, rutas de un ordenador, enlaces ni historial: eso es nuevo | RF-29 |
 | 15 | ¿Cómo sabe un programa qué está prometido si solo tiene los paquetes instalados? | La lista viaja dentro de ellos | RF-16 |
 | 16 | Al hacer Slip3D: su puerta tiene que leer tablas de Python y decir fila y columna, como la del común. ¿Las copia? | No. Se saca a una pieza, `door`, que solo usan las puertas. Decidido por la propietaria el 2026-12-30 | RF-23 |
+| 17 | Al validar Slip3D: en la barra de tareas de Windows el programa se llama «Python». ¿Se deja para el instalador? | No. Se arregla en la ventana, y así vale también sin instalar. Decidido por la propietaria el 2026-12-31 | RF-37 |

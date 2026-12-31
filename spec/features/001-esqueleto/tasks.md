@@ -91,6 +91,8 @@ En orden de dependencia. Media hora como mucho cada una, la prueba primero, y se
   - Hecho cuando: el lanzador de aquí lo usa, está en la lista de lo prometido y avisa si una prueba deja algo cambiado.
 - [x] **T33** Las pruebas de tiempo. RF-35
   - Hecho cuando: miden los dos topes, corren solas al final, y en GitHub se saltan y lo dicen.
+- [x] **T42** El nombre del programa en la barra de tareas de Windows. RF-37. Añadida el 2026-12-31, al validar Slip3D
+  - Hecho cuando: el botón de la barra dice el nombre, la orden que se le da abre el programa desde otra carpeta, y al cerrar no queda nada puesto.
 
 ## Cerrar
 
