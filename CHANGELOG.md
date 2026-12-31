@@ -4,9 +4,13 @@ Una parte por versión, la más nueva arriba. Mientras no sale, lleva «en desar
 
 Lo que un programa puede usar de este repositorio está en [`promised.toml`](core/ogr3d_core/promised.toml). Hasta la 1.0, quitar o cambiar algo de esa lista sube el segundo número de la versión; lo demás, el tercero. Todo cambio de la lista se dice aquí con su nombre entero, y si se quita o se cambia algo, con «**Qué hay que hacer:**» y lo que le toca a cada programa. Una prueba lo comprueba contra la última etiqueta.
 
-## 0.1.1 (en desarrollo)
+## 0.1.1 (2026-12-31)
 
-- Todavía nada.
+- En Windows, el botón de la barra de tareas lleva el nombre del programa, y no «Python». Si se ancla, vuelve a abrir el programa. Los programas no tienen que cambiar nada.
+
+**Probado.** En Windows 11, todas las pruebas, también las de tiempo, y el nombre leído en la barra con un programa abierto. En las máquinas de GitHub, todas menos las de tiempo, en Windows, en Linux (Ubuntu 22.04) y en Mac (macOS 15).
+
+**Sin probar.** Anclarlo con el ratón. Si la orden que abre el programa pasa de 255 letras, Windows no la admite: se abre igual, y en la barra se sigue llamando «Python».
 
 ## 0.1.0 (2026-12-31)
 
