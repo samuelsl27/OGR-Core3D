@@ -1,16 +1,16 @@
 # Validación 001. Esqueleto
 
-Tarea T40. Hecha el 2026-12-31 sobre el commit `fcd756a`, en el equipo de [referencia](../../constitution/tech-stack.md#7-sistemas-y-pruebas) y en las máquinas de GitHub. El mismo día se añadió el RF-37, que sale en la 0.1.1, y se repitieron las pasadas de este equipo.
+Tarea T40. Hecha el 2026-12-31, en el equipo de [referencia](../../constitution/tech-stack.md#7-sistemas-y-pruebas) y en las máquinas de GitHub. Primero sobre el commit `fcd756a`, y el mismo día otra vez sobre la v0.1.1, que añade el RF-37.
 
-**Veredicto**: los 37 requisitos se cumplen. **Falta una medida**, que no tiene límite: cuánto tarda en abrirse la ventana la primera vez que se enciende el equipo.
+**Veredicto**: los 37 requisitos se cumplen. Queda una medida, que no tiene límite y no frena el cierre: cuánto tarda en abrirse la ventana la primera vez tras encender el equipo. Está apuntada en la [hoja de ruta](../../constitution/roadmap.md#en-curso).
 
 ## Las pasadas
 
 | Dónde | Resultado |
 |---|---|
-| Windows 11, el equipo de referencia, con el RF-37 | 220 de 220, «vale para publicar» |
-| Windows y Ubuntu 22.04, sin el RF-37, en [GitHub](https://github.com/samuelsl27/OGR-Core3D/actions/runs/52921918342) | 213 de 215. Las dos que faltan son las de tiempo, que allí se saltan |
-| Windows, Ubuntu 22.04 y Mac con la etiqueta v0.1.0, en [GitHub](https://github.com/samuelsl27/OGR-Core3D/actions/runs/52921040236) | Lo mismo, y los paquetes de Windows y Linux |
+| Windows 11, el equipo de referencia, con la v0.1.1 | 220 de 220, «vale para publicar» |
+| Windows, Ubuntu 22.04 y Mac, antes de poner la etiqueta v0.1.1, en [GitHub](https://github.com/samuelsl27/OGR-Core3D/actions/runs/52995119171) | 218 de 220. Las dos que faltan son las de tiempo, que allí se saltan |
+| Los mismos, con la etiqueta v0.1.1, en [GitHub](https://github.com/samuelsl27/OGR-Core3D/actions/runs/52996380711) | Lo mismo, y los paquetes de Windows y Linux |
 | `cargo fmt --check` y `cargo clippy --all-targets` | Sin avisos |
 
 ## Los tiempos
@@ -19,7 +19,7 @@ Medidos solos, en el equipo de referencia. Es la mediana, sin contar la primera 
 
 | Qué | Como mucho | Medido |
 |---|---|---|
-| Abrir la ventana vacía | 2 s | 0,57 s, de 0,55 a 0,59 en cinco pasadas |
+| Abrir la ventana vacía | 2 s | 0,57 s, de 0,55 a 0,59 en cinco pasadas, sin el RF-37. Con él tarda lo mismo: 0,80 s frente a 0,79 s, alternando las dos con el equipo ocupado en otros cálculos |
 | La operación de prueba, con 1 000 000 × 3 | 20 ms | 4,7 ms, de 2,5 a 5,0 en veinte pasadas |
 | La primera apertura tras encender el equipo | Sin límite | **Sin medir**: hay que reiniciarlo |
 
@@ -43,7 +43,7 @@ Las pruebas de Python están en `tests/`, y las de Rust, con cada pieza. Todas p
 | RF-16, RF-17 | `test_promised_python`, `test_promised_rust` |
 | RF-18, RF-20 | `test_promised_changes` |
 | RF-19 | `test_version` |
-| RF-21 | `test_packages_made`, que los instala sin Rust. Los de la v0.1.0 los hizo GitHub |
+| RF-21 | `test_packages_made`, que los instala sin Rust. Los de la v0.1.0 y la v0.1.1 los hizo GitHub |
 | RF-22, RF-23 | `test_pieces` |
 | RF-24, RF-25 | `test_layers` |
 | RF-26 | `test_licence` |
@@ -67,7 +67,7 @@ Los casos límite de la [especificación](spec.md#casos-límite) también tienen
 | Criterio | Cómo está |
 |---|---|
 | La ventana, vista en Windows y en Linux, en los dos idiomas y los dos temas | Hecho. En Linux, en las capturas de GitHub |
-| La primera etiqueta, puesta, y OGR Slip3D la usa | Hecho: v0.1.0, y pasa sus pruebas con ella en Windows, Linux y Mac |
+| La primera etiqueta, puesta, y OGR Slip3D la usa | Hecho: v0.1.0, y después la v0.1.1. Pasa sus pruebas con las dos en Windows, Linux y Mac |
 | Qué ha salido de las tres preguntas | Escrito en el [ADR-0001](../../../docs/decisiones/ADR-0001-cinco-repositorios-y-un-lenguaje-por-capa.md#lo-que-ha-salido-de-la-especificación-001) y en [tecnología](../../constitution/tech-stack.md#4-lo-que-el-común-promete-a-los-programas) |
 | `AGENTS.md` explica cómo se compila y se prueba | Hecho, y seguido en una copia nueva |
 | Lo que hay que pedir a OGR-Core y a OGR-GUI | Escrito en [peticiones](peticiones.md). Con la etiqueta puesta, ya se puede pedir |
@@ -76,5 +76,5 @@ Los casos límite de la [especificación](spec.md#casos-límite) también tienen
 
 - **Windows no admite órdenes de más de 255 letras** en la barra de tareas. Medido en Windows 11; su documentación no lo dice. Un programa en una carpeta tan larga se abre igual, y allí se sigue llamando «Python».
 - **Anclarlo no se ha probado con el ratón.** Se ha comprobado que la orden que se le da a Windows abre el programa desde otra carpeta.
-- **Los paquetes de la v0.1.0 no duran.** GitHub los guarda hasta el 2027-03-31, y para bajarlos hace falta una cuenta. Después hay que volver a hacerlos desde la etiqueta, con `tools/packages.py`, que pide Rust. Para que duren hay que ponerlos en una página de versión de GitHub, y eso es publicar.
+- **Los paquetes de una versión no duran.** GitHub los guarda tres meses, hasta el 2027-03-31, y para bajarlos hace falta una cuenta. Después hay que volver a hacerlos desde la etiqueta, con `tools/packages.py`, que pide Rust. Para que duren hay que ponerlos en una página de versión de GitHub, y eso es publicar.
 - **Dos mensajes se pueden mejorar.** La prueba de la lista de huellas (RF-29) no dice qué línea está mal. La que busca Qt a escondidas (RF-24) dice qué módulo se cargaba, y no quién lo pide.

@@ -1,6 +1,6 @@
 # Especificación 001. Esqueleto
 
-> Estado: aprobada por la propietaria el 2026-12-30, con la clarificación y los tres cambios que pidió el [plan](plan.md#lo-que-hay-que-cambiar-en-la-especificación). En [tareas](tasks.md)
+> Estado: aprobada por la propietaria el 2026-12-30, con la clarificación y los tres cambios que pidió el [plan](plan.md#lo-que-hay-que-cambiar-en-la-especificación). **Hecha el 2026-12-31**: [validación](validacion.md)
 
 ## Dependencias
 

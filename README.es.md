@@ -5,7 +5,7 @@ del terreno, los archivos, los resultados y la ventana.
 
 [English version](README.md)
 
-> **Estado: el esqueleto, en curso.** Se compila, se prueba y abre una ventana. Todavía no calcula nada.
+> **Estado: hecho el esqueleto.** Se compila, se prueba y abre una ventana. Todavía no calcula nada.
 
 ## Qué es y qué no es
 

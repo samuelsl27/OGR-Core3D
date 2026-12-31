@@ -2,7 +2,7 @@
 
 > Estado: aprobado por la propietaria el 2026-12-30, con los tres cambios de la especificación y la lista de lo que se instala.
 
-Sin código. Cada apartado dice qué requisito cubre. Va con el [plan de Slip3D](https://github.com/samuelsl27/OGR-Slip3D/blob/main/spec/features/001-esqueleto/plan.md), que se hace a la vez.
+Sin código. Cada apartado dice qué requisito cubre. Va con el [plan de Slip3D](https://github.com/samuelsl27/OGR-Slip3D/blob/main/spec/completed/001-esqueleto/plan.md), que se hace a la vez.
 
 ## Lo que se ensayó antes de escribirlo
 

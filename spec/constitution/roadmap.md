@@ -12,7 +12,9 @@ Una fila por sesión, **antes de empezar**. Quien toque el formato del modelo, l
 
 | Qué | Pieza | ¿Toca algo de todos? | Desde |
 |---|---|---|---|
-| [001](../features/001-esqueleto/spec.md), esqueleto, a la vez que la de Slip3D | Todas | Sí: crea la lista de lo prometido y las puertas entre piezas | 2026-12-30 |
+| Nada | | | |
+
+**Queda una medida de la 001**, que no frena nada: cuánto tarda en abrirse la ventana la primera vez tras encender el equipo de referencia. Se mide antes de abrir OGR Slip3D ese día.
 
 ## 1. Para la primera entrega de OGR Slip3D
 
@@ -22,7 +24,7 @@ Esto es lo que pone el común. Lo que pone Slip3D está en su hoja de ruta.
 
 | N.º | Especificación | Funciones | Necesita | Estado |
 |---|---|---|---|---|
-| **001** | **Esqueleto.** Motor, núcleo e interfaz vacíos, la lista de lo prometido y la línea de órdenes. Pruebas de las capas, de nombres prohibidos y de licencia. Lanzador y máquinas de GitHub. **Se hace a la vez que la 001 de Slip3D**, que arranca usándolo: ahí se comprueba cómo se junta lo compilado de los dos, en Windows y Linux | — | — | [Especificación](../features/001-esqueleto/spec.md) y [plan](../features/001-esqueleto/plan.md) aprobados; en [implementación](../features/001-esqueleto/tasks.md) |
+| **001** | **Esqueleto.** Motor, núcleo e interfaz vacíos, la lista de lo prometido y la línea de órdenes. Pruebas de las capas, de nombres prohibidos y de licencia. Lanzador y máquinas de GitHub. **Se hace a la vez que la 001 de Slip3D**, que arranca usándolo: ahí se comprueba cómo se junta lo compilado de los dos, en Windows y Linux | — | — | **Hecha** el 2026-12-31: [especificación](../completed/001-esqueleto/spec.md) y [validación](../completed/001-esqueleto/validacion.md) |
 | **002** | **Formato del modelo y lista de órdenes**, con materiales, unidades y avisos, y un ejemplo de cada tipo de cálculo | INT-01, INT-02, INT-03, INT-06, INT-16, AUT-01, AUT-02, GEO-21, MAT-01, MAT-02 | 001 · preguntas B y C | Sin empezar |
 | **003** | **Superficies**: leer un terreno, triangular, simplificar, reparar y qué cota hay aquí | GEO-09, GEO-10, GEO-12, IOX-01, IOX-03 | 001 · *002* | Sin empezar |
 | **004** | **Lista de piezas**: estratos desde sondeos, límite, prioridad, nivel de agua, y **qué hay en cada columna** | GEO-01, GEO-02, GEO-07, GEO-14, GEO-15, AGU-01 | 002, 003 | Sin empezar |
