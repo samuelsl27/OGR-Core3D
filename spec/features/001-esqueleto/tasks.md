@@ -59,7 +59,7 @@ En orden de dependencia. Media hora como mucho cada una, la prueba primero, y se
   - Hecho cuando: arrancan, y con otra versión de Python no se instalan y se dice por qué.
 - [x] **T21** `tools/link.py`: enlazar este repositorio con un programa, y soltarlo. H1
   - Hecho cuando: con un programa inventado, git no ve ningún cambio en él, su motor usa el código de esta carpeta, y al soltarlo no queda nada.
-- [ ] **T22** Primera pasada en Linux: el motor, los paquetes y el lanzador. RF-21. En las máquinas de GitHub
+- [x] **T22** Primera pasada en Linux: el motor, los paquetes y el lanzador. RF-21. En las máquinas de GitHub
   - Hecho cuando: pasan las pruebas que haya, y los paquetes no piden una glibc mayor que la 2.34.
 
 ## Lo prometido
@@ -102,8 +102,8 @@ En orden de dependencia. Media hora como mucho cada una, la prueba primero, y se
   - Hecho cuando: la lista de interfaz está marcada, con sus capturas miradas.
 - [x] **T37** Todas las pruebas y la ventana, en Linux, en las máquinas de GitHub. La ventana, en capturas que hace `tools/pictures.py`
   - Hecho cuando: pasan todas, y la ventana se ha visto en los dos idiomas y los dos temas.
-- [ ] **T38** Romper a propósito, una a una, las pruebas del reparto. RF-31
-  - Hecho cuando: está escrito qué dijo cada una, y todo vuelve a verde.
+- [x] **T38** Romper a propósito, una a una, las pruebas del reparto. RF-31
+  - Hecho cuando: está escrito qué dijo cada una, y todo vuelve a verde. En [faltas](faltas.md).
 - [ ] **T39** La etiqueta v0.1.0 y sus paquetes para Windows y Linux. RF-18, RF-19, RF-21. **Pide permiso aparte** para guardar en git, subir, etiquetar y publicar
   - Hecho cuando: la última pasada dice «vale para publicar», la etiqueta está en GitHub y el registro de cambios dice qué ha salido en Mac.
 - [ ] **T40** Validación final. Todos los requisitos. **Espera a Slip3D T17**, que pasa sus pruebas con la etiqueta
