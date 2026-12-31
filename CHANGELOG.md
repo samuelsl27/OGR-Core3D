@@ -4,7 +4,7 @@ Una parte por versión, la más nueva arriba. Mientras no sale, lleva «en desar
 
 Lo que un programa puede usar de este repositorio está en [`promised.toml`](core/ogr3d_core/promised.toml). Hasta la 1.0, quitar o cambiar algo de esa lista sube el segundo número de la versión; lo demás, el tercero. Todo cambio de la lista se dice aquí con su nombre entero, y si se quita o se cambia algo, con «**Qué hay que hacer:**» y lo que le toca a cada programa. Una prueba lo comprueba contra la última etiqueta.
 
-## 0.1.0 (en desarrollo)
+## 0.1.0 (2026-12-31)
 
 La primera. Todo lo que promete es nuevo, así que ningún programa tiene que cambiar nada.
 
@@ -12,3 +12,7 @@ La primera. Todo lo que promete es nuevo, así que ningún programa tiene que ca
 - El núcleo, `ogr3d_core`: la versión, la lista de lo prometido, comprobar que un motor es el esperado, saber si este repositorio está enlazado, y lo que cada repositorio comprueba de sí mismo.
 - La ventana, `ogr3d_gui`: los datos de un programa y abrirla, con sus menús, los dos idiomas, los dos temas, «Acerca de» y el aviso de un motor que falta o no es el esperado. También lo que necesita un programa para probar la suya.
 - Las piezas de Rust que puede usar el motor de un programa: `ogr3d-base`, `ogr3d-terrain` y `ogr3d-door`, que es para su puerta a Python.
+
+**Probado.** En Windows 11, todas las pruebas, también las de tiempo, y la ventana a la vista. En las máquinas de GitHub, todas menos las de tiempo, en Windows, en Linux (Ubuntu 22.04) y en Mac (macOS 15, con procesador de Apple); la ventana, en capturas hechas en Linux. En Mac pasan, aunque no se promete.
+
+**Sin probar.** Un Linux con su escritorio, Debian 12 y la ventana en Mac.
