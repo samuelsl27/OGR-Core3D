@@ -11,10 +11,13 @@ requires-python = "==3.14.*"
 license = "AGPL-3.0-or-later"
 authors = [{name = "Samuel Sáez López"}]
 dynamic = ["version"]
+# The units of the suite and, for the tests, its runner and its leak check. The tag
+# is written only here: who installs the core gets it, and does not ask for its own.
+dependencies = ["ogr-core @ git+https://github.com/samuelsl27/OGR-Core@refs/tags/v0.2.39"]
 
 [project.optional-dependencies]
-# The runner of the tests and its leak check. No program needs it.
-test = ["ogr-core @ git+https://github.com/samuelsl27/OGR-Core@refs/tags/v0.2.39"]
+# Nothing of its own now. The order that prepares the repository names it.
+test = []
 
 [tool.setuptools.dynamic]
 version = {attr = "ogr3d_core.__version__"}

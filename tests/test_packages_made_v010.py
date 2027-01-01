@@ -18,6 +18,7 @@ from pathlib import Path
 import _rust
 import numpy
 import ogr3d_core
+import ogr_core
 import pytest
 from _trees import tree
 from ogr3d_core.checks import names
@@ -58,14 +59,15 @@ def packages() -> Path:
 
 @cache
 def _installed() -> tuple[Path, subprocess.CompletedProcess]:
-    """An empty Python with the packages in it, and what pip said. NumPy, which
-    comes from the internet, is copied from the Python that is running."""
+    """An empty Python with the packages in it, and what pip said. NumPy and OGR Core,
+    which come from the internet, are copied from the Python that is running."""
     folder = _folder("Programas de año ñ")
     _run(sys.executable, "-m", "venv", "--without-pip", folder)
     python = folder / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     site = Path(_run(python, "-c", "import sysconfig; print(sysconfig.get_path('purelib'))").stdout.strip())
-    for path in Path(numpy.__file__).parents[1].glob("numpy*"):
-        shutil.copytree(path, site / path.name, ignore=shutil.ignore_patterns("tests", "__pycache__"))
+    for brought in (numpy, ogr_core):
+        for path in Path(brought.__file__).parents[1].glob(f"{brought.__name__}*"):
+            shutil.copytree(path, site / path.name, ignore=shutil.ignore_patterns("tests", "__pycache__"))
     return python, _pip(python, "ogr3d-core", "ogr3d-engine", "ogr3d-gui")
 
 
@@ -181,6 +183,18 @@ class TestInstalled:
         assert done.returncode == 0, done.stderr
         assert "(2, (4.0, 1.5))" in done.stdout and "Programas de año ñ" in done.stdout, done.stdout
         assert done.stdout.split()[-1] == "str", done.stdout
+
+    def test_the_core_brings_the_units_of_the_suite(self):
+        """Without the libraries that OGR Core asks for, which are not in this Python."""
+        python, _ = _installed()
+        code = ("from importlib.metadata import requires; print(*requires('ogr3d-core'), sep='\\n'); "
+                "from ogr_core.units import Quantity, get_system; "
+                "print(get_system('metric_kpa').label_for(Quantity.PRESSURE)); import scipy")
+        done = _run(python, "-c", code, env=_without_rust(), cwd=python.parent)
+        said = done.stdout.splitlines()
+        assert len(said) == 2 and said[0].startswith("ogr-core") and "@refs/tags/v" in said[0], done.stdout + done.stderr
+        assert "extra" not in said[0], said
+        assert said[1] == "kPa" and "No module named 'scipy'" in done.stderr, done.stdout + done.stderr
 
     def test_the_program_starts_with_nothing_else(self):
         program = next(path for path in packages().iterdir() if path.stem == "ogr3d")

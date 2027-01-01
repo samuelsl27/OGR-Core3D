@@ -68,8 +68,9 @@ class TestRust:
         assert not found, "\n".join(found)
 
     def test_the_pieces_that_a_program_can_use(self):
-        assert {name.split("::")[0] for name in promised.load().rust} == {"ogr3d_base", "ogr3d_door", "ogr3d_terrain"}
-        assert [folder.name for folder in _promised.pieces(_rust.ENGINE)] == ["base", "door", "terrain"]
+        pieces = ["base", "door", "model", "terrain"]
+        assert sorted({name.split("::")[0] for name in promised.load().rust}) == [f"ogr3d_{piece}" for piece in pieces]
+        assert [folder.name for folder in _promised.pieces(_rust.ENGINE)] == pieces
 
     def test_a_good_one(self):
         assert _found() == []

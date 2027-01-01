@@ -4,10 +4,11 @@
 //! The stamp of the code of a piece: a count that changes when the code does.
 //!
 //! It says whether what is compiled is still what is written. It does not
-//! protect from anybody. It takes the `Cargo.toml`, the `build.rs` and the
-//! `.rs` files of `src`, by the order of their names and without carriage
-//! returns, so that it is the same on Windows and on Linux. `ogr3d_core.stamp`
-//! does the same count in Python: whoever changes one changes the other.
+//! protect from anybody. It takes the `Cargo.toml`, the `build.rs` and, of
+//! `src`, the `.rs` files and the `.json` ones, which are compiled inside. They
+//! go by the order of their names and without carriage returns, so that it is
+//! the same on Windows and on Linux. `ogr3d_core.stamp` does the same count in
+//! Python: whoever changes one changes the other.
 
 use std::path::{Path, PathBuf};
 use std::{env, fs, io};
@@ -55,7 +56,7 @@ fn list(folder: &Path, inside: &str, files: &mut Vec<String>) -> io::Result<()> 
         let name = format!("{inside}/{}", entry.file_name().to_string_lossy());
         if entry.file_type()?.is_dir() {
             list(folder, &name, files)?;
-        } else if name.ends_with(".rs") {
+        } else if name.ends_with(".rs") || name.ends_with(".json") {
             files.push(name);
         }
     }

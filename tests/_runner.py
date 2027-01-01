@@ -13,9 +13,9 @@ says so, and with which order.
 
 Each run ends saying whether it is good to publish, and why not.
 
-OGR Core is here for its runner and its leak check only. It is installed from
-the tag that the ``test`` extra of ``core/pyproject.toml`` asks for, and a run
-on any other version is refused.
+The runner is that of OGR Core, which the core also uses for its units. It is
+installed from the tag that ``core/pyproject.toml`` asks for, and a run on any
+other version is refused.
 """
 from __future__ import annotations
 
@@ -45,7 +45,7 @@ def pinned() -> dict:
     The tag is written in full (``@refs/tags/v0.2.39``), so that a branch with
     the same name can never answer for it."""
     data = tomllib.loads((_ROOT / "core" / "pyproject.toml").read_text(encoding="utf-8"))
-    for wanted in data["project"]["optional-dependencies"]["test"]:
+    for wanted in data["project"]["dependencies"]:
         found = re.fullmatch(r"ogr-core @ git\+https://\S+@refs/tags/v(\d+\.\d+\.\d+)", wanted)
         if found:
             return {"ogr_core": found.group(1)}
@@ -58,7 +58,7 @@ def config() -> dict:
 
 if __name__ == "__main__":
     if not pinned():
-        print("core/pyproject.toml does not ask for ogr-core by a tag in its 'test' extra: "
-              "there is nothing to check the runner's core against.")
+        print("core/pyproject.toml does not ask for ogr-core by a tag: there is nothing to "
+              "check the one that is installed against.")
         sys.exit(2)
     sys.exit(verdict.cli(_TESTS, **config()))

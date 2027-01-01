@@ -1,0 +1,153 @@
+# Tareas 002. Formato del modelo y lista de órdenes
+
+> Estado: aprobadas por la propietaria el 2027-01-01. Se le enseña el resultado **al acabar cada bloque**, como en la 001, y se le pide entonces permiso para guardarlo en git.
+
+En orden de dependencia. Media hora como mucho cada una, la prueba primero, y se marca `[x]` al terminarla con todas las pruebas en verde. Una cada vez.
+
+Vale para todas:
+
+- Lo que se promete a los programas se apunta en `promised.toml` y en el registro de cambios **en la misma tarea que lo añade**.
+- Un texto que se ve lleva su español en la misma tarea.
+- Una prueba que vigila algo lleva **su caso que falla**.
+
+## 1. Preparar
+
+- [x] **T1** OGR-Core pasa de las pruebas del núcleo a lo que instala, con la misma etiqueta. El lanzador la lee de ahí, y `THIRD_PARTY.md` y [tecnología §6](../../constitution/tech-stack.md#6-licencias-de-lo-que-se-usa) dicen las licencias de lo que trae. RF-19
+  - Hecho cuando: la orden de preparar el repositorio es la misma; el lanzador se niega con otra versión; los paquetes arrancan en un Python vacío; y pedir las unidades no carga SciPy ni ninguna otra de sus bibliotecas.
+- [x] **T2** La pieza `model`, vacía, y las tres bibliotecas de Rust, apuntadas en `pieces.toml`, en `THIRD_PARTY.md` y en tecnología. RF-2, RF-53
+  - Hecho cuando: 300 000 números al azar, los más grandes y los más pequeños que caben se leen en Rust con los mismos ocho bytes que en Python. **Si no salen iguales, se para y se cuenta**: el plan depende de eso.
+- [x] **T3** La huella del código de una pieza cuenta también sus `.json`, en Rust y en Python. RF-53
+  - Hecho cuando: cambiar una letra de un `.json` cambia las dos cuentas, y siguen siendo iguales.
+
+## 2. Qué puede llevar un proyecto
+
+- [ ] **T4** El aviso: nombre fijo, nivel, qué pasa, dónde y cómo seguir, en inglés y en español. La ventana añade la lista en español a las suyas. RF-45
+  - Hecho cuando: se lee en los dos idiomas sin ventana, y una prueba falla con un texto sin su español.
+- [ ] **T5** `format.json`, con la parte común del [ejemplo del plan](plan.md#el-archivo-del-proyecto). El motor se lo da a Python. Las dos adiciones a los [convenios](../../constitution/convenios.md). RF-5, RF-24, RF-25, RF-32
+  - Hecho cuando: cada dato dice qué es, sus límites, su valor de partida, si cuenta para la huella y desde qué versión está; y una prueba falla si a uno le falta algo.
+- [ ] **T6** Las clases de datos sencillas: número con su magnitud, entero, sí o no, texto, opciones, color y día. RF-33, RF-63
+  - Hecho cuando: cada una se prueba en su límite y pasado; «1,5» como texto, infinito y `NaN` no entran; y el aviso dice por qué y entre qué límites valdría.
+- [ ] **T7** Las clases que señalan algo: punto, pieza, material, copia, sitio de unas caras, lista y ficha. RF-29, RF-30, RF-63
+  - Hecho cuando: una regla admite una pieza o dos, una dirección de 350° a 10° y hacia dónde miran; una cara suelta es una pieza y un punto; y de cualquier dato se saca qué piezas, materiales y copias nombra.
+- [ ] **T8** El modelo, que no se modifica, con sus piezas, materiales y copias, y las identidades. RF-24, RF-32, RF-60
+  - Hecho cuando: cambiar una pieza da otro modelo que comparte las demás con el primero, y una identidad quitada no se vuelve a dar.
+- [ ] **T9** Escribir el modelo como texto. RF-2, RF-3, RF-5, RF-33
+  - Hecho cuando: el mismo modelo da el mismo texto por dos caminos distintos, y un dato vacío no se escribe.
+- [ ] **T10** Leerlo. RF-2, RF-4, RF-7
+  - Hecho cuando: un modelo vacío y uno a medias vuelven iguales; un error de escritura dice su línea; no entran `1e999`, `NaN`, un dato repetido ni uno que no se conoce; `-0` y `-0.0` se leen igual en los dos lados (visto en la T2: Python lee `-0` como cero, y Rust, como menos cero); y si es de una versión posterior, dice cuál hace falta.
+- [ ] **T11** Un dato que una orden no habría admitido: se abre, se dice cuál es y no deja calcular. RF-57
+  - Hecho cuando: pasa con un peso negativo, con dos nombres iguales y con una pieza que no existe.
+- [ ] **T12** Los datos de un programa que no está y los grupos que no se conocen. RF-8, RF-34, RF-58
+  - Hecho cuando: salen iguales después de cambiar el modelo y volver a guardarlo, se dice que están, y se sabe qué piezas y materiales usan.
+- [ ] **T13** Abrir una versión anterior, con un formato 2 inventado. RF-6, RF-33
+  - Hecho cuando: lee entero uno de la versión 1, dice qué ha puesto, lo deja escrito, y no rellena ninguna propiedad de un material.
+
+## 3. Las órdenes
+
+- [ ] **T14** El proyecto: dar una orden, deshacer y rehacer. La primera, `project.set`, con el título, el autor, la empresa y los comentarios. RF-17, RF-36, RF-37, RF-39, RF-41
+  - Hecho cuando: 1000 órdenes se deshacen y se rehacen y cada modelo es el que era; una que falla o que no cambia nada no deja paso; y el autor nunca sale del ordenador.
+- [ ] **T15** Los datos de una orden: nombres, coordenadas reales y unidades del archivo. RF-26, RF-38, RF-61
+  - Hecho cuando: un nombre vacío o repetido no entra, sin contar mayúsculas, espacios a los lados ni la ñ de un Mac; uno que no existe dice los que hay; y la misma orden hace lo mismo con el proyecto visto en libras.
+- [ ] **T16** Varias órdenes en un solo paso. RF-40
+  - Hecho cuando: si falla la tercera de cinco, el modelo es el de antes de la primera; y si van bien, se deshacen de una vez.
+- [ ] **T17** Las unidades: `units.py`, `project.units` y las del proyecto nuevo. RF-18, RF-19, RF-20
+  - Hecho cuando: los seis sistemas salen de las definiciones con error relativo menor que 10⁻¹²; cambiar de sistema no toca ningún número guardado; y un proyecto nuevo dice en qué unidades está.
+- [ ] **T18** Los materiales: añadir, copiar, cambiar y quitar, y qué peso vale encima y debajo del agua. RF-27, RF-28, RF-32, RF-34, RF-35
+  - Hecho cuando: copiar lleva también los grupos que no se conocen; cambiar el nombre no suelta ninguna pieza; y los cuatro casos de peso (ninguno, uno, dos y solo el saturado) dan lo que dice la especificación.
+- [ ] **T19** Las piezas: añadir, cambiar, mover y quitar. RF-24, RF-25, RF-27, RF-28, RF-60
+  - Hecho cuando: entran los ocho papeles y ninguno más; moverla o cambiarle el nombre no suelta nada; y al quitar una que se usa, se dice en ese momento quién se ha quedado sin ella, con su último nombre.
+- [ ] **T20** Traer un archivo a la carpeta de trabajo, y compararlo con su copia. RF-13, RF-14
+  - Hecho cuando: guarda lo que pide RF-13 y no la carpeta; uno vacío no entra; el mismo traído dos veces es una copia; y dos distintos con el mismo nombre se guardan los dos, y se dice cómo se llama el segundo.
+- [ ] **T21** Cambiar una copia por otro archivo, y quitarla. RF-15, RF-16, RF-28
+  - Hecho cuando: lo que venía de la antigua viene de la nueva; deshacerlo devuelve la antigua, byte a byte; y una copia que nadie usa sigue ahí hasta que se quita.
+- [ ] **T22** El origen. RF-21, RF-22, RF-23
+  - Hecho cuando: sale (680 000; 4 160 000) del ejemplo; con 10 000 m justos no se pone; con coordenadas negativas baja al kilómetro; si lo primero estaba cerca del cero, se pone con lo que entre después; se deshace con la orden que lo puso; y cambiarlo no mueve nada.
+
+## 4. Guardar y abrir
+
+- [ ] **T23** El archivo: guardar, guardar con otro nombre y abrir, con las copias comprobadas y en su carpeta de trabajo. RF-1, RF-2, RF-4, RF-5, RF-12
+  - Hecho cuando: el modelo y las copias vuelven iguales; dos guardados del mismo modelo son el mismo archivo, byte a byte; otro descompresor lo abre; se puede deshacer después de guardar; y al cerrar no queda la carpeta de trabajo.
+- [ ] **T24** Un fallo a mitad de guardar. RF-9
+  - Hecho cuando: con el disco lleno, con un corte a medias, sin permiso y con el archivo cogido por otro, el anterior queda igual byte a byte, no queda basura al lado y se dice qué ha pasado.
+- [ ] **T25** No pisar lo que no es suyo, y avisar al pasar de una versión del formato a otra. RF-10, RF-56
+  - Hecho cuando: pide confirmación con un archivo ajeno y con el suyo cambiado por otro programa, y no la pide con el suyo sin tocar.
+- [ ] **T26** Un archivo preparado para hacer daño, o que no es un proyecto. RF-7, RF-11
+  - Hecho cuando: no se abre el que quiere escribir fuera de su carpeta, el que dice llevar menos de lo que lleva, el cortado ni el que no es un proyecto; fuera de la carpeta de trabajo no aparece nada; y se dice qué pasa.
+- [ ] **T27** Una copia dañada. RF-57
+  - Hecho cuando: el proyecto se abre, dice cuál es, no deja calcular, y cambiarla por una buena lo arregla.
+- [ ] **T28** Nombres y rutas difíciles. RF-1, RF-13
+  - Hecho cuando: van y vuelven tildes, eñes, signos que Windows no admite y una carpeta de más de 260 letras, también pidiéndola como en un Windows que no las tiene activadas.
+
+## 5. Comprobar el modelo
+
+- [ ] **T29** Lo que impide calcular, de la [tabla](spec.md#los-avisos). RF-31, RF-46, RF-47
+  - Hecho cuando: cada fila tiene su caso que salta y su caso que no, y una propiedad vacía en un material sin usar no impide nada.
+- [ ] **T30** Lo que solo avisa, juntando los de la misma clase. RF-16, RF-46
+  - Hecho cuando: cada fila tiene sus dos casos, tres materiales sin usar son un aviso con su cuenta, y de una copia que sobra se dice cuánto ocupa.
+- [ ] **T31** Dar por visto un aviso, y volver atrás. RF-48
+  - Hecho cuando: sobrevive a guardar y abrir, se deshace, no se puede con uno que impide calcular, y vuelve a salir si entra otro material o cambia un valor.
+
+## 6. Lo que añade un programa
+
+- [ ] **T32** `Addon`, con los datos y las órdenes de un programa. RF-12, RF-21, RF-49, RF-50, RF-63
+  - Hecho cuando: los de un programa inventado se guardan, se deshacen y siguen a una pieza que cambia de nombre, igual que los comunes; y un punto suyo con coordenadas grandes pone el origen.
+- [ ] **T33** Sus grupos, sus avisos, qué propiedades necesita y su propia versión. RF-34, RF-46, RF-49, RF-58
+  - Hecho cuando: falta una propiedad que necesita y no se puede calcular; sus avisos salen con los demás; un dato suyo de una versión anterior se convierte; y de una posterior, no se abre y se dice.
+- [ ] **T34** Dos programas inventados sobre el mismo proyecto. RF-8, RF-12, RF-58, RF-59
+  - Hecho cuando: cada uno abre y guarda el del otro en el mismo archivo sin perder nada, y se ve si dos grupos tienen el mismo nombre y distinto contenido.
+
+## 7. El guion
+
+- [ ] **T35** Escribirlo. RF-42, RF-62
+  - Hecho cuando: es Python que se entiende al leerlo, lleva las órdenes que siguen en pie aunque pasen de 200, también las de un programa, y dice las unidades, el autor, la empresa, el día, la huella de cada archivo y de qué proyecto partía.
+- [ ] **T36** Repetirlo. RF-43, RF-62
+  - Hecho cuando: da el mismo modelo otro día y en otra carpeta; encuentra un archivo al que se le ha cambiado el nombre; y dice si un archivo o el proyecto de partida no son los mismos.
+- [ ] **T37** 500 modelos hechos con órdenes al azar, siempre los mismos, desde Python y con Qt prohibido. RF-2, RF-39, RF-42, RF-44
+  - Hecho cuando: guardar y abrir, deshacer hasta el principio y rehacer, y repetir el guion dan el mismo modelo en todos.
+
+## 8. Los ejemplos
+
+- [ ] **T38** La búsqueda de lo que no puede ser público mira dentro de un proyecto. RF-55
+  - Hecho cuando: encuentra una ruta inventada en el modelo, en una copia y en el nombre de una copia, y dice dónde. **Va antes que los ejemplos**, para que entren ya mirados.
+- [ ] **T39** Ejemplo de estabilidad de un talud. RF-54
+  - Hecho cuando: su guion lo rehace igual, y lleva lo que dice la [tabla](spec.md#los-ejemplos): un archivo, tres capas, límite, agua, los dos tipos de peso y coordenadas grandes.
+- [ ] **T40** Ejemplo de caída de rocas. RF-54
+  - Hecho cuando: lo mismo, con dos zonas, materiales sin peso y desde dónde salen las rocas.
+- [ ] **T41** Ejemplo de alcance de una masa. RF-54
+  - Hecho cuando: lo mismo, con un cuerpo y un grupo que no usa nadie más.
+- [ ] **T42** Ejemplo de tensión y deformación. RF-54
+  - Hecho cuando: lo mismo, con apoyos puestos con una regla, una carga en una cara suelta y la misma resistencia que el primero. Si algún ejemplo no cabe en el formato, **se para y se cuenta**.
+
+## 9. La huella y el motor
+
+- [ ] **T43** La huella del modelo, en Python. RF-51
+  - Hecho cuando: cambiando uno a uno todos los datos de los cuatro ejemplos, cambia solo con los que cuentan; y no cambia por un nombre, un color, las unidades en que se ve, los datos de otro programa ni un formato posterior.
+- [ ] **T44** El motor lee el modelo. RF-52, RF-53
+  - Hecho cuando: lee los cuatro ejemplos, y una prueba compara con Python dato a dato y dice en qué se diferencian.
+- [ ] **T45** El motor aplica los límites, y lee los datos de los programas y las versiones anteriores. RF-6, RF-53, RF-57, RF-58
+  - Hecho cuando: con los casos de T11, T12 y T13 dice lo mismo que Python.
+- [ ] **T46** La huella, en el motor. RF-51, RF-53
+  - Hecho cuando: es la misma que la de Python en los cuatro ejemplos y en los 500 modelos de T37, y SHA-256 da los ejemplos publicados con su norma.
+- [ ] **T47** `ogr3d model`. RF-11, RF-52
+  - Hecho cuando: sin Python a la vista, abre los cuatro ejemplos, dice qué llevan y la huella de cada programa, y avisa de que no ha mirado si las copias están dañadas.
+- [ ] **T48** Unos treinta archivos malos, iguales para los dos lectores. RF-7, RF-11, RF-53
+  - Hecho cuando: los dos aceptan y rechazan los mismos, y ninguno se cuelga ni acaba sin decir por qué.
+
+## 10. Cerrar
+
+- [ ] **T49** Los seis [tiempos máximos](spec.md#tiempo-máximo), con el modelo de referencia hecho en el momento
+  - Hecho cuando: están medidos en el equipo de referencia sin nada más corriendo, cumplen, y en GitHub se saltan y lo dicen.
+- [ ] **T50** El documento del formato y la lista de nombres de grupos, en `docs/`. RF-34
+  - Hecho cuando: explica cada parte del archivo y cómo se saca la huella, y una prueba falla si falta en él un dato de `format.json` o un grupo de los ejemplos.
+- [ ] **T51** [Tecnología §8](../../constitution/tech-stack.md#8-los-demás-contratos), sin «propuesta» en el modelo ni en las órdenes. Escrito, fuera de este repositorio, lo que hay que pedir a OGR-Core y a Slip3D
+  - Hecho cuando: dice lo que hay hecho, y los dos pedidos están listos para pegar en una sesión de cada uno.
+- [ ] **T52** Un archivo de más de 4 GB, una vez. RF-1, RF-2
+  - Hecho cuando: va y vuelve igual, y está escrito cuánto ha tardado. Se mira antes que haya sitio en el disco, y después se borra.
+- [ ] **T53** Slip3D con este común, enlazado y sin cambiar nada allí
+  - Hecho cuando: pasan sus pruebas, y al soltarlo su repositorio queda como estaba.
+- [ ] **T54** Todas las pruebas en Linux, en las máquinas de GitHub. **Pide permiso aparte** para guardar en git y subir
+  - Hecho cuando: pasan todas menos las de tiempo, y la huella de los ejemplos es la misma que en Windows.
+- [ ] **T55** Validación final. Todos los requisitos
+  - Hecho cuando: cada requisito tiene su prueba en verde, los tiempos están medidos, la lista de interfaz está marcada, pasan todas las pruebas y la especificación está en `spec/completed/`.
+
+La etiqueta v0.1.2 y sus paquetes no están en esta lista. Se hacen cuando la propietaria lo pida.

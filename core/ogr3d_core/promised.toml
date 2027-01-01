@@ -84,6 +84,10 @@ fn(folder: &Path) -> io::Result<String>
 Errors: If one of its files cannot be read.
 '''
 
+# ---- the model as it is written in a project
+
+"ogr3d_model::PIECE" = "const Piece"
+
 # ---- the terrain
 
 "ogr3d_terrain::PIECE" = "const Piece"

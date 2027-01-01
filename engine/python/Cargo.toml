@@ -25,6 +25,7 @@ doctest = false
 [dependencies]
 ogr3d-base.workspace = true
 ogr3d-door.workspace = true
+ogr3d-model.workspace = true
 ogr3d-terrain.workspace = true
 pyo3 = { workspace = true, features = ["extension-module"] }
 

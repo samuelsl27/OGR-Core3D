@@ -10,7 +10,7 @@ use ogr3d_base::{piece, Piece};
 use ogr3d_door::Table;
 use pyo3::prelude::*;
 
-const PIECES: [Piece; 4] = [ogr3d_base::PIECE, ogr3d_terrain::PIECE, ogr3d_door::PIECE, piece!()];
+const PIECES: [Piece; 5] = [ogr3d_base::PIECE, ogr3d_model::PIECE, ogr3d_terrain::PIECE, ogr3d_door::PIECE, piece!()];
 
 #[pyfunction]
 fn version() -> &'static str {

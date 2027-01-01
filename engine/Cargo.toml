@@ -4,7 +4,7 @@
 # The engine: one crate for each piece. Which one may use which is in pieces.toml.
 
 [workspace]
-members = ["base", "terrain", "cli", "door", "python", "promised"]
+members = ["base", "model", "terrain", "cli", "door", "python", "promised"]
 resolver = "2"
 
 [workspace.package]
@@ -20,6 +20,7 @@ publish = false
 [workspace.dependencies]
 ogr3d-base = { path = "base" }
 ogr3d-door = { path = "door" }
+ogr3d-model = { path = "model" }
 ogr3d-terrain = { path = "terrain" }
 numpy = "0.30.0"
 pyo3 = "0.30.1"

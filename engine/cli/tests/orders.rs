@@ -42,7 +42,7 @@ fn version_says_the_engine_and_each_piece() {
     let lines: Vec<Vec<&str>> = said.lines().map(|line| line.split(' ').collect()).collect();
     assert_eq!(lines[0], ["ogr3d", ogr3d_base::VERSION]);
     let names: Vec<&str> = lines[1..].iter().map(|line| line[0]).collect();
-    assert_eq!(names, ["ogr3d-base", "ogr3d-terrain", "ogr3d-cli"]);
+    assert_eq!(names, ["ogr3d-base", "ogr3d-model", "ogr3d-terrain", "ogr3d-cli"]);
     for line in &lines[1..] {
         assert_eq!((line[1], line[2].len()), (ogr3d_base::VERSION, 16), "{line:?}");
     }

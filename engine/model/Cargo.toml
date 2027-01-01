@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Samuel Sáez López
+
+[package]
+name = "ogr3d-model"
+description = "The model as it is written in a project: what it can hold, reading it, and its stamp"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ogr3d-base.workspace = true
+# float_roundtrip: without it, more than one number in four is read as its neighbour
+serde_json = { version = "1.0.158", features = ["float_roundtrip"] }
+# without its names for certificates, that nothing here asks for
+sha2 = { version = "0.11.3", default-features = false }
+
+[build-dependencies]
+ogr3d-base.workspace = true

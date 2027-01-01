@@ -37,10 +37,10 @@ def engine():
     return ogr3d_engine
 
 
-def program(piece: str = "ogr3d-cli") -> Path:
-    """The engine from the command line, or another program of the engine,
-    compiled now if it has changed."""
-    done = cargo("build", "-p", piece, "--message-format", "json")
+def program(piece: str = "ogr3d-cli", example: str = "") -> Path:
+    """The engine from the command line, another program of the engine, or a small one
+    that a piece has for its tests, compiled now if it has changed."""
+    done = cargo("build", "-p", piece, *(("--example", example) if example else ()), "--message-format", "json")
     assert done.returncode == 0, done.stderr
     said = [json.loads(line) for line in done.stdout.splitlines()]
     return Path(next(one["executable"] for one in said if one.get("executable")))

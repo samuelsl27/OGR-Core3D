@@ -6,7 +6,9 @@ Lo que un programa puede usar de este repositorio está en [`promised.toml`](cor
 
 ## 0.1.2 (en desarrollo)
 
-- Todavía nada.
+- El núcleo pide OGR-Core, por su etiqueta, para las unidades. Hasta ahora solo lo usaban las pruebas. Llega con el núcleo a cada programa, también para sus pruebas, así que conviene que los programas **dejen de pedirlo por su cuenta**: si uno pide otra etiqueta, `pip` no lo instala. Para instalar los paquetes de una versión hace falta tener git.
+- Una pieza nueva de Rust, `ogr3d-model`, para el modelo escrito. Por ahora solo dice cuál es: `ogr3d_model::PIECE`.
+- La huella del código de una pieza del motor cuenta también los `.json` de su `src`. La de una pieza que no los lleva no cambia.
 
 ## 0.1.1 (2026-12-31)
 

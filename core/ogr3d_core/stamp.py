@@ -16,7 +16,8 @@ __all__: list[str] = []  # for this repository only: not promised
 
 def of(folder: Path) -> str:
     """The stamp of the piece in ``folder``: 16 digits, in base 16."""
-    names = ["Cargo.toml", "build.rs", *(p.relative_to(folder).as_posix() for p in (folder / "src").rglob("*.rs"))]
+    names = ["Cargo.toml", "build.rs", *(path.relative_to(folder).as_posix() for path in (folder / "src").rglob("*")
+                                         if path.name.endswith((".rs", ".json")))]
     return count(b"".join(name.encode("utf-8") + b"\0" + (folder / name).read_bytes().replace(b"\r", b"") + b"\0"
                           for name in sorted(names)))
 

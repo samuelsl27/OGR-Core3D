@@ -12,7 +12,7 @@ Una fila por sesión, **antes de empezar**. Quien toque el formato del modelo, l
 
 | Qué | Pieza | ¿Toca algo de todos? | Desde |
 |---|---|---|---|
-| Nada | | | |
+| [002, formato del modelo y lista de órdenes](../features/002-formato-del-modelo/spec.md): especificación, plan y tareas aprobados. Hecho el bloque 1 de 10; sigue el 2, qué puede llevar un proyecto | `core`, `engine/model` | **Sí**: el formato del modelo y la lista de órdenes | 2027-01-01 |
 
 **Queda una medida de la 001**, que no frena nada: cuánto tarda en abrirse la ventana la primera vez tras encender el equipo de referencia. Se mide antes de abrir OGR Slip3D ese día.
 
@@ -25,7 +25,7 @@ Esto es lo que pone el común. Lo que pone Slip3D está en su hoja de ruta.
 | N.º | Especificación | Funciones | Necesita | Estado |
 |---|---|---|---|---|
 | **001** | **Esqueleto.** Motor, núcleo e interfaz vacíos, la lista de lo prometido y la línea de órdenes. Pruebas de las capas, de nombres prohibidos y de licencia. Lanzador y máquinas de GitHub. **Se hace a la vez que la 001 de Slip3D**, que arranca usándolo: ahí se comprueba cómo se junta lo compilado de los dos, en Windows y Linux | — | — | **Hecha** el 2026-12-31: [especificación](../completed/001-esqueleto/spec.md) y [validación](../completed/001-esqueleto/validacion.md) |
-| **002** | **Formato del modelo y lista de órdenes**, con materiales, unidades y avisos, y un ejemplo de cada tipo de cálculo | INT-01, INT-02, INT-03, INT-06, INT-16, AUT-01, AUT-02, GEO-21, MAT-01, MAT-02 | 001 | Sin empezar |
+| **002** | **Formato del modelo y lista de órdenes**, con materiales, unidades y avisos, y un ejemplo de cada tipo de cálculo | INT-01, INT-02, INT-03, INT-06, INT-16, AUT-01, AUT-02, GEO-21, MAT-01, MAT-02 | 001 | [Especificación](../features/002-formato-del-modelo/spec.md) aprobada el 2027-01-01, con su clarificación. Aprobados también el [plan](../features/002-formato-del-modelo/plan.md) y las [tareas](../features/002-formato-del-modelo/tasks.md). En curso |
 | **003** | **Superficies**: leer un terreno, triangular, simplificar, reparar y qué cota hay aquí | GEO-09, GEO-10, GEO-12, IOX-01, IOX-03 | 001 · *002* | Sin empezar |
 | **004** | **Lista de piezas**: estratos desde sondeos, límite, prioridad, nivel de agua, y **qué hay en cada columna** | GEO-01, GEO-02, GEO-07, GEO-14, GEO-15, AGU-01 | 002, 003 | Sin empezar |
 | **005** | **Resistencia de Mohr-Coulomb**, con su versión de comprobación en Python | MAT-05 | 001 | Sin empezar |

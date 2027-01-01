@@ -31,8 +31,8 @@ class TestWhatItIs:
         first, *others = [line.split(" ") for line in done.stdout.splitlines()]
         assert first == ["ogr3d", engine().version()]
         ours = {piece.name: list(piece) for piece in engine().pieces()}
-        assert set(ours) == {"ogr3d-base", "ogr3d-terrain", "ogr3d-door", "ogr3d-python"}
-        assert [line for line in others if line[0] in ours] == [ours["ogr3d-base"], ours["ogr3d-terrain"]]
+        assert set(ours) == {"ogr3d-base", "ogr3d-model", "ogr3d-terrain", "ogr3d-door", "ogr3d-python"}
+        assert [line for line in others if line[0] in ours] == [ours[f"ogr3d-{one}"] for one in ("base", "model", "terrain")]
 
 
 class TestProbe:

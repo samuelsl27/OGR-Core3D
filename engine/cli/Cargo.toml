@@ -21,7 +21,10 @@ path = "src/main.rs"
 
 [dependencies]
 ogr3d-base.workspace = true
+ogr3d-model.workspace = true
 ogr3d-terrain.workspace = true
+# a project is a ZIP: only what is needed to take the model out of it
+miniz_oxide = { version = "0.9.1", default-features = false, features = ["with-alloc"] }
 
 [build-dependencies]
 ogr3d-base.workspace = true

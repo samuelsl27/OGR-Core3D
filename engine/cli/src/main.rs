@@ -12,7 +12,7 @@ use std::path::Path;
 use std::process::ExitCode;
 use std::{env, fs};
 
-const PIECES: [Piece; 3] = [ogr3d_base::PIECE, ogr3d_terrain::PIECE, piece!()];
+const PIECES: [Piece; 4] = [ogr3d_base::PIECE, ogr3d_model::PIECE, ogr3d_terrain::PIECE, piece!()];
 
 const USAGE: &str = "\
 ogr3d version         the version of the engine and the code of each of its pieces

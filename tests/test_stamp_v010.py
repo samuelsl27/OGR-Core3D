@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 Samuel Sáez López
 """0.1.0 (spec 001, T10; RF-2): the stamp of the code of a piece. The same
-folder and the same stamp are in ``engine/base/tests/stamp.rs``."""
+folder and the same stamps are in ``engine/base/tests/stamp.rs``. Since 0.1.2
+(spec 002, T3; RF-53), its ``.json`` count too."""
 from __future__ import annotations
 
 from _trees import tree, write
@@ -10,6 +11,8 @@ from ogr3d_core import stamp
 PIECE = {"Cargo.toml": "[package]\nname = \"p\"\n", "build.rs": "fn main() {}\n",
          "src/lib.rs": "mod a;\n", "src/a/mod.rs": "// años\n"}
 STAMP = "4366775c0f35a8a4"
+DATA = {"src/a/what.json": '{"ñ": 1}\n'}
+STAMP_WITH_DATA = "52ba21bdd3f9e8d2"
 
 
 class TestStamp:
@@ -35,6 +38,13 @@ class TestStamp:
         with tree(moved) as root:
             assert stamp.of(root) != STAMP
 
+    def test_a_list_of_data_counts_and_so_does_a_letter_of_it(self):
+        for text in (DATA["src/a/what.json"], DATA["src/a/what.json"].replace("\n", "\r\n")):
+            with tree({**PIECE, "src/a/what.json": text}) as root:
+                assert stamp.of(root) == STAMP_WITH_DATA, stamp.of(root)
+        with tree({**PIECE, "src/a/what.json": '{"ñ": 2}\n'}) as root:
+            assert stamp.of(root) not in (STAMP, STAMP_WITH_DATA)
+
     def test_the_tests_and_what_is_compiled_do_not(self):
-        with tree({**PIECE, "tests/x.rs": "x", "target/a.rs": "x", "src/notes.txt": "x"}) as root:
+        with tree({**PIECE, "tests/x.rs": "x", "tests/x.json": "1", "target/a.rs": "x", "src/notes.txt": "x"}) as root:
             assert stamp.of(root) == STAMP

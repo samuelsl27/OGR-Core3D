@@ -9,9 +9,10 @@ python = ["ogr3d-door", "ogr3d-python"]
 
 [uses]
 ogr3d-base = []
+ogr3d-model = ["ogr3d-base"]
 ogr3d-terrain = ["ogr3d-base"]
-ogr3d-cli = ["ogr3d-base", "ogr3d-terrain"]
+ogr3d-cli = ["ogr3d-base", "ogr3d-model", "ogr3d-terrain"]
 ogr3d-door = ["ogr3d-base"]
-ogr3d-python = ["ogr3d-base", "ogr3d-door", "ogr3d-terrain"]
+ogr3d-python = ["ogr3d-base", "ogr3d-door", "ogr3d-model", "ogr3d-terrain"]
 # it reads the code of the others, and uses none
 ogr3d-promised = []

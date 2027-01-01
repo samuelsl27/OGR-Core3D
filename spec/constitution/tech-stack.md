@@ -51,6 +51,7 @@ Cada programa lleva la suya, que falla si usa a otro programa, o algo del común
 | Carpeta | Qué lleva | Quién la usa |
 |---|---|---|
 | `base` | Errores, reparto entre núcleos, vectores y tensores | Todas |
+| `model` | Qué puede llevar un proyecto, leer el modelo escrito y sacar su huella | Los cuatro |
 | `terrain` | Superficies, la lista de piezas, **qué hay en un punto y en una vertical**, presión de agua dada | Los cuatro |
 | `random` | Distribuciones, muestreo y campos aleatorios | Los cuatro |
 | `results` | Escribir y leer resultados; piel, cortes e isosuperficies para la vista | Los cuatro |
@@ -67,7 +68,7 @@ Los métodos viven en su programa: `equilibrium` en Slip3D, `rockfall` en MoveBl
 
 La lista exacta de quién puede usar a quién está en [`engine/pieces.toml`](../../engine/pieces.toml), que lee la prueba. Hay una pieza más, `promised`, que solo sirve a las pruebas: lee lo que ofrecen las demás.
 
-Con la especificación 001 quedaron cerrados los nombres de `base`, `terrain`, `door`, `cli` y `python`, y los de los paquetes de Python: `ogr3d_engine`, `ogr3d_core` y `ogr3d_gui`. Los de las piezas que todavía no existen son una propuesta.
+Con la especificación 001 quedaron cerrados los nombres de `base`, `terrain`, `door`, `cli` y `python`, y los de los paquetes de Python: `ogr3d_engine`, `ogr3d_core` y `ogr3d_gui`. Con la 002, el de `model`. Los de las piezas que todavía no existen son una propuesta.
 
 ## 4. Lo que el común promete a los programas
 
@@ -90,7 +91,7 @@ Para que un cambio aquí no cueste horas en llegar al programa:
 
 ## 5. Con qué se hace
 
-Ninguna biblioteca entra hasta que la pide una especificación aprobada, y la propietaria da el sí a instalarla. Versiones miradas el 2026-12-30, salvo las marcadas con *, que son del estudio anterior y hay que volver a mirar.
+Ninguna biblioteca entra hasta que la pide una especificación aprobada, y la propietaria da el sí a instalarla. Versiones miradas el 2026-12-30, salvo las tres de Rust de la 002, del 2027-01-01, y las marcadas con *, que son del estudio anterior y hay que volver a mirar.
 
 | Para qué | Qué | Licencia | Entra con |
 |---|---|---|---|
@@ -99,6 +100,9 @@ Ninguna biblioteca entra hasta que la pide una especificación aprobada, y la pr
 | Ventana | PySide6 Essentials 6.12.1 | LGPL-3 | 001 |
 | Interfaz común de la suite | OGR-GUI, fijada por etiqueta | AGPL-3 | 001 |
 | Unidades, DXF, informe y modelos 2D | OGR-Core, fijada por etiqueta | AGPL-3 | 002 |
+| Leer el modelo escrito, en Rust | `serde_json` 1.0.158, con su opción de números exactos | MIT o Apache-2.0 | 002 |
+| La huella del modelo | `sha2` 0.11.3 | MIT o Apache-2.0 | 002 |
+| Descomprimir el modelo, en la línea de órdenes | `miniz_oxide` 0.9.1 | MIT, Zlib o Apache-2.0 | 002 |
 | Triangular el terreno | `spade` 2.15.1 | MIT o Apache-2.0 | 003 |
 | Vista 3D | VTK 9.7.3 | BSD | 006 |
 | Archivo de resultados | `hdf5-metno` 0.15.5 | MIT o Apache-2.0 | 008 |
@@ -125,6 +129,8 @@ Los cinco repositorios son AGPL-3.0-or-later. Esto es una lectura técnica, no u
 | **Fuera en cualquier caso** | MUMPS, SCOTCH, PaStiX, MKL PARDISO, cuDSS, HSL, Triangle, MeshLib y trueform | Condiciones incompatibles con la AGPL, propietarias o que limitan el uso |
 
 Una biblioteca que no esté en esta tabla no entra sin mirar antes su licencia y anotarla aquí.
+
+**Lo que trae OGR-Core**, que se instala con el núcleo desde la 002, mirado el 2027-01-01 en lo instalado: SciPy, h5py y ReportLab, BSD; Shapely, BSD, con GEOS dentro, que es LGPL-2.1 y va en su propia biblioteca; ezdxf, MIT, y las cinco que traen estas, MIT o parecidas. Todas valen. ReportLab lleva además una letra, DarkGarden, con licencia GPL-2.0. No se usa ni se enlaza, y **un instalador la deja fuera**. La lista entera, en [obras de otros](../../THIRD_PARTY.md#installed-beside-it).
 
 **El mallador va en un programa aparte**, al que se le pasa un archivo y devuelve otro. Se entiende que así su licencia no alcanza al resto, y además se puede cambiar por otro sin tocar lo demás. **Se quiere uno propio, en Rust**, que lo sustituya: primero por capas, y el general al final. Consultar a un abogado solo hará falta si un día se ofrece un servicio de pago con Gmsh todavía dentro. Decidido el 2026-12-30; la primera entrega de Slip3D no usa mallas.
 
