@@ -25,7 +25,7 @@ Esto es lo que pone el común. Lo que pone Slip3D está en su hoja de ruta.
 | N.º | Especificación | Funciones | Necesita | Estado |
 |---|---|---|---|---|
 | **001** | **Esqueleto.** Motor, núcleo e interfaz vacíos, la lista de lo prometido y la línea de órdenes. Pruebas de las capas, de nombres prohibidos y de licencia. Lanzador y máquinas de GitHub. **Se hace a la vez que la 001 de Slip3D**, que arranca usándolo: ahí se comprueba cómo se junta lo compilado de los dos, en Windows y Linux | — | — | **Hecha** el 2026-12-31: [especificación](../completed/001-esqueleto/spec.md) y [validación](../completed/001-esqueleto/validacion.md) |
-| **002** | **Formato del modelo y lista de órdenes**, con materiales, unidades y avisos, y un ejemplo de cada tipo de cálculo | INT-01, INT-02, INT-03, INT-06, INT-16, AUT-01, AUT-02, GEO-21, MAT-01, MAT-02 | 001 · preguntas B y C | Sin empezar |
+| **002** | **Formato del modelo y lista de órdenes**, con materiales, unidades y avisos, y un ejemplo de cada tipo de cálculo | INT-01, INT-02, INT-03, INT-06, INT-16, AUT-01, AUT-02, GEO-21, MAT-01, MAT-02 | 001 | Sin empezar |
 | **003** | **Superficies**: leer un terreno, triangular, simplificar, reparar y qué cota hay aquí | GEO-09, GEO-10, GEO-12, IOX-01, IOX-03 | 001 · *002* | Sin empezar |
 | **004** | **Lista de piezas**: estratos desde sondeos, límite, prioridad, nivel de agua, y **qué hay en cada columna** | GEO-01, GEO-02, GEO-07, GEO-14, GEO-15, AGU-01 | 002, 003 | Sin empezar |
 | **005** | **Resistencia de Mohr-Coulomb**, con su versión de comprobación en Python | MAT-05 | 001 | Sin empezar |
@@ -108,7 +108,12 @@ Las tres primeras columnas no se suman: muchas funciones las comparten varios pr
 
 ## 4. Preguntas abiertas que frenan algo
 
-Contestadas el 2026-12-30: la **A**, sobre [tecnología](tech-stack.md#1-lo-decidido); la **G**, sobre la lista de piezas; y la **H**, sobre el mallador. Las letras no se reutilizan.
+Contestadas el 2026-12-30: la **A**, sobre [tecnología](tech-stack.md#1-lo-decidido); la **G**, sobre la lista de piezas; y la **H**, sobre el mallador. El 2027-01-01, la **B** y la **C**, sobre lo que guarda el proyecto. Las letras no se reutilizan.
+
+Lo que dicen la B y la C, para la 002:
+
+- **Los apoyos, las cargas y el sostenimiento se guardan como una regla** («toda la cara de la excavación») y no como una lista de caras. Al mover un sondeo se vuelven a aplicar solos.
+- **El proyecto guarda dentro una copia de cada terreno o plano que se importe.** Así se abre siempre, aunque falte el original. A cambio, pesa más.
 
 Lo que dice la G, para la 004: un cuerpo puede asomar por encima del terreno si se le marca; las zonas y las fallas van por encima de los cuerpos; las capas se alargan solas hasta el límite, y las fallas solo si se pide; si la boca de un sondeo no coincide con el terreno, vale la cota de la tabla, y se avisa; y ocultar una pieza solo la oculta.
 
@@ -120,8 +125,6 @@ Lo que dice la H, para la pieza `mesh`:
 
 | | Pregunta | Recomendación | Qué frena |
 |---|---|---|---|
-| **B** | ¿Se guardan apoyos, cargas y sostenimiento como una regla («toda la cara de la excavación») y no como una lista de caras? | Sí: al mover un sondeo se vuelven a aplicar solos | 002 |
-| **C** | ¿Se guarda dentro del proyecto una copia de cada terreno o plano que se importe? | Sí: el proyecto se abre siempre | 002 |
 | **D** | ¿Se pueden instalar, en una carpeta aparte que luego se borra, los paquetes de los ensayos? | Sí | Los ensayos 3, 4 y 5 |
 | **E** | ¿Sigue la malla el límite de cada estrato, de fábrica? | Sí: si no lo sigue y el terreno rompe por ahí, da un 20 % más de seguridad de la que hay | `mesh` y FEM3D |
 | **F** | ¿Hay un Mac para probar la ventana? | Antes de publicar para Mac | La primera versión para Mac |
