@@ -52,7 +52,7 @@ Y en la constitución, al programarlo:
 | En la carpeta de trabajo el nombre lo pone el programa, y del ZIP solo se saca lo que nombra el modelo, hasta el tamaño que dice | Sacar todo con los nombres que traiga: es como se cuela un archivo fuera de su sitio | RF-11 |
 | **Guardar escribe un archivo nuevo al lado y, cuando está entero, lo cambia por el anterior** | Escribir encima: un fallo a medias deja los dos perdidos | RF-9 |
 | Para saber si el archivo ha cambiado se compara su final, donde un ZIP lleva la cuenta de todo lo que tiene. Cuesta 0,2 ms | La fecha: la cambian las copias de seguridad, y dos guardados seguidos pueden llevar la misma | RF-10 |
-| Las copias se comprimen poco, y las que ya vienen comprimidas no se tocan | Comprimir más: 2,6 s para quedar en 34 MB en lugar de 50 | Tiempo máximo |
+| Las copias se comprimen poco, y no se tocan las que no se reducen al menos una quinta parte, como las que ya vienen comprimidas | Comprimir más: 2,6 s para quedar en 34 MB en lugar de 50 | Tiempo máximo |
 | Dentro del ZIP no va ninguna fecha, y el texto se escribe siempre en el mismo orden | Dejar la hora: dos guardados del mismo modelo serían archivos distintos | RF-3 |
 
 ### Qué puede llevar
@@ -258,6 +258,7 @@ La aprobación del plan vale para bajar esas tres bibliotecas de Rust y para los
 - **Abrir tarda más cuanto más pesan las copias.** Con lo medido, un archivo de 4 GB serían unos 15 s. Es una cuenta, no una medida, y se mide al validar.
 - **Un cierre brusco deja la carpeta de trabajo sin borrar**, con las copias dentro. Recuperar lo que no se guardó es de la 007, y ahí se decide qué se hace con ella.
 - **En Windows, un antivirus o una carpeta sincronizada puede tener el archivo cogido** justo al guardar. Se intenta varias veces y, si no se puede, se dice. El anterior queda entero.
+- **Si el equipo se apaga mientras se guarda**, el proyecto anterior queda entero, y a su lado, el que se estaba escribiendo, con su mismo nombre y acabado en `.tmp`. Se puede borrar.
 - **Entre mirar si el archivo ha cambiado y cambiarlo pasa un instante.** Dos programas que guarden a la vez en ese momento no se enterarían.
 - **Que dos programas no usen el mismo nombre de grupo depende de mirar una lista.** Si chocan, se ve al abrir, porque la descripción no coincide, y se dice.
 - **El formato se prueba con programas inventados.** El primero de verdad es Slip3D, en su 002, y puede pedir una clase de dato que no está. Añadirla sube la versión del formato, y los proyectos guardados se siguen abriendo.

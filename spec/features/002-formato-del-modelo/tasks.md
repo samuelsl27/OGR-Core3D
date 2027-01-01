@@ -78,18 +78,26 @@ Lo que se vio al hacer el bloque, para las que siguen:
 
 ## 4. Guardar y abrir
 
-- [ ] **T23** El archivo: guardar, guardar con otro nombre y abrir, con las copias comprobadas y en su carpeta de trabajo. RF-1, RF-2, RF-4, RF-5, RF-12
+- [x] **T23** El archivo: guardar, guardar con otro nombre y abrir, con las copias comprobadas y en su carpeta de trabajo. RF-1, RF-2, RF-4, RF-5, RF-12
   - Hecho cuando: el modelo y las copias vuelven iguales; dos guardados del mismo modelo son el mismo archivo, byte a byte; otro descompresor lo abre; se puede deshacer después de guardar; y al cerrar no queda la carpeta de trabajo.
-- [ ] **T24** Un fallo a mitad de guardar. RF-9
+- [x] **T24** Un fallo a mitad de guardar. RF-9
   - Hecho cuando: con el disco lleno, con un corte a medias, sin permiso y con el archivo cogido por otro, el anterior queda igual byte a byte, no queda basura al lado y se dice qué ha pasado.
-- [ ] **T25** No pisar lo que no es suyo, y avisar al pasar de una versión del formato a otra. RF-10, RF-56
+- [x] **T25** No pisar lo que no es suyo, y avisar al pasar de una versión del formato a otra. RF-10, RF-56
   - Hecho cuando: pide confirmación con un archivo ajeno y con el suyo cambiado por otro programa, y no la pide con el suyo sin tocar.
-- [ ] **T26** Un archivo preparado para hacer daño, o que no es un proyecto. RF-7, RF-11
+- [x] **T26** Un archivo preparado para hacer daño, o que no es un proyecto. RF-7, RF-11
   - Hecho cuando: no se abre el que quiere escribir fuera de su carpeta, el que dice llevar menos de lo que lleva, el cortado ni el que no es un proyecto; fuera de la carpeta de trabajo no aparece nada; y se dice qué pasa.
-- [ ] **T27** Una copia dañada. RF-57
+- [x] **T27** Una copia dañada. RF-57
   - Hecho cuando: el proyecto se abre, dice cuál es, no deja calcular, y cambiarla por una buena lo arregla.
-- [ ] **T28** Nombres y rutas difíciles. RF-1, RF-13
+- [x] **T28** Nombres y rutas difíciles. RF-1, RF-13
   - Hecho cuando: van y vuelven tildes, eñes, signos que Windows no admite y una carpeta de más de 260 letras, también pidiéndola como en un Windows que no las tiene activadas.
+
+Lo que se vio al hacer el bloque, para las que siguen:
+
+- Un proyecto lleva `model.json`, las copias que nombra y nada más. Si hay otra cosa dentro, no se abre y se dice cuál es. El lector del motor (T47, T48) tiene que mirar lo mismo: que el archivo empiece y acabe como un ZIP, que nada esté dos veces, que cada copia esté donde puede estar, que el modelo no lleve ni más ni menos de lo que dice, y que su texto no pase de 256 MB.
+- De una copia dañada que trae más de lo que dice, se sabe si es un fallo o está hecho a propósito por la suma que lleva el ZIP. Si cuadra con el trozo que dice, está hecho a propósito y no se abre.
+- La T29 tiene que juntar `review.impossible` y `review.damaged`. Hoy las dos salen al abrir.
+- La T33 dice qué grupos usa un programa. Mientras tanto, al abrir se toman los que dejó escritos en el proyecto.
+- Guardar tarda entre 0,9 y 1,7 s con 114 MB y otras sesiones trabajando en el equipo, y el máximo son 2 s. Casi todo es comprimir y esperar al disco. En la T49 se mide sin nada más corriendo.
 
 ## 5. Comprobar el modelo
 

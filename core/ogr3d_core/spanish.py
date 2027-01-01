@@ -77,6 +77,16 @@ ES = {
     "{identity} is also the identity of another one.": "{identity} es también la identidad de otro.",
     "It is {last}, and there is already {identity}.": "Es {last}, y ya hay {identity}.",
 
+    "{value} is not where the copy of this file can be.": "{value} no es donde puede estar la copia de este archivo.",
+    "It is not whole: its end is missing.": "No está entero: le falta el final.",
+    "It was not copied or downloaded to the end. Copy it again, or look for an earlier copy.":
+        "No se copió o no se descargó hasta el final. Vuelve a copiarlo, o busca una copia anterior.",
+    "It is not packed as it has to be: {name}.": "No está empaquetado como debe: {name}.",
+    "It has something inside that is not of a project: {name}.": "Lleva dentro algo que no es de un proyecto: {name}.",
+    "If you have packed it yourself, take that out. If not, do not trust it.":
+        "Si lo has empaquetado tú, quítalo. Si no, no te fíes de él.",
+    "The text of its model is too long to be read.": "El texto de su modelo es demasiado largo para leerlo.",
+
     "The project was of an earlier version and did not say it.":
         "El proyecto era de una versión anterior y no lo decía.",
     "It has been put as {value}. Look whether it is right.": "Se ha puesto {value}. Mira si es correcto.",
@@ -105,12 +115,57 @@ ES = {
     "Make some room, and try again.": "Haz sitio y vuelve a intentarlo.",
     "It was already here.": "Ya estaba aquí.",
     "It has not been copied again.": "No se ha vuelto a copiar.",
+    "Its copy was not right, and now it is.": "Su copia no estaba bien, y ahora sí.",
+    "Save the project, so that it stays there.": "Guarda el proyecto, para que se quede en él.",
     "It is already here, called {name}, in another unit or between other coordinates.":
         "Ya está aquí, con el nombre {name}, en otra unidad o entre otras coordenadas.",
     "Use that one, or take it out first.": "Usa ese, o quítalo antes.",
     "There was already another one called {name}.": "Ya había otro que se llama {name}.",
     "This one is called {new} here.": "Este se llama aquí {new}.",
     "path": "ruta",
+
+    # a project that is saved
+    "It has not been said where to save it.": "No se ha dicho dónde guardarlo.",
+    "Say in which folder, and with which name.": "Di en qué carpeta y con qué nombre.",
+    "There is no folder {path}.": "No hay ninguna carpeta {path}.",
+    "Make it first, or choose another one.": "Créala antes, o elige otra.",
+    "{path} is a folder.": "{path} es una carpeta.",
+    "Write also the name of the file.": "Escribe también el nombre del archivo.",
+    "The system does not admit a file called {name}.": "El sistema no admite un archivo que se llame {name}.",
+    "Use letters, figures, spaces, hyphens and points.": "Usa letras, cifras, espacios, guiones y puntos.",
+    "There is already another file in {path}.": "Ya hay otro archivo en {path}.",
+    "Confirm that it can be lost, or choose another name.": "Confirma que se puede perder, o elige otro nombre.",
+    "{path} is not as it was left here: something else has changed it.":
+        "{path} no está como se dejó aquí: otro programa lo ha cambiado.",
+    "Save this one with another name, or confirm that what is there can be lost.":
+        "Guarda este con otro nombre, o confirma que se puede perder lo que hay allí.",
+    "There is no room in the disk to save {path}.": "No queda sitio en el disco para guardar {path}.",
+    "What was there is as it was. Make some room, or save it in another disk.":
+        "Lo que había está como estaba. Haz sitio, o guárdalo en otro disco.",
+    "You do not have permission to write in {path}.": "No tienes permiso para escribir en {path}.",
+    "Save it in another folder.": "Guárdalo en otra carpeta.",
+    "{path} is protected, and can only be read.": "{path} está protegido, y solo se puede leer.",
+    "Take its protection away, or save it with another name.": "Quítale la protección, o guárdalo con otro nombre.",
+    "{path} is being used by another program.": "Otro programa está usando {path}.",
+    "Close it there and try again, or save it with another name.":
+        "Ciérralo allí y vuelve a intentarlo, o guárdalo con otro nombre.",
+    "{path} could not be written. The system says: {why}.": "{path} no se ha podido escribir. El sistema dice: {why}.",
+    "What was there is as it was. Try again, or save it in another folder.":
+        "Lo que había está como estaba. Vuelve a intentarlo, o guárdalo en otra carpeta.",
+    "Its copy is not in the temporary folder any more, or has been changed there.":
+        "Su copia ya no está en la carpeta temporal, o allí la han cambiado.",
+    "What was saved is as it was. Bring the file again in its place, or take it out, and save.":
+        "Lo guardado está como estaba. Vuelve a traer el archivo en su lugar, o quítalo, y guarda.",
+
+    "It is in version {found} of the format. When it is saved it goes to version {known}, and the programs that only read "
+    "earlier ones will not open it.":
+        "Está en la versión {found} del formato. Al guardarlo pasa a la {known}, y los programas que solo leen las "
+        "anteriores no lo abrirán.",
+    "To keep it also as it is, save it with another name.": "Para tenerlo también como está, guárdalo con otro nombre.",
+    "It has gone from version {found} of the format to version {known}, and the programs that only read earlier ones will "
+    "not open it.":
+        "Ha pasado de la versión {found} del formato a la {known}, y los programas que solo leen las anteriores no lo abrirán.",
+    "They need a later version of the program.": "Necesitan una versión posterior del programa.",
 
     # what an order leaves to be done
     "It was being used, and now it is missing in: {places}.": "Se estaba usando, y ahora falta en: {places}.",
@@ -137,6 +192,9 @@ ES = {
     "Give it one.": "Ponle uno.",
     "There are {count} called {name}.": "Hay {count} que se llaman {name}.",
     "Give each one a different name.": "Ponle a cada uno un nombre distinto.",
+    "Its copy is damaged, and is not the file that was brought.": "Su copia está dañada, y no es el archivo que se trajo.",
+    "Bring that file again in its place. If you do not have it, look for an earlier copy of the project.":
+        "Vuelve a traer ese archivo en su lugar. Si no lo tienes, busca una copia anterior del proyecto.",
     "{name} is not in the project.": "{name} no está en el proyecto.",
     "Choose another one, or take this out.": "Elige otro, o quita esto.",
 

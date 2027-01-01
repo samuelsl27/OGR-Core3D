@@ -24,6 +24,8 @@ __all__: list[str] = []  # for this repository only: not promised
 
 #: What is longer goes in several lines.
 _WIDTH = 120
+#: How the copy of a file is called inside a project: its identity, and letters that any system can write.
+_INSIDE = re.compile(r"files/(f\d+)_[A-Za-z0-9.-]*")
 
 
 @cache
@@ -124,6 +126,7 @@ def read(text: str | bytes) -> Read:
     made["assumed"] += tuple(Assumed(known, ".".join(way), value) for way, value in put.items())
     model = Model(**made)
     _check_identities(model)
+    _check_places(model)
     told = tuple(notices.ASSUMED.notice(tuple((kinds.label(name), None) for name in way), value=value)
                  for way, value in put.items())
     return Read(model, found, given["saved_by"]["program"], given["saved_by"]["version"], told)
@@ -186,6 +189,14 @@ def _check_identities(model: Model) -> None:
             if int(one.id[1:]) > last:
                 raise Refused(notices.USED_IDENTITY.notice((("last", None), (count, None)), last=last, identity=one.id))
             seen.add(one.id)
+
+
+def _check_places(model: Model) -> None:
+    """Each copy is where it can be, and never outside."""
+    for number, one in enumerate(model.files, 1):
+        said = _INSIDE.fullmatch(one.inside)
+        if said is None or said[1] != one.id:
+            raise Refused(notices.NOT_INSIDE.notice((("files", number), ("inside", None)), value=one.inside))
 
 
 # ------------------------------------------------------------------- the JSON

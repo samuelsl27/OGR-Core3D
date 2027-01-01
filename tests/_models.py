@@ -1,9 +1,15 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 Samuel Sáez López
-"""A model for the tests, with something of everything. Its numbers are made up."""
+"""A model for the tests, with something of everything, and a version of the format that is
+still to come. Its numbers are made up."""
 from __future__ import annotations
 
-from ogr3d_core import kinds, model
+import copy
+from collections import namedtuple
+from collections.abc import Iterator
+from contextlib import contextmanager
+
+from ogr3d_core import form, kinds, model, written
 from ogr3d_core.kinds import Record
 from ogr3d_core.model import File, Group, Material, Model, Piece, Program
 
@@ -32,3 +38,32 @@ def small(backwards: bool = False) -> Model:
     data = kinds.admit(SLOPE, {"supports": [{"where": {"pieces": ["p2"], "dip": (60, 90), "facing": "up"}}]}, ())
     return one._replace(groups=Record(described), programs=Record({
         "example_slope": Program(1, ("unit_weight", "example_strength"), SLOPE, data)}))
+
+
+_NEW = {"must": False, "counts": True, "since": 2}
+
+
+@contextmanager
+def version_two() -> Iterator[None]:
+    """As if the format had gone up: each piece has a hardness, each material a porosity,
+    the project a site and a list of stages, and a rule asks for an area."""
+    said = copy.deepcopy(form.common())
+    said["format"] = 2
+    fields = said["model"]["fields"]
+    fields["pieces"]["of"]["fields"]["hardness"] = {"kind": "choice", "options": ["soft", "hard"], "start": "soft", **_NEW}
+    fields["materials"]["of"]["fields"]["porosity"] = {
+        "kind": "number", "quantity": "dimensionless", "least": 0.0, "most": 1.0, "start": None, **_NEW}
+    fields["project"]["fields"]["site"] = {"kind": "text", "lines": "one", "start": "", **_NEW}
+    fields["stages"] = {"kind": "list", "least": 0, "most": None, "start": [], "of": {"kind": "day", "start": None, **_NEW}, **_NEW}
+    before = form.common, written.Model, written.PARTS
+    wider = {"pieces": "hardness", "materials": "porosity", "project": "site"}
+    try:
+        form.common = lambda: said
+        written.PARTS = {name: namedtuple(one.__name__, (*one._fields, wider[name])) if name in wider else one
+                         for name, one in model.PARTS.items()}
+        written.Model = namedtuple("Model", (*model.Model._fields, "stages"))
+        written.common.cache_clear()
+        yield
+    finally:
+        form.common, written.Model, written.PARTS = before
+        written.common.cache_clear()

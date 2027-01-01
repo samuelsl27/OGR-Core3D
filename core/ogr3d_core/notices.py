@@ -208,6 +208,17 @@ GROUP_NOT_SAID = Wording("group_not_said", Level.REFUSES, "The project does not 
 SAME_IDENTITY = Wording("same_identity", Level.REFUSES, "{identity} is also the identity of another one.", _DAMAGED)
 USED_IDENTITY = Wording("used_identity", Level.REFUSES, "It is {last}, and there is already {identity}.", _DAMAGED)
 
+NOT_INSIDE = Wording("not_inside", Level.REFUSES, "{value} is not where the copy of this file can be.", _DAMAGED)
+
+# a file that is not a project
+
+CUT_SHORT = Wording("cut_short", Level.REFUSES, "It is not whole: its end is missing.",
+                    "It was not copied or downloaded to the end. Copy it again, or look for an earlier copy.")
+BADLY_PACKED = Wording("badly_packed", Level.REFUSES, "It is not packed as it has to be: {name}.", _DAMAGED)
+STRANGER_INSIDE = Wording("stranger_inside", Level.REFUSES, "It has something inside that is not of a project: {name}.",
+                          "If you have packed it yourself, take that out. If not, do not trust it.")
+TOO_LONG = Wording("too_long", Level.REFUSES, "The text of its model is too long to be read.", _DAMAGED)
+
 ASSUMED = Wording("assumed", Level.TELLS, "The project was of an earlier version and did not say it.",
                   "It has been put as {value}. Look whether it is right.")
 
@@ -229,10 +240,42 @@ FILE_NOT_READ = Wording("file_not_read", Level.REFUSES, "{path} cannot be read."
 EMPTY_FILE = Wording("empty_file", Level.REFUSES, "{path} is empty.", "Save it again where it was made, and bring it.")
 NO_ROOM = Wording("no_room", Level.REFUSES, "There is no room in the disk to copy {path}.", "Make some room, and try again.")
 ALREADY_HERE = Wording("already_here", Level.TELLS, "It was already here.", "It has not been copied again.")
+COPY_PUT_RIGHT = Wording("copy_put_right", Level.TELLS, "Its copy was not right, and now it is.",
+                         "Save the project, so that it stays there.")
 ALREADY_OTHERWISE = Wording("already_otherwise", Level.REFUSES,
                             "It is already here, called {name}, in another unit or between other coordinates.",
                             "Use that one, or take it out first.")
 RENAMED = Wording("renamed", Level.TELLS, "There was already another one called {name}.", "This one is called {new} here.")
+
+# a project that is saved
+
+NO_PLACE = Wording("no_place", Level.REFUSES, "It has not been said where to save it.", "Say in which folder, and with which name.")
+NO_FOLDER = Wording("no_folder", Level.REFUSES, "There is no folder {path}.", "Make it first, or choose another one.")
+IS_A_FOLDER = Wording("is_a_folder", Level.REFUSES, "{path} is a folder.", "Write also the name of the file.")
+NAME_NOT_ADMITTED = Wording("name_not_admitted", Level.REFUSES, "The system does not admit a file called {name}.",
+                            "Use letters, figures, spaces, hyphens and points.")
+NOT_ITS_OWN = Wording("not_its_own", Level.REFUSES, "There is already another file in {path}.",
+                      "Confirm that it can be lost, or choose another name.")
+CHANGED_OUTSIDE = Wording("changed_outside", Level.REFUSES, "{path} is not as it was left here: something else has changed it.",
+                          "Save this one with another name, or confirm that what is there can be lost.")
+NO_ROOM_TO_SAVE = Wording("no_room_to_save", Level.REFUSES, "There is no room in the disk to save {path}.",
+                          "What was there is as it was. Make some room, or save it in another disk.")
+FOLDER_FORBIDDEN = Wording("folder_forbidden", Level.REFUSES, "You do not have permission to write in {path}.",
+                           "Save it in another folder.")
+PROTECTED = Wording("protected", Level.REFUSES, "{path} is protected, and can only be read.",
+                    "Take its protection away, or save it with another name.")
+TAKEN = Wording("taken", Level.REFUSES, "{path} is being used by another program.",
+                "Close it there and try again, or save it with another name.")
+NOT_SAVED = Wording("not_saved", Level.REFUSES, "{path} could not be written. The system says: {why}.",
+                    "What was there is as it was. Try again, or save it in another folder.")
+COPY_LOST = Wording("copy_lost", Level.REFUSES, "Its copy is not in the temporary folder any more, or has been changed there.",
+                    "What was saved is as it was. Bring the file again in its place, or take it out, and save.")
+
+OLDER_FORMAT = Wording("older_format", Level.TELLS, "It is in version {found} of the format. When it is saved it goes to version "
+                       "{known}, and the programs that only read earlier ones will not open it.",
+                       "To keep it also as it is, save it with another name.")
+FORMAT_PASSED = Wording("format_passed", Level.TELLS, "It has gone from version {found} of the format to version {known}, and the "
+                        "programs that only read earlier ones will not open it.", "They need a later version of the program.")
 
 # what an order leaves to be done
 
@@ -258,6 +301,8 @@ UNITS = Wording("units", Level.TELLS, "It is seen in {length}, {force}, {stress}
 
 NO_NAME = Wording("no_name", Level.STOPS, "It has no name.", "Give it one.")
 SAME_NAME = Wording("same_name", Level.STOPS, "There are {count} called {name}.", "Give each one a different name.")
+DAMAGED_COPY = Wording("damaged_copy", Level.STOPS, "Its copy is damaged, and is not the file that was brought.",
+                       "Bring that file again in its place. If you do not have it, look for an earlier copy of the project.")
 NOT_THERE = Wording("not_there", Level.STOPS, "{name} is not in the project.", "Choose another one, or take this out.")
 
 # what a model has of others

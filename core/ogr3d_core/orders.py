@@ -248,13 +248,13 @@ def _project_origin(model: Model, given: dict[str, object], desk: Desk) -> Done:
 
 def _file_bring(model: Model, given: dict[str, object], desk: Desk) -> Done:
     from_, to = _corners(given)
-    path = given["path"]
+    path, wrong = given["path"], _not_right(model, desk)
     copy = desk.bring(path, _PATH)
     for one in model.files:
         if (one.bytes, one.sha256) == copy:
             if one.unit != given["unit"] or from_ and (from_, to) != (one.from_, one.to):
                 raise Refused(notices.ALREADY_OTHERWISE.notice(_PATH, (one.id,), name=one.name))
-            return Done(model, (notices.ALREADY_HERE.notice((("files", one.name),), (one.id,)),))
+            return Done(model, _already(one, wrong))
     name, told = _file_name(model, path)
     day = given.get("day") or _today()
     made, identity = models.add(model, File("", name, "", *copy, day, given["unit"], from_, to))
@@ -264,11 +264,11 @@ def _file_bring(model: Model, given: dict[str, object], desk: Desk) -> Done:
 
 def _file_change(model: Model, given: dict[str, object], desk: Desk) -> Done:
     from_, to = _corners(given)
-    path, old = given["path"], models.find(model, given["file"])
+    path, old, wrong = given["path"], models.find(model, given["file"]), _not_right(model, desk)
     copy = desk.bring(path, _PATH)
     if (old.bytes, old.sha256) == copy:
         new = old._replace(from_=from_, to=to) if from_ else old
-        told = (notices.ALREADY_HERE.notice((("files", old.name),), (old.id,)),) if new == old else ()
+        told = _already(old, wrong) if new == old or old.sha256 in wrong else ()
         return Done(models.put(model, new), told, {"path": os.path.basename(path)})
     name, told = _file_name(model, path, but=old.id)
     day = given.get("day") or _today()
@@ -278,6 +278,17 @@ def _file_change(model: Model, given: dict[str, object], desk: Desk) -> Done:
 
 def _file_remove(model: Model, given: dict[str, object], desk: Desk) -> Done:
     return _taken_out(model, "files", given["file"])
+
+
+def _not_right(model: Model, desk: Desk) -> set[str]:
+    """The SHA-256 of the files whose copy is damaged, or has been lost."""
+    return {one.sha256 for one in model.files if not desk.has(one.sha256)}
+
+
+def _already(one: File, wrong: set[str]) -> tuple[Notice, ...]:
+    """That file was already in the project, and if its copy was not right, now it is."""
+    wording = notices.COPY_PUT_RIGHT if one.sha256 in wrong else notices.ALREADY_HERE
+    return (wording.notice((("files", one.name),), (one.id,)),)
 
 
 def _corners(given: dict[str, object]) -> tuple:

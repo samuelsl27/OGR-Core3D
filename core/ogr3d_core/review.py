@@ -65,6 +65,12 @@ def impossible(model: Model) -> tuple[Notice, ...]:
     return tuple(found)
 
 
+def damaged(model: Model, those: Collection[str]) -> tuple[Notice, ...]:
+    """The files of ``model`` whose copy is damaged: ``those`` are the SHA-256 of what should
+    be there and is not. With any of them it is not calculated."""
+    return tuple(notices.DAMAGED_COPY.notice((("files", called(one)),), (one.id,)) for one in model.files if one.sha256 in those)
+
+
 def called(thing: object) -> str:
     """How a piece, a material or a file is called where it is spoken of."""
     return thing.name.strip() or thing.id

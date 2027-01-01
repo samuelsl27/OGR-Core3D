@@ -128,11 +128,20 @@ Raises ``Refused`` if one of them cannot be.
 '''
 "ogr3d_core.project.Project.copy_of" = '''
 (self, file: str) -> Path
-Raises ``Refused`` if there is none called like that.
+Raises ``Refused`` if there is none called like that, or if it is damaged.
 '''
 "ogr3d_core.project.Project.is_same" = '''
 (self, file: str, path: str | os.PathLike[str]) -> bool
 Raises ``Refused`` if it cannot be read, or if there is none called like that.
+'''
+"ogr3d_core.project.Project.path" = "(self) -> Path | None"
+"ogr3d_core.project.Project.save" = '''
+(self, path: str | os.PathLike[str] | None = None, *, over: bool = False) -> tuple[Notice, ...]
+Raises ``Refused`` if it cannot be written, and also, unless it is confirmed with ``over``, if there is another file there, or its own has been changed since by something else.
+'''
+"ogr3d_core.project.open" = '''
+(program: Addon, path: str | os.PathLike[str]) -> Project
+Raises ``Refused``, which says what happens and how to go on, if it cannot be opened.
 '''
 
 # ---- the core: the units
