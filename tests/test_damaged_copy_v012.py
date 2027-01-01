@@ -50,7 +50,7 @@ class TestOpened:
             with _good(compression) as path, project.open(PROGRAM, _spoil(path)) as one:
                 assert [(said.name, said.level, said.about) for said in one.told] == [("damaged_copy", Level.STOPS, ("f1",))]
                 assert one.told[0].text() == (
-                    "Files «a.xyz»: Its copy is damaged, and is not the file that was brought. Bring that file again in its place. If "
+                    "Files «a.xyz»: Its copy is damaged, and is not the file that was brought. Bring the same file again in its place. If "
                     "you do not have it, look for an earlier copy of the project.")
                 assert one.copy_of("b.xyz").read_bytes() == POINTS
 

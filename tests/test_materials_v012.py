@@ -139,8 +139,9 @@ class TestRemove:
             for number in range(30):
                 one.do("piece.add", name=f"Capa {number}", role="layer", material="Arcilla")
             said, = one.do("material.remove", material="Arcilla")
-            assert said.text().startswith("Materials «Arcilla»: It was being used, and now it is missing in 31 places. "
-                                          "The first ones are: Pieces «Suelo», material; Pieces «Capa 0», material; ")
+            assert said.text().startswith("Materials «Arcilla»: It was being used, and now it is missing in: "
+                                          "Pieces «Suelo», material; Pieces «Capa 0», material; ")
+            assert "; and 19 more. Choose" in said.text()
             assert "«Capa 10»" in said.text() and "«Capa 11»" not in said.text() and len(said.about) == 32
 
 

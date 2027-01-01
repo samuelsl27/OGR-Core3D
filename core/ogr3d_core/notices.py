@@ -16,7 +16,7 @@ from typing import NamedTuple
 from . import form, units
 from .spanish import ES
 
-__all__ = ["Amount", "Level", "Notice", "Refused", "Words", "Wording"]
+__all__ = ["Amount", "Level", "Notice", "Refused", "Size", "Words", "Wording"]
 
 
 class Level(Enum):
@@ -59,8 +59,15 @@ class Amount(NamedTuple):
     quantity: str
 
 
+class Size(NamedTuple):
+    """How much a file takes up. Several of them together take up their sum."""
+
+    bytes: int
+
+
 class Way(NamedTuple):
-    """A place of a model, among the values of a notice: the way to it, as in its ``where``."""
+    """A place of a model, among the values of a notice: the way to it, as in its ``where``.
+    What something is can be empty, if it has been said already."""
 
     way: tuple[tuple[str, str | int | None], ...]
 
@@ -68,12 +75,14 @@ class Way(NamedTuple):
 class Notice(NamedTuple):
     """Something that a model is told about. ``where`` is the way to it, from the outside
     in: pairs of what it is, and its name or its number. ``about`` are the identities of
-    the pieces, materials and files it speaks of, and ``values``, what it says of them."""
+    the pieces, materials and files it speaks of, and ``values``, what it says of them.
+    ``several`` is what would happen if there were more like it: see :class:`Wording`."""
 
     name: str
     level: Level
     what: str
     how: str
+    several: str
     where: tuple[tuple[str, str | int | None], ...]
     about: tuple[str, ...]
     values: tuple[tuple[str, object], ...]
@@ -84,19 +93,20 @@ class Notice(NamedTuple):
         Spanish stays in English. ``seen_in`` is the system of units for its numbers. If it
         is not given they are in those of the file, with all their digits."""
         words = _in(language, spanish)
-        place = _written(Way(self.where), words, seen_in)
-        values = {name: _written(value, words, seen_in) for name, value in self.values}
-        said = f"{words(self.what)} {words(self.how)}".format(**values)
-        return f"{place}: {said}" if place else said
+        return _told(self, f"{words(self.what)} {words(self.how)}", words, seen_in)
 
 
 class Wording(NamedTuple):
-    """How a notice is said, in English, with a gap in braces for each value."""
+    """How a notice is said, in English, with a gap in braces for each value. ``several`` is
+    what happens when there is more than one, for they are said together: it has a gap for
+    their ``{count}`` and another one for their ``{places}``, and ``how`` has to do for them
+    too. Without it, what happens is said of each one."""
 
     name: str
     level: Level
     what: str
     how: str
+    several: str = ""
 
     def notice(self, where: tuple[tuple[str, str | int | None], ...] = (), about: tuple[str, ...] = (),
                **values: object) -> Notice:
@@ -135,7 +145,24 @@ def _in(language: str, more: Mapping[str, str] | None):
 
 
 def _place(kind: str, name: str | int | None) -> str:
-    return kind if name is None else f"{kind} {name}" if isinstance(name, int) else f"{kind} «{name}»"
+    return kind if name is None else f"{kind} {name if isinstance(name, int) else f'«{name}»'}".lstrip()
+
+
+def _told(one: Notice, text: str, words, seen_in: str | None) -> str:
+    """Where ``one`` is, and ``text``, which is of it, with its values in the gaps."""
+    place = _written(Way(one.where), words, seen_in)
+    told = text.format(**{name: _written(value, words, seen_in) for name, value in one.values})
+    return f"{place}: {told}" if place else told
+
+
+def _size(size: int) -> str:
+    """A number of bytes, with a decimal at the most."""
+    number, unit = float(size), "bytes"
+    for greater in ("kB", "MB", "GB"):
+        if round(number, 1) < 1000:
+            break
+        number, unit = number / 1000, greater
+    return f"{said(round(number, 1))} {unit}"
 
 
 def _written(value: object, words, seen_in: str | None) -> str:
@@ -146,7 +173,11 @@ def _written(value: object, words, seen_in: str | None) -> str:
     if isinstance(value, Way):
         place = ", ".join(_place(words(kind), name) for kind, name in value.way)
         return place[:1].upper() + place[1:]
-    if isinstance(value, tuple) and value and isinstance(value[0], Way):
+    if isinstance(value, Size):
+        return _size(value.bytes)
+    if isinstance(value, Notice):  # one of several that are said together
+        return _told(value, words(value.what), words, seen_in).removesuffix(".")
+    if isinstance(value, tuple) and value and isinstance(value[0], Way | Notice):
         return "; ".join(_written(one, words, seen_in) for one in value)
     if isinstance(value, tuple) and not isinstance(value, Amount):
         return ", ".join(_written(one, words, seen_in) for one in value)
@@ -232,6 +263,9 @@ NONE_YET = Wording("none_yet", Level.REFUSES, "There is none called {name}.", "T
 NAME_EMPTY = Wording("name_empty", Level.REFUSES, "A name is missing.", "Write one.")
 NAME_TAKEN = Wording("name_taken", Level.REFUSES, "There is already one called {name}.", "Choose another name.")
 
+HAS_TO_BE_SOLVED = Wording("has_to_be_solved", Level.REFUSES, "{name} stops the calculation, and cannot be accepted.",
+                           "It has to be solved.")
+
 # a file that is brought
 
 NO_FILE = Wording("no_file", Level.REFUSES, "There is no file {path}.", "Look whether its name and its folder are right.")
@@ -281,16 +315,12 @@ FORMAT_PASSED = Wording("format_passed", Level.TELLS, "It has gone from version 
 
 LEFT_WITHOUT = Wording("left_without", Level.WARNS, "It was being used, and now it is missing in: {places}.",
                        "Choose what goes in its place, or undo it.")
-LEFT_WITHOUT_MANY = Wording("left_without_many", Level.WARNS, "It was being used, and now it is missing in {count} places. "
-                            "The first ones are: {places}.", "Choose what goes in its place, or undo it.")
 
 ORIGIN_PUT = Wording("origin_put", Level.TELLS, "The coordinates are large, so an origin has been put in x = {x}, y = {y}.",
                      "You go on seeing and writing the real ones.")
-FAR = Wording("far_from_origin", Level.WARNS, "It is more than {far} away from the origin, and precision is lost there: {places}.",
-              "Look whether the coordinates and the unit are right, or change the origin.")
-FAR_MANY = Wording("far_from_origin_many", Level.WARNS, "There are {count} places more than {far} away from the origin, "
-                   "and precision is lost there. The first ones are: {places}.",
-                   "Look whether the coordinates and the unit are right, or change the origin.")
+FAR = Wording("far_from_origin", Level.WARNS, "It is more than {far} away from the origin, and precision is lost there.",
+              "Look whether the coordinates and the unit are right, or change the origin.",
+              "{count} are more than {far} away from the origin, and precision is lost there: {places}.")
 
 # a new project
 
@@ -302,8 +332,34 @@ UNITS = Wording("units", Level.TELLS, "It is seen in {length}, {force}, {stress}
 NO_NAME = Wording("no_name", Level.STOPS, "It has no name.", "Give it one.")
 SAME_NAME = Wording("same_name", Level.STOPS, "There are {count} called {name}.", "Give each one a different name.")
 DAMAGED_COPY = Wording("damaged_copy", Level.STOPS, "Its copy is damaged, and is not the file that was brought.",
-                       "Bring that file again in its place. If you do not have it, look for an earlier copy of the project.")
+                       "Bring the same file again in its place. If you do not have it, look for an earlier copy of the project.",
+                       "{count} copies are damaged, and are not the files that were brought: {places}.")
 NOT_THERE = Wording("not_there", Level.STOPS, "{name} is not in the project.", "Choose another one, or take this out.")
+
+# a model that is not finished
+
+NO_MATERIAL = Wording("no_material", Level.STOPS, "It has no material.", "Choose one: every layer and every body needs it.",
+                      "{count} layers or bodies have no material: {places}.")
+EMPTY_PROPERTY = Wording("empty_property", Level.STOPS, "It has no value, and it is needed to calculate.",
+                         "Nothing is put in its place: write it.",
+                         "{count} properties have no value, and are needed to calculate: {places}.")
+
+# a model that can be calculated, and is worth a look
+
+ZERO_WEIGHT = Wording("zero_weight", Level.WARNS, "It is zero.", "If it is not known yet, leave it empty: with a zero it is "
+                      "calculated as if it weighed nothing.", "{count} unit weights are zero: {places}.")
+LIGHTER_BELOW = Wording("lighter_below", Level.WARNS, "Its saturated unit weight, {below}, is less than the other one, {above}.",
+                        "To fill its voids with water cannot make it lighter: look at both.",
+                        "{count} materials have a saturated unit weight that is less than the other one: {places}.")
+UNUSED_MATERIAL = Wording("unused_material", Level.WARNS, "Nothing uses it.", "If it is not needed, it can be taken out.",
+                          "{count} materials are not used: {places}.")
+UNUSED_COPY = Wording("unused_copy", Level.WARNS, "Nothing uses it, and it takes up {takes}.",
+                      "If it is not needed, it can be taken out.",
+                      "{count} files are not used, and take up {takes}: {places}.")
+
+# several of the same class, when they have no text for it
+
+IN_SEVERAL = Wording("in_several", Level.WARNS, "It happens in {count} places: {places}.", "Put each one right.")
 
 # what a model has of others
 

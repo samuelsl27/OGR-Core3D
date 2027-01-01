@@ -101,6 +101,8 @@ ES = {
     "Write one.": "Escribe uno.",
     "There is already one called {name}.": "Ya hay uno que se llama {name}.",
     "Choose another name.": "Elige otro nombre.",
+    "{name} stops the calculation, and cannot be accepted.": "{name} impide calcular, y no se puede dar por visto.",
+    "It has to be solved.": "Hay que resolverlo.",
     "order": "orden",
 
     # a file that is brought
@@ -169,17 +171,16 @@ ES = {
 
     # what an order leaves to be done
     "It was being used, and now it is missing in: {places}.": "Se estaba usando, y ahora falta en: {places}.",
-    "It was being used, and now it is missing in {count} places. The first ones are: {places}.":
-        "Se estaba usando, y ahora falta en {count} sitios. Los primeros son: {places}.",
+    "and {count} more": "y {count} más",
     "Choose what goes in its place, or undo it.": "Elige qué va en su lugar, o deshazlo.",
 
     "The coordinates are large, so an origin has been put in x = {x}, y = {y}.":
         "Las coordenadas son grandes, y se ha puesto un origen en x = {x}, y = {y}.",
     "You go on seeing and writing the real ones.": "Sigues viendo y escribiendo las reales.",
-    "It is more than {far} away from the origin, and precision is lost there: {places}.":
-        "Está a más de {far} del origen, y allí se pierde precisión: {places}.",
-    "There are {count} places more than {far} away from the origin, and precision is lost there. The first ones are: {places}.":
-        "Hay {count} sitios a más de {far} del origen, y allí se pierde precisión. Los primeros son: {places}.",
+    "It is more than {far} away from the origin, and precision is lost there.":
+        "Está a más de {far} del origen, y allí se pierde precisión.",
+    "{count} are more than {far} away from the origin, and precision is lost there: {places}.":
+        "Hay {count} a más de {far} del origen, y allí se pierde precisión: {places}.",
     "Look whether the coordinates and the unit are right, or change the origin.":
         "Mira si las coordenadas y la unidad son correctas, o cambia el origen.",
 
@@ -193,10 +194,40 @@ ES = {
     "There are {count} called {name}.": "Hay {count} que se llaman {name}.",
     "Give each one a different name.": "Ponle a cada uno un nombre distinto.",
     "Its copy is damaged, and is not the file that was brought.": "Su copia está dañada, y no es el archivo que se trajo.",
-    "Bring that file again in its place. If you do not have it, look for an earlier copy of the project.":
-        "Vuelve a traer ese archivo en su lugar. Si no lo tienes, busca una copia anterior del proyecto.",
+    "Bring the same file again in its place. If you do not have it, look for an earlier copy of the project.":
+        "Vuelve a traer el mismo archivo en su lugar. Si no lo tienes, busca una copia anterior del proyecto.",
+    "{count} copies are damaged, and are not the files that were brought: {places}.":
+        "Hay {count} copias dañadas, que no son los archivos que se trajeron: {places}.",
     "{name} is not in the project.": "{name} no está en el proyecto.",
     "Choose another one, or take this out.": "Elige otro, o quita esto.",
+
+    # a model that is not finished
+    "It has no material.": "No tiene material.",
+    "Choose one: every layer and every body needs it.": "Elige uno: toda capa y todo cuerpo lo necesita.",
+    "{count} layers or bodies have no material: {places}.": "Hay {count} capas o cuerpos sin material: {places}.",
+    "It has no value, and it is needed to calculate.": "No tiene valor, y hace falta para calcular.",
+    "Nothing is put in its place: write it.": "No se pone nada en su lugar: escríbelo.",
+    "{count} properties have no value, and are needed to calculate: {places}.":
+        "Hay {count} propiedades sin valor que hacen falta para calcular: {places}.",
+
+    # a model that can be calculated, and is worth a look
+    "It is zero.": "Es cero.",
+    "If it is not known yet, leave it empty: with a zero it is calculated as if it weighed nothing.":
+        "Si todavía no se sabe, déjalo vacío: con un cero se calcula como si no pesara nada.",
+    "{count} unit weights are zero: {places}.": "Hay {count} pesos específicos que son cero: {places}.",
+    "Its saturated unit weight, {below}, is less than the other one, {above}.":
+        "Su peso específico saturado, {below}, es menor que el otro, {above}.",
+    "To fill its voids with water cannot make it lighter: look at both.":
+        "Llenar de agua los huecos no puede aligerarlo: mira los dos.",
+    "{count} materials have a saturated unit weight that is less than the other one: {places}.":
+        "Hay {count} materiales con el peso específico saturado menor que el otro: {places}.",
+    "Nothing uses it.": "No lo usa nada.",
+    "If it is not needed, it can be taken out.": "Si no hace falta, se puede quitar.",
+    "{count} materials are not used: {places}.": "No se usan {count} materiales: {places}.",
+    "Nothing uses it, and it takes up {takes}.": "No lo usa nada, y ocupa {takes}.",
+    "{count} files are not used, and take up {takes}: {places}.": "No se usan {count} archivos, que ocupan {takes}: {places}.",
+    "It happens in {count} places: {places}.": "Pasa en {count} sitios: {places}.",
+    "Put each one right.": "Corrige cada uno.",
 
     # what a model has of others
     "It has data of another program: {names}.": "Lleva datos de otro programa: {names}.",

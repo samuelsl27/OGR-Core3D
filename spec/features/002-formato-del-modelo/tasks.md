@@ -101,12 +101,21 @@ Lo que se vio al hacer el bloque, para las que siguen:
 
 ## 5. Comprobar el modelo
 
-- [ ] **T29** Lo que impide calcular, de la [tabla](spec.md#los-avisos). RF-31, RF-46, RF-47
+- [x] **T29** Lo que impide calcular, de la [tabla](spec.md#los-avisos). RF-31, RF-46, RF-47
   - Hecho cuando: cada fila tiene su caso que salta y su caso que no, y una propiedad vacía en un material sin usar no impide nada.
-- [ ] **T30** Lo que solo avisa, juntando los de la misma clase. RF-16, RF-46
+- [x] **T30** Lo que solo avisa, juntando los de la misma clase. RF-16, RF-46
   - Hecho cuando: cada fila tiene sus dos casos, tres materiales sin usar son un aviso con su cuenta, y de una copia que sobra se dice cuánto ocupa.
-- [ ] **T31** Dar por visto un aviso, y volver atrás. RF-48
+- [x] **T31** Dar por visto un aviso, y volver atrás. RF-48
   - Hecho cuando: sobrevive a guardar y abrir, se deshace, no se puede con uno que impide calcular, y vuelve a salir si entra otro material o cambia un valor.
+
+Lo que se vio al hacer el bloque, para las que siguen:
+
+- **Sin decidir, para la T34.** RF-31 dice que una regla que nombra una pieza que ya no está impide calcular, y no distingue de quién es. Si es de un programa que no está, tampoco deja calcular al que sí está, que no puede arreglarla. Lo mismo pasa con un dato imposible suyo. Está hecho como dice el requisito. Recomendación: que en ese caso avise y deje calcular, porque esos datos no llegan a su cálculo.
+- Los avisos de un programa (T33) entran en `Project._look`. Con eso se juntan y se dan por vistos como los comunes.
+- Necesitar un grupo es necesitar todos sus datos. Si un programa necesita solo alguno, hay que poder decirlo: se decide en la T33.
+- Si no hay origen, lo lejos que está una coordenada se mide desde el cero, porque es lo que recibiría el cálculo.
+- Una pieza que nombra un material que ya no está impide calcular, tenga el papel que tenga. Si solo no tiene material, impide en una capa y en un cuerpo; en los demás papeles lo dirá la 004.
+- Comprobar el modelo de referencia tarda 10 ms, y el máximo son 100. Se mide en serio en la T49.
 
 ## 6. Lo que añade un programa
 

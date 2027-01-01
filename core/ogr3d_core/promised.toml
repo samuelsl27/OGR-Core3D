@@ -41,14 +41,15 @@ class(engine: Engine, problem: Problem | None, expected: str, found: str, detail
 "ogr3d_core.notices.Level" = "enum(REFUSES, STOPS, WARNS, TELLS)"
 "ogr3d_core.notices.Level.text" = "(self, language: str = 'en') -> str"
 "ogr3d_core.notices.Notice" = """
-class(name: str, level: Level, what: str, how: str, where: tuple[tuple[str, str | int | None], ...], about: tuple[str, ...], values: tuple[tuple[str, object], ...]) of tuple"""
+class(name: str, level: Level, what: str, how: str, several: str, where: tuple[tuple[str, str | int | None], ...], about: tuple[str, ...], values: tuple[tuple[str, object], ...]) of tuple"""
 "ogr3d_core.notices.Notice.text" = """
 (self, language: str = 'en', spanish: Mapping[str, str] | None = None, seen_in: str | None = None) -> str"""
 "ogr3d_core.notices.Refused" = "class(notice: Notice) -> None of ValueError"
 "ogr3d_core.notices.Words" = "class(text: str, **values: object) -> None"
-"ogr3d_core.notices.Wording" = "class(name: str, level: Level, what: str, how: str) of tuple"
+"ogr3d_core.notices.Wording" = "class(name: str, level: Level, what: str, how: str, several: str = '') of tuple"
 "ogr3d_core.notices.Wording.notice" = """
 (self, where: tuple[tuple[str, str | int | None], ...] = (), about: tuple[str, ...] = (), **values: object) -> Notice"""
+"ogr3d_core.notices.Size" = "class(bytes: int) of tuple"
 
 # ---- the core: what each thing of a project is
 
@@ -143,6 +144,9 @@ Raises ``Refused`` if it cannot be written, and also, unless it is confirmed wit
 (program: Addon, path: str | os.PathLike[str]) -> Project
 Raises ``Refused``, which says what happens and how to go on, if it cannot be opened.
 '''
+"ogr3d_core.project.Check" = "class(notices: tuple[Notice, ...], accepted: tuple[Notice, ...]) of tuple"
+"ogr3d_core.project.Check.ready" = "(self) -> bool"
+"ogr3d_core.project.Project.check" = "(self) -> Check"
 
 # ---- the core: the units
 

@@ -77,10 +77,10 @@ class TestPut:
             put, far = _bring(one, (680123.0, 4160789.0), (680900.0, 4161200.0), "far.xyz")
             assert one.model.project.origin == (680000.0, 4160000.0) and put.name == "origin_put"
             assert (far.name, far.level, far.about) == ("far_from_origin", Level.WARNS, ("f1",))
-            assert far.text() == ("It is more than 10000 m away from the origin, and precision is lost there: Files «near.xyz». "
+            assert far.text() == ("Files «near.xyz»: It is more than 10000 m away from the origin, and precision is lost there. "
                                   "Look whether the coordinates and the unit are right, or change the origin.")
             assert far.text("es") == (
-                "Está a más de 10000 m del origen, y allí se pierde precisión: Archivos «near.xyz». "
+                "Archivos «near.xyz»: Está a más de 10000 m del origen, y allí se pierde precisión. "
                 "Mira si las coordenadas y la unidad son correctas, o cambia el origen.")
 
     def test_there_is_only_one(self):

@@ -11,7 +11,7 @@ import datetime
 import math
 import os
 import unicodedata
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import replace
 from functools import cache
 from types import MappingProxyType
@@ -21,8 +21,8 @@ from . import archive, kinds, notices, review, written
 from . import model as models
 from .archive import Desk
 from .kinds import Find, Kind, Where
-from .model import File, Material, Model, Piece
-from .notices import Amount, Notice, Refused
+from .model import Accepted, File, Material, Model, Piece
+from .notices import Amount, Level, Notice, Refused, Way
 
 __all__: list[str] = []  # for this repository only: not promised
 
@@ -140,9 +140,7 @@ def _with_origin(before: Model, done: Done, points: list[tuple[float, ...]]) -> 
         done = Done(after, (*done.told, notices.ORIGIN_PUT.notice(x=x, y=y)), done.taken)
     if (after.project.origin, after.files, after.programs) != (before.project.origin, before.files, before.programs):
         were = set(review.far(before))
-        if places := tuple(one for one in review.far(after) if one not in were):
-            far = review.gather(notices.FAR, notices.FAR_MANY, places, far=Amount(review.FAR, "length"))
-            done = done._replace(told=(*done.told, far))
+        done = done._replace(told=(*done.told, *review.together(one for one in review.far(after) if one not in were)))
     return done
 
 
@@ -169,8 +167,9 @@ def _taken_out(model: Model, there: str, identity: str) -> Done:
     """Without it, and saying who was using it."""
     places = review.users(model, identity)
     where = ((there, review.called(models.find(model, identity))),)
-    told = (review.gather(notices.LEFT_WITHOUT, notices.LEFT_WITHOUT_MANY, places, where, (identity,)),) if places else ()
-    return Done(models.take_out(model, identity), told)
+    about = dict.fromkeys(one for _, those in places for one in those)
+    told = notices.LEFT_WITHOUT.notice(where, (identity, *about), places=review.first_ones([Way(way) for way, _ in places]))
+    return Done(models.take_out(model, identity), (told,) if places else ())
 
 
 def _project_set(model: Model, given: dict[str, object], desk: Desk) -> Done:
@@ -248,7 +247,7 @@ def _project_origin(model: Model, given: dict[str, object], desk: Desk) -> Done:
 
 def _file_bring(model: Model, given: dict[str, object], desk: Desk) -> Done:
     from_, to = _corners(given)
-    path, wrong = given["path"], _not_right(model, desk)
+    path, wrong = given["path"], desk.not_right(model.files)
     copy = desk.bring(path, _PATH)
     for one in model.files:
         if (one.bytes, one.sha256) == copy:
@@ -264,7 +263,7 @@ def _file_bring(model: Model, given: dict[str, object], desk: Desk) -> Done:
 
 def _file_change(model: Model, given: dict[str, object], desk: Desk) -> Done:
     from_, to = _corners(given)
-    path, old, wrong = given["path"], models.find(model, given["file"]), _not_right(model, desk)
+    path, old, wrong = given["path"], models.find(model, given["file"]), desk.not_right(model.files)
     copy = desk.bring(path, _PATH)
     if (old.bytes, old.sha256) == copy:
         new = old._replace(from_=from_, to=to) if from_ else old
@@ -278,11 +277,6 @@ def _file_change(model: Model, given: dict[str, object], desk: Desk) -> Done:
 
 def _file_remove(model: Model, given: dict[str, object], desk: Desk) -> Done:
     return _taken_out(model, "files", given["file"])
-
-
-def _not_right(model: Model, desk: Desk) -> set[str]:
-    """The SHA-256 of the files whose copy is damaged, or has been lost."""
-    return {one.sha256 for one in model.files if not desk.has(one.sha256)}
 
 
 def _already(one: File, wrong: set[str]) -> tuple[Notice, ...]:
@@ -325,9 +319,37 @@ def _today() -> str:
     return datetime.date.today().isoformat()
 
 
+def of_notices(look: Callable[[Model], Iterable[Notice]]) -> Mapping[str, Order]:
+    """The orders to accept a notice, by its name, and to have it told again. ``look`` gives
+    what there is to say of a model."""
+    way: Where = (("notice", None),)
+
+    def one_of(names: Iterable[str], name: str) -> None:
+        names = tuple(dict.fromkeys(names))
+        if name not in names:
+            raise Refused((notices.NO_SUCH if names else notices.NONE_YET).notice(way, name=name, **({"names": names} if names else {})))
+
+    def accept(model: Model, given: dict[str, object], desk: Desk) -> Done:
+        name, found = given["notice"], tuple(look(model))
+        those = [one for one in found if one.name == name]
+        if any(one.level is Level.STOPS for one in those):
+            raise Refused(notices.HAS_TO_BE_SOLVED.notice(way, name=name))
+        one_of((one.name for one in found if one.level is not Level.STOPS), name)
+        new = Accepted(name, tuple(each for one in those for each in review.about_what(one)))
+        row = [new if one.notice == name else one for one in model.accepted]
+        return Done(model._replace(accepted=tuple(row if new in row else [*row, new])))
+
+    def restore(model: Model, given: dict[str, object], desk: Desk) -> Done:
+        one_of((one.notice for one in model.accepted), given["notice"])
+        return Done(model._replace(accepted=tuple(one for one in model.accepted if one.notice != given["notice"])))
+
+    takes = {"notice": kinds.text(must=True)}
+    return {"notice.accept": Order("notice.accept", takes, accept), "notice.restore": Order("notice.restore", takes, restore)}
+
+
 @cache
 def common() -> Mapping[str, Order]:
-    """The orders of every project, by their name."""
+    """The orders of every project, by their name. Those of the notices are in :func:`of_notices`."""
     material, piece = kinds.material(must=True), kinds.piece(must=True)
     weighs = as_in("materials", "color", "unit_weight", "saturated_unit_weight")
     file, path = kinds.file(must=True), {"path": kinds.text(must=True)}

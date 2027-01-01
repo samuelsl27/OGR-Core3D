@@ -31,7 +31,7 @@ def _wrong(wordings: list[Wording], texts: dict) -> list[str]:
     names = [one.name for one in wordings]
     found = [f"{name}: twice" for name in sorted(set(names)) if names.count(name) > 1]
     for one in wordings:
-        for text in (one.what, one.how):
+        for text in (one.what, one.how, *filter(None, [one.several])):
             said = texts.get(text, "")
             if not text or not said:
                 found.append(f"{one.name}: «{text}» has no Spanish")
@@ -80,7 +80,7 @@ class TestTexts:
         assert not found, "\n".join(found)
 
     def test_each_text_has_its_spanish_and_none_is_left_over(self):
-        asked = {one.value for one in Level} | words(Path(notices.__file__).parent) | {text for one in notices.WORDINGS for text in (one.what, one.how)}
+        asked = {one.value for one in Level} | words(Path(notices.__file__).parent) | {text for one in notices.WORDINGS for text in (one.what, one.how, one.several) if text}
         assert not asked - spanish.ES.keys(), asked - spanish.ES.keys()
         names = {kinds.label(name) for name in re.findall(r'"(\w+)": ', ogr3d_engine.model_format())}
         left = spanish.ES.keys() - asked - names - {"item", "line", "order", "path", "x", "y", "z"}
@@ -90,6 +90,7 @@ class TestTexts:
         assert _wrong([HEAVY], ES) == []
         assert _wrong([HEAVY], {**ES, HEAVY.how: ""}) == ["made_up.heavy: «Look at {what}.» has no Spanish"]
         assert "has not the gaps" in _wrong([HEAVY], {**ES, HEAVY.how: "Mira."})[0]
+        assert _wrong([HEAVY._replace(several="{count} are heavy.")], ES) == ["made_up.heavy: «{count} are heavy.» has no Spanish"]
         assert _wrong([HEAVY, HEAVY], ES) == ["made_up.heavy: twice"]
 
     def test_the_window_says_them_in_spanish_too(self):

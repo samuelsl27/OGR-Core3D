@@ -25,7 +25,7 @@ from .model import Model
 from .notices import Level, Notice, Refused
 from .orders import Said
 
-__all__ = ["Project", "new", "open"]
+__all__ = ["Check", "Project", "new", "open"]
 
 
 #: The units that are said of a new project, and what each one measures.
@@ -36,6 +36,19 @@ class _Step(NamedTuple):
     before: Model
     after: Model
     orders: tuple[Said, ...]
+
+
+class Check(NamedTuple):
+    """What there is to say of a model that has been checked: the notices, and apart, those
+    that somebody has accepted."""
+
+    notices: tuple[Notice, ...]
+    accepted: tuple[Notice, ...]
+
+    @property
+    def ready(self) -> bool:
+        """Whether it can be calculated. It cannot while there is a notice that stops it."""
+        return not any(one.level is Level.STOPS for one in self.notices)
 
 
 class Project:
@@ -70,7 +83,7 @@ class Project:
     def do(self, order: str, /, **data: object) -> tuple[Notice, ...]:
         """Give an order, by its name and with its data, and get what there is to tell.
         Raises ``Refused``, which says why, if it cannot be done: then nothing changes."""
-        known = orders.common()
+        known = {**orders.common(), **orders.of_notices(self._look)}
         if order not in known:
             raise Refused(notices.NO_SUCH_ORDER.notice(name=str(order), names=tuple(known)))
         before = self._model
@@ -111,12 +124,19 @@ class Project:
         """Do again the last step that was undone, if no other one has been given since."""
         return self._go(self._undone, self._done, "after")
 
+    def check(self) -> Check:
+        """Look at the whole model, and say what there is to solve before calculating, and
+        then what is worth a look. Those of the same class are a single notice. One that does
+        not stop the calculation can be accepted by its name, with ``notice.accept``, and told
+        again with ``notice.restore``. It comes back by itself if it is about something else."""
+        return Check(*(review.together(those) for those in review.accepted(self._model, self._look(self._model))))
+
     def copy_of(self, file: str) -> Path:
         """Where the copy of a file is, by the name that it has in the project. It is to be
         read and not to be written, and it is there until the project is closed. Raises
         ``Refused`` if there is none called like that, or if it is damaged."""
         one = self._file(file)
-        for said in review.damaged(self._model._replace(files=(one,)), self._desk.damaged):
+        for said in review.damaged(self._model._replace(files=(one,)), self._desk.not_right((one,))):
             raise Refused(said._replace(level=Level.REFUSES))
         return self._desk.path(one.sha256)
 
@@ -154,6 +174,12 @@ class Project:
 
     def __exit__(self, *_: object) -> None:
         self.close()
+
+    def _look(self, model: Model) -> tuple[Notice, ...]:
+        """All that there is to say of ``model``, one by one: first what stops it."""
+        mine = model.programs.get(self._program.name)
+        return (*review.impossible(model), *review.damaged(model, self._desk.not_right(model.files)),
+                *review.unfinished(model, mine.needs if mine else ()), *review.doubtful(model))
 
     def _file(self, name: str) -> models.File:
         return models.find(self._model, orders.by_name(self._model)("file", name, ()))
@@ -221,7 +247,7 @@ def open(program: Addon, path: str | os.PathLike[str]) -> Project:
     model, known = read.model, form.common()["format"]
     older = (notices.OLDER_FORMAT.notice(found=read.format, known=known),) if read.format < known else ()
     used = review.uses(model, program.name) if program.name in model.programs else ()
-    one = Project(program, model, (*older, *read.notices, *review.impossible(model), *review.damaged(model, desk.damaged),
-                                   *review.strangers(model, (program.name,), used)))
+    wrong = review.together((*review.impossible(model), *review.damaged(model, desk.damaged)))
+    one = Project(program, model, (*older, *read.notices, *wrong, *review.strangers(model, (program.name,), used)))
     one._desk, one._path, one._mark, one._format = desk, path, mark, read.format
     return one

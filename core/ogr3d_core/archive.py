@@ -21,7 +21,7 @@ import time
 import unicodedata
 import zipfile
 import zlib
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from contextlib import suppress
 from pathlib import Path
 from typing import BinaryIO, NamedTuple
@@ -92,6 +92,10 @@ class Desk:
     def has(self, sha256: str) -> bool:
         """Whether the copy with that SHA-256 is there, and is right."""
         return sha256 not in self.damaged and self.path(sha256).exists()
+
+    def not_right(self, files: Iterable[File]) -> set[str]:
+        """The SHA-256 of those of ``files`` whose copy came damaged, or has gone from here."""
+        return {one.sha256 for one in files if not self.has(one.sha256)}
 
     def bring(self, path: str, where: Where) -> Copy:
         """Copy a file, and say what it is: of what has been copied, for the file can
