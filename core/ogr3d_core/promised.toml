@@ -20,6 +20,7 @@
 (table: numpy.ndarray | Sequence[Sequence[float]]) -> tuple[int, tuple[float, ...]]
 Raises ``ValueError`` if the table is empty, its rows are not all as long, or it has something that is not a finite number.
 '''
+"ogr3d_engine.model_format" = "() -> str"
 
 # ---- the core
 
@@ -33,6 +34,72 @@ class(engine: Engine, problem: Problem | None, expected: str, found: str, detail
 "ogr3d_core.engines.linked" = "() -> Path | None"
 "ogr3d_core.promised.load" = "() -> Promised"
 "ogr3d_core.promised.Promised" = "class(python: dict[str, str], rust: dict[str, str]) of tuple"
+
+# ---- the core: what a model is told about
+
+"ogr3d_core.notices.Amount" = "class(value: float, quantity: str) of tuple"
+"ogr3d_core.notices.Level" = "enum(REFUSES, STOPS, WARNS, TELLS)"
+"ogr3d_core.notices.Level.text" = "(self, language: str = 'en') -> str"
+"ogr3d_core.notices.Notice" = """
+class(name: str, level: Level, what: str, how: str, where: tuple[tuple[str, str | int | None], ...], about: tuple[str, ...], values: tuple[tuple[str, object], ...]) of tuple"""
+"ogr3d_core.notices.Notice.text" = "(self, language: str = 'en', spanish: Mapping[str, str] | None = None) -> str"
+"ogr3d_core.notices.Refused" = "class(notice: Notice) -> None of ValueError"
+"ogr3d_core.notices.Words" = "class(text: str, **values: object) -> None"
+"ogr3d_core.notices.Wording" = "class(name: str, level: Level, what: str, how: str) of tuple"
+"ogr3d_core.notices.Wording.notice" = """
+(self, where: tuple[tuple[str, str | int | None], ...] = (), about: tuple[str, ...] = (), **values: object) -> Notice"""
+
+# ---- the core: what each thing of a project is
+
+"ogr3d_core.kinds.Kind" = """
+class(kind: str, quantity: str = '', least: float | None = None, most: float | None = None, above: float | None = None, below: float | None = None, lines: str = 'one', options: tuple[str, ...] = (), axes: int = 3, round: bool = False, letter: str = '', value: object = None, of: Kind | None = None, fields: tuple[tuple[str, Kind], ...] = (), must: bool = False, start: object = None, counts: bool = True, since: int = 1) -> None"""
+"ogr3d_core.kinds.choice" = """
+(*options: str, must: bool = False, start: str | None = None, counts: bool = True, since: int = 1) -> Kind"""
+"ogr3d_core.kinds.color" = """
+(*, must: bool = False, start: str | None = None, counts: bool = False, since: int = 1) -> Kind"""
+"ogr3d_core.kinds.day" = """
+(*, must: bool = False, start: str | None = None, counts: bool = True, since: int = 1) -> Kind"""
+"ogr3d_core.kinds.number" = """
+(quantity: str, *, least: float | None = None, most: float | None = None, above: float | None = None, below: float | None = None, must: bool = False, start: float | None = None, counts: bool = True, since: int = 1) -> Kind"""
+"ogr3d_core.kinds.text" = """
+(*, lines: str = 'one', must: bool = False, start: str | None = None, counts: bool = True, since: int = 1) -> Kind"""
+"ogr3d_core.kinds.whole" = """
+(*, least: int | None = None, most: int | None = None, must: bool = False, start: int | None = None, counts: bool = True, since: int = 1) -> Kind"""
+"ogr3d_core.kinds.yes_no" = """
+(*, must: bool = False, start: bool | None = None, counts: bool = True, since: int = 1) -> Kind"""
+"ogr3d_core.kinds.Face" = "class(piece: str, point: tuple[float, float, float]) of tuple"
+"ogr3d_core.kinds.Record" = "class(data: Mapping[str, object]) -> None of Mapping"
+"ogr3d_core.kinds.Rule" = """
+class(pieces: tuple[str, ...], dip: tuple[float, float] | None, dip_direction: tuple[float, float] | None, elevation: tuple[float, float] | None, facing: str | None) of tuple"""
+"ogr3d_core.kinds.faces" = "(*, must: bool = False, counts: bool = True, since: int = 1) -> Kind"
+"ogr3d_core.kinds.file" = "(*, must: bool = False, counts: bool = True, since: int = 1) -> Kind"
+"ogr3d_core.kinds.many" = """
+(of: Kind, *, least: int | None = None, most: int | None = None, must: bool = False, start: tuple[object, ...] | None = None, counts: bool = True, since: int = 1) -> Kind"""
+"ogr3d_core.kinds.material" = "(*, must: bool = False, counts: bool = True, since: int = 1) -> Kind"
+"ogr3d_core.kinds.piece" = "(*, must: bool = False, counts: bool = True, since: int = 1) -> Kind"
+"ogr3d_core.kinds.point" = "(*, must: bool = False, counts: bool = True, since: int = 1) -> Kind"
+"ogr3d_core.kinds.record" = """
+(of: Mapping[str, Kind], *, must: bool = False, counts: bool = True, since: int = 1) -> Kind"""
+
+# ---- the core: the model, to read it
+
+"ogr3d_core.model.Accepted" = "class(notice: str, about: tuple[AcceptedAbout, ...]) of tuple"
+"ogr3d_core.model.AcceptedAbout" = "class(id: str, with_: str) of tuple"
+"ogr3d_core.model.Assumed" = "class(format: int, what: str, value: str) of tuple"
+"ogr3d_core.model.File" = """
+class(id: str, name: str, inside: str, bytes: int, sha256: str, day: str, unit: str, from_: tuple[float, float] | None, to: tuple[float, float] | None) of tuple"""
+"ogr3d_core.model.Gone" = "class(id: str, name: str) of tuple"
+"ogr3d_core.model.Group" = "class(version: int, is_: Kind) of tuple"
+"ogr3d_core.model.Last" = "class(piece: int, material: int, file: int) of tuple"
+"ogr3d_core.model.Material" = """
+class(id: str, name: str, color: str, unit_weight: float | None, saturated_unit_weight: float | None, groups: Record) of tuple"""
+"ogr3d_core.model.Model" = """
+class(project: Project, last: Last, files: tuple[File, ...], materials: tuple[Material, ...], pieces: tuple[Piece, ...], gone: tuple[Gone, ...], groups: Record, programs: Record, accepted: tuple[Accepted, ...], assumed: tuple[Assumed, ...]) of tuple"""
+"ogr3d_core.model.Piece" = "class(id: str, name: str, role: str, material: str | None, file: str | None) of tuple"
+"ogr3d_core.model.Program" = "class(version: int, needs: tuple[str, ...], is_: Kind, data: Record) of tuple"
+"ogr3d_core.model.Project" = """
+class(title: str, author: str, company: str, comments: str, seen_in: str, origin: tuple[float, float] | None) of tuple"""
+"ogr3d_core.model.find" = "(model: Model, identity: str) -> Piece | Material | File | None"
 
 # ---- the core: what each repository checks about itself
 
@@ -87,6 +154,7 @@ Errors: If one of its files cannot be read.
 # ---- the model as it is written in a project
 
 "ogr3d_model::PIECE" = "const Piece"
+"ogr3d_model::FORMAT" = "const &str"
 
 # ---- the terrain
 

@@ -16,7 +16,7 @@ import ogr3d_engine._native as _native  # not "from .": without it, Python would
 if TYPE_CHECKING:
     import numpy
 
-__all__ = ["Piece", "pieces", "probe_table", "version"]
+__all__ = ["Piece", "model_format", "pieces", "probe_table", "version"]
 
 
 class Piece(NamedTuple):
@@ -36,6 +36,12 @@ def version() -> str:
 def pieces() -> tuple[Piece, ...]:
     """The pieces it is made of."""
     return tuple(Piece(*piece) for piece in _native.pieces())
+
+
+def model_format() -> str:
+    """What a project can hold, as JSON. It is for ``ogr3d_core``, which reads and
+    checks a model with it, as the engine does."""
+    return _native.model_format()
 
 
 def probe_table(table: numpy.ndarray | Sequence[Sequence[float]]) -> tuple[int, tuple[float, ...]]:

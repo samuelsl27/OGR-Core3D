@@ -1,0 +1,163 @@
+{
+  "format": 1,
+
+  "quantities": {
+    "dimensionless": "",
+    "angle": "°",
+    "length": "m",
+    "small_length": "m",
+    "very_small_length": "m",
+    "one_over_length": "1/m",
+    "area": "m²",
+    "very_small_area": "m²",
+    "volume": "m³",
+    "time": "s",
+    "velocity": "m/s",
+    "flux": "m/s",
+    "flow_rate": "m³/s",
+    "mass": "t",
+    "energy": "kJ",
+    "force": "kN",
+    "unit_weight": "kN/m³",
+    "pressure": "kPa",
+    "bond_strength": "kN/m",
+    "stiffness": "kN/m",
+    "joint_stiffness": "kPa/m",
+    "moment": "kNm",
+    "hoop_moment": "kNm/m"
+  },
+
+  "model": {"kind": "record", "must": true, "start": null, "counts": true, "since": 1, "fields": {
+
+    "format": {"kind": "whole", "least": 1, "most": null, "must": true, "start": null, "counts": false, "since": 1},
+
+    "saved_by": {"kind": "record", "must": true, "start": null, "counts": false, "since": 1, "fields": {
+      "program": {"kind": "text", "lines": "one", "must": true, "start": null, "counts": false, "since": 1},
+      "version": {"kind": "text", "lines": "one", "must": true, "start": null, "counts": false, "since": 1}
+    }},
+
+    "units": {"kind": "fixed", "must": true, "start": null, "counts": false, "since": 1, "value": {
+      "length": "m", "force": "kN", "stress": "kPa", "time": "s", "mass": "t", "energy": "kJ", "angle": "deg"
+    }},
+
+    "positive": {"kind": "fixed", "value": "compression", "must": true, "start": null, "counts": false, "since": 1},
+
+    "project": {"kind": "record", "must": true, "start": null, "counts": true, "since": 1, "fields": {
+      "title": {"kind": "text", "lines": "one", "must": false, "start": "", "counts": false, "since": 1},
+      "author": {"kind": "text", "lines": "one", "must": false, "start": "", "counts": false, "since": 1},
+      "company": {"kind": "text", "lines": "one", "must": false, "start": "", "counts": false, "since": 1},
+      "comments": {"kind": "text", "lines": "many", "must": false, "start": "", "counts": false, "since": 1},
+      "seen_in": {"kind": "choice", "must": false, "start": "metric_kpa", "counts": false, "since": 1, "options": [
+        "metric_mpa", "metric_kpa", "metric_tonnes", "imperial_tons", "imperial_ksf", "imperial_psf"
+      ]},
+      "origin": {"kind": "point", "axes": 2, "must": false, "start": null, "counts": true, "since": 1}
+    }},
+
+    "last": {"kind": "record", "must": true, "start": null, "counts": false, "since": 1, "fields": {
+      "piece": {"kind": "whole", "least": 0, "most": null, "must": true, "start": null, "counts": false, "since": 1},
+      "material": {"kind": "whole", "least": 0, "most": null, "must": true, "start": null, "counts": false, "since": 1},
+      "file": {"kind": "whole", "least": 0, "most": null, "must": true, "start": null, "counts": false, "since": 1}
+    }},
+
+    "files": {"kind": "list", "least": 0, "most": null, "must": true, "start": null, "counts": true, "since": 1, "of":
+      {"kind": "record", "must": true, "start": null, "counts": true, "since": 1, "fields": {
+        "id": {"kind": "identity", "letter": "f", "must": true, "start": null, "counts": false, "since": 1},
+        "name": {"kind": "text", "lines": "one", "must": true, "start": null, "counts": false, "since": 1},
+        "inside": {"kind": "text", "lines": "one", "must": true, "start": null, "counts": false, "since": 1},
+        "bytes": {"kind": "whole", "least": 1, "most": null, "must": true, "start": null, "counts": false, "since": 1},
+        "sha256": {"kind": "sha256", "must": true, "start": null, "counts": true, "since": 1},
+        "day": {"kind": "day", "must": true, "start": null, "counts": false, "since": 1},
+        "unit": {"kind": "choice", "options": ["m", "cm", "mm", "km", "ft", "in"],
+                 "must": true, "start": null, "counts": true, "since": 1},
+        "from": {"kind": "point", "axes": 2, "must": false, "start": null, "counts": false, "since": 1},
+        "to": {"kind": "point", "axes": 2, "must": false, "start": null, "counts": false, "since": 1}
+      }}
+    },
+
+    "materials": {"kind": "list", "least": 0, "most": null, "must": true, "start": null, "counts": true, "since": 1, "of":
+      {"kind": "record", "must": true, "start": null, "counts": true, "since": 1, "fields": {
+        "id": {"kind": "identity", "letter": "m", "must": true, "start": null, "counts": false, "since": 1},
+        "name": {"kind": "text", "lines": "one", "must": true, "start": null, "counts": false, "since": 1},
+        "color": {"kind": "color", "must": true, "start": null, "counts": false, "since": 1},
+        "unit_weight": {"kind": "number", "quantity": "unit_weight", "least": 0.0, "most": null,
+                        "must": false, "start": null, "counts": true, "since": 1},
+        "saturated_unit_weight": {"kind": "number", "quantity": "unit_weight", "least": 0.0, "most": null,
+                                  "must": false, "start": null, "counts": true, "since": 1},
+        "groups": {"kind": "groups", "must": false, "start": null, "counts": true, "since": 1}
+      }}
+    },
+
+    "pieces": {"kind": "list", "least": 0, "most": null, "must": true, "start": null, "counts": true, "since": 1, "of":
+      {"kind": "record", "must": true, "start": null, "counts": true, "since": 1, "fields": {
+        "id": {"kind": "identity", "letter": "p", "must": true, "start": null, "counts": false, "since": 1},
+        "name": {"kind": "text", "lines": "one", "must": true, "start": null, "counts": false, "since": 1},
+        "role": {"kind": "choice", "must": true, "start": null, "counts": true, "since": 1, "options": [
+          "terrain", "boundary", "excavation", "zone", "cut", "body", "layer", "water"
+        ]},
+        "material": {"kind": "material", "must": false, "start": null, "counts": true, "since": 1},
+        "file": {"kind": "file", "must": false, "start": null, "counts": true, "since": 1}
+      }}
+    },
+
+    "gone": {"kind": "list", "least": 0, "most": null, "must": true, "start": null, "counts": false, "since": 1, "of":
+      {"kind": "record", "must": true, "start": null, "counts": false, "since": 1, "fields": {
+        "id": {"kind": "text", "lines": "one", "must": true, "start": null, "counts": false, "since": 1},
+        "name": {"kind": "text", "lines": "one", "must": true, "start": null, "counts": false, "since": 1}
+      }}
+    },
+
+    "groups": {"kind": "map", "must": true, "start": null, "counts": false, "since": 1, "of":
+      {"kind": "record", "must": true, "start": null, "counts": false, "since": 1, "fields": {
+        "version": {"kind": "whole", "least": 1, "most": null, "must": true, "start": null, "counts": false, "since": 1},
+        "is": {"kind": "is", "must": true, "start": null, "counts": false, "since": 1}
+      }}
+    },
+
+    "programs": {"kind": "map", "must": true, "start": null, "counts": true, "since": 1, "of":
+      {"kind": "record", "must": true, "start": null, "counts": true, "since": 1, "fields": {
+        "version": {"kind": "whole", "least": 1, "most": null, "must": true, "start": null, "counts": false, "since": 1},
+        "needs": {"kind": "list", "least": 0, "most": null, "must": true, "start": null, "counts": false, "since": 1, "of":
+          {"kind": "text", "lines": "one", "must": true, "start": null, "counts": false, "since": 1}},
+        "is": {"kind": "is", "must": true, "start": null, "counts": false, "since": 1},
+        "data": {"kind": "data", "must": true, "start": null, "counts": true, "since": 1}
+      }}
+    },
+
+    "accepted": {"kind": "list", "least": 0, "most": null, "must": true, "start": null, "counts": false, "since": 1, "of":
+      {"kind": "record", "must": true, "start": null, "counts": false, "since": 1, "fields": {
+        "notice": {"kind": "text", "lines": "one", "must": true, "start": null, "counts": false, "since": 1},
+        "about": {"kind": "list", "least": 1, "most": null, "must": true, "start": null, "counts": false, "since": 1, "of":
+          {"kind": "record", "must": true, "start": null, "counts": false, "since": 1, "fields": {
+            "id": {"kind": "text", "lines": "one", "must": true, "start": null, "counts": false, "since": 1},
+            "with": {"kind": "text", "lines": "one", "must": true, "start": null, "counts": false, "since": 1}
+          }}}
+      }}
+    },
+
+    "assumed": {"kind": "list", "least": 0, "most": null, "must": true, "start": null, "counts": false, "since": 1, "of":
+      {"kind": "record", "must": true, "start": null, "counts": false, "since": 1, "fields": {
+        "format": {"kind": "whole", "least": 1, "most": null, "must": true, "start": null, "counts": false, "since": 1},
+        "what": {"kind": "text", "lines": "one", "must": true, "start": null, "counts": false, "since": 1},
+        "value": {"kind": "text", "lines": "one", "must": true, "start": null, "counts": false, "since": 1}
+      }}
+    }
+  }},
+
+  "places": {
+    "rule": {"kind": "record", "must": true, "start": null, "counts": true, "since": 1, "fields": {
+      "pieces": {"kind": "list", "least": 1, "most": 2, "must": true, "start": null, "counts": true, "since": 1, "of":
+        {"kind": "piece", "must": true, "start": null, "counts": true, "since": 1}},
+      "dip": {"kind": "range", "quantity": "angle", "least": 0.0, "most": 90.0, "round": false,
+              "must": false, "start": null, "counts": true, "since": 1},
+      "dip_direction": {"kind": "range", "quantity": "angle", "least": 0.0, "most": 360.0, "round": true,
+                        "must": false, "start": null, "counts": true, "since": 1},
+      "elevation": {"kind": "range", "quantity": "length", "least": null, "most": null, "round": false,
+                    "must": false, "start": null, "counts": true, "since": 1},
+      "facing": {"kind": "choice", "options": ["up", "down"], "must": false, "start": null, "counts": true, "since": 1}
+    }},
+    "face": {"kind": "record", "must": true, "start": null, "counts": true, "since": 1, "fields": {
+      "piece": {"kind": "piece", "must": true, "start": null, "counts": true, "since": 1},
+      "point": {"kind": "point", "axes": 3, "must": true, "start": null, "counts": true, "since": 1}
+    }}
+  }
+}

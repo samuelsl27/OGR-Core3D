@@ -21,26 +21,32 @@ Vale para todas:
 
 ## 2. Qué puede llevar un proyecto
 
-- [ ] **T4** El aviso: nombre fijo, nivel, qué pasa, dónde y cómo seguir, en inglés y en español. La ventana añade la lista en español a las suyas. RF-45
+- [x] **T4** El aviso: nombre fijo, nivel, qué pasa, dónde y cómo seguir, en inglés y en español. La ventana añade la lista en español a las suyas. RF-45
   - Hecho cuando: se lee en los dos idiomas sin ventana, y una prueba falla con un texto sin su español.
-- [ ] **T5** `format.json`, con la parte común del [ejemplo del plan](plan.md#el-archivo-del-proyecto). El motor se lo da a Python. Las dos adiciones a los [convenios](../../constitution/convenios.md). RF-5, RF-24, RF-25, RF-32
+- [x] **T5** `format.json`, con la parte común del [ejemplo del plan](plan.md#el-archivo-del-proyecto). El motor se lo da a Python. Las dos adiciones a los [convenios](../../constitution/convenios.md). RF-5, RF-24, RF-25, RF-32
   - Hecho cuando: cada dato dice qué es, sus límites, su valor de partida, si cuenta para la huella y desde qué versión está; y una prueba falla si a uno le falta algo.
-- [ ] **T6** Las clases de datos sencillas: número con su magnitud, entero, sí o no, texto, opciones, color y día. RF-33, RF-63
+- [x] **T6** Las clases de datos sencillas: número con su magnitud, entero, sí o no, texto, opciones, color y día. RF-33, RF-63
   - Hecho cuando: cada una se prueba en su límite y pasado; «1,5» como texto, infinito y `NaN` no entran; y el aviso dice por qué y entre qué límites valdría.
-- [ ] **T7** Las clases que señalan algo: punto, pieza, material, copia, sitio de unas caras, lista y ficha. RF-29, RF-30, RF-63
+- [x] **T7** Las clases que señalan algo: punto, pieza, material, copia, sitio de unas caras, lista y ficha. RF-29, RF-30, RF-63
   - Hecho cuando: una regla admite una pieza o dos, una dirección de 350° a 10° y hacia dónde miran; una cara suelta es una pieza y un punto; y de cualquier dato se saca qué piezas, materiales y copias nombra.
-- [ ] **T8** El modelo, que no se modifica, con sus piezas, materiales y copias, y las identidades. RF-24, RF-32, RF-60
+- [x] **T8** El modelo, que no se modifica, con sus piezas, materiales y copias, y las identidades. RF-24, RF-32, RF-60
   - Hecho cuando: cambiar una pieza da otro modelo que comparte las demás con el primero, y una identidad quitada no se vuelve a dar.
-- [ ] **T9** Escribir el modelo como texto. RF-2, RF-3, RF-5, RF-33
+- [x] **T9** Escribir el modelo como texto. RF-2, RF-3, RF-5, RF-33
   - Hecho cuando: el mismo modelo da el mismo texto por dos caminos distintos, y un dato vacío no se escribe.
-- [ ] **T10** Leerlo. RF-2, RF-4, RF-7
+- [x] **T10** Leerlo. RF-2, RF-4, RF-7
   - Hecho cuando: un modelo vacío y uno a medias vuelven iguales; un error de escritura dice su línea; no entran `1e999`, `NaN`, un dato repetido ni uno que no se conoce; `-0` y `-0.0` se leen igual en los dos lados (visto en la T2: Python lee `-0` como cero, y Rust, como menos cero); y si es de una versión posterior, dice cuál hace falta.
-- [ ] **T11** Un dato que una orden no habría admitido: se abre, se dice cuál es y no deja calcular. RF-57
+- [x] **T11** Un dato que una orden no habría admitido: se abre, se dice cuál es y no deja calcular. RF-57
   - Hecho cuando: pasa con un peso negativo, con dos nombres iguales y con una pieza que no existe.
-- [ ] **T12** Los datos de un programa que no está y los grupos que no se conocen. RF-8, RF-34, RF-58
+- [x] **T12** Los datos de un programa que no está y los grupos que no se conocen. RF-8, RF-34, RF-58
   - Hecho cuando: salen iguales después de cambiar el modelo y volver a guardarlo, se dice que están, y se sabe qué piezas y materiales usan.
-- [ ] **T13** Abrir una versión anterior, con un formato 2 inventado. RF-6, RF-33
+- [x] **T13** Abrir una versión anterior, con un formato 2 inventado. RF-6, RF-33
   - Hecho cuando: lee entero uno de la versión 1, dice qué ha puesto, lo deja escrito, y no rellena ninguna propiedad de un material.
+
+Lo que se vio al hacer el bloque, para las que siguen:
+
+- Entre nombres iguales no cuentan las mayúsculas ni cómo se escribe un acento, y eso en Rust pide otra biblioteca. En la T45 el motor mira los límites y lo que no existe, y los nombres los mira Python, salvo que se diga otra cosa.
+- Un peso fuera de sus límites se abre y se dice. Lo que es de otra clase, como un texto donde va un número, no se abre.
+- La T48 parte de un ensayo ya hecho: unos 450 000 proyectos estropeados al azar, y en todos se abre o se dice por qué no.
 
 ## 3. Las órdenes
 

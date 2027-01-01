@@ -29,6 +29,11 @@ fn probe_table(py: Python<'_>, table: &Bound<'_, PyAny>) -> PyResult<(usize, Vec
     ogr3d_door::run(py, || ogr3d_terrain::probe_table(rows)).map(|probe| (probe.rows, probe.sums))
 }
 
+#[pyfunction]
+fn model_format() -> &'static str {
+    ogr3d_model::FORMAT
+}
+
 /// Fails on purpose, for the tests: a real mistake cannot be asked for.
 #[pyfunction]
 fn fail_inside(py: Python<'_>, message: String) -> PyResult<()> {
@@ -40,5 +45,6 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(version, module)?)?;
     module.add_function(wrap_pyfunction!(pieces, module)?)?;
     module.add_function(wrap_pyfunction!(probe_table, module)?)?;
+    module.add_function(wrap_pyfunction!(model_format, module)?)?;
     module.add_function(wrap_pyfunction!(fail_inside, module)?)
 }

@@ -7,8 +7,11 @@ Lo que un programa puede usar de este repositorio está en [`promised.toml`](cor
 ## 0.1.2 (en desarrollo)
 
 - El núcleo pide OGR-Core, por su etiqueta, para las unidades. Hasta ahora solo lo usaban las pruebas. Llega con el núcleo a cada programa, también para sus pruebas, así que conviene que los programas **dejen de pedirlo por su cuenta**: si uno pide otra etiqueta, `pip` no lo instala. Para instalar los paquetes de una versión hace falta tener git.
-- Una pieza nueva de Rust, `ogr3d-model`, para el modelo escrito. Por ahora solo dice cuál es: `ogr3d_model::PIECE`.
+- Una pieza nueva de Rust, `ogr3d-model`, para el modelo escrito: `ogr3d_model::PIECE`. Lleva la descripción de lo que puede haber en un proyecto, `ogr3d_model::FORMAT`, y Python la recibe de ella con `ogr3d_engine.model_format`.
 - La huella del código de una pieza del motor cuenta también los `.json` de su `src`. La de una pieza que no los lleva no cambia.
+- Los avisos, `ogr3d_core.notices`. Cada uno lleva un nombre que no cambia, su nivel, qué pasa, dónde y cómo seguir, en inglés y en español, y se lee sin ventana: `ogr3d_core.notices.Notice`, `ogr3d_core.notices.Notice.text`, `ogr3d_core.notices.Level` y `ogr3d_core.notices.Level.text`. Se escriben con `ogr3d_core.notices.Wording`, `ogr3d_core.notices.Wording.notice`, `ogr3d_core.notices.Words` y `ogr3d_core.notices.Amount`. Lo que no se admite sale como `ogr3d_core.notices.Refused`.
+- Las clases de datos, `ogr3d_core.kinds`, con las que un programa dice qué es cada cosa que guarda: `ogr3d_core.kinds.Kind`, que se hace con `ogr3d_core.kinds.number`, `ogr3d_core.kinds.whole`, `ogr3d_core.kinds.yes_no`, `ogr3d_core.kinds.text`, `ogr3d_core.kinds.choice`, `ogr3d_core.kinds.color` y `ogr3d_core.kinds.day`. Las que señalan algo o llevan otras dentro son `ogr3d_core.kinds.point`, `ogr3d_core.kinds.piece`, `ogr3d_core.kinds.material`, `ogr3d_core.kinds.file`, `ogr3d_core.kinds.faces`, `ogr3d_core.kinds.many` y `ogr3d_core.kinds.record`. Lo que se lee de ellas: `ogr3d_core.kinds.Rule`, `ogr3d_core.kinds.Face` y `ogr3d_core.kinds.Record`.
+- El modelo, para leerlo: `ogr3d_core.model.Model`, con `ogr3d_core.model.Project`, `ogr3d_core.model.Piece`, `ogr3d_core.model.Material`, `ogr3d_core.model.File`, `ogr3d_core.model.Last`, `ogr3d_core.model.Gone`, `ogr3d_core.model.Group`, `ogr3d_core.model.Program`, `ogr3d_core.model.Accepted`, `ogr3d_core.model.AcceptedAbout` y `ogr3d_core.model.Assumed`. No se modifica nunca. `ogr3d_core.model.find` da una pieza, un material o una copia por su identidad.
 
 ## 0.1.1 (2026-12-31)
 

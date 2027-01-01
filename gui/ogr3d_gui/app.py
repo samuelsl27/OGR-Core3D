@@ -9,7 +9,7 @@ from collections.abc import Mapping
 from contextlib import suppress
 from typing import NamedTuple
 
-from ogr3d_core import engines
+from ogr3d_core import engines, spanish
 from ogr3d_core.engines import Engine
 from ogr_ui import qt_catalog, themes
 from ogr_ui.i18n import add_translations, set_language
@@ -57,6 +57,7 @@ def prepare(program: Program) -> Window:
     """The window of ``program`` with the language and the theme of the last time, or
     in English and light the first time, and not shown yet."""
     app = QApplication.instance()
+    add_translations("es", spanish.ES)
     add_translations("es", ES)
     add_translations("es", dict(program.spanish))
     preferences = Preferences(program.settings, program.settings.lower().replace(" ", "-"))

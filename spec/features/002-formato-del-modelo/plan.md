@@ -104,7 +104,8 @@ Y en la constitución, al programarlo:
 - `engine/base/` y `core/ogr3d_core/stamp.py`: la huella del código de una pieza cuenta también sus `.json`. Si no, `format.json` podría cambiar sin que se note que falta compilar.
 - `core/ogr3d_core/`:
   - `model.py`: el modelo, las piezas, los materiales, las copias y los sitios.
-  - `kinds.py`: las clases de datos, y comprobarlos.
+  - `kinds.py`: las clases de datos, y comprobarlos. `form.py`: pedirle `format.json` al motor.
+  - `written.py`: el modelo como texto, y leerlo. `review.py`: qué hay que decir de un modelo.
   - `archive.py`: abrir, guardar y la carpeta de trabajo.
   - `orders.py`: las órdenes comunes. `project.py`: el proyecto, con sus pasos y su guion.
   - `addon.py`, `notices.py`, `spanish.py`, `units.py` y `fingerprint.py`.
@@ -144,7 +145,7 @@ Un ejemplo recortado. Los números son inventados.
  "project": {"title": "Ladera norte", "author": "", "company": "", "comments": "", "seen_in": "metric_kpa", "origin": [680000.0, 4160000.0]},
  "last": {"piece": 2, "material": 1, "file": 1},
  "files": [
-  {"id": "f1", "name": "terreno.xyz", "inside": "files/f1_terreno.xyz", "bytes": 48213, "sha256": "9f2c…", "day": "2027-01-01", "length": "m", "from": [680120.5, 4160310.0], "to": [680870.5, 4160990.0]}
+  {"id": "f1", "name": "terreno.xyz", "inside": "files/f1_terreno.xyz", "bytes": 48213, "sha256": "9f2c…", "day": "2027-01-01", "unit": "m", "from": [680120.5, 4160310.0], "to": [680870.5, 4160990.0]}
  ],
  "materials": [
   {"id": "m1", "name": "Arcilla", "color": "#b5835a", "unit_weight": 19.0, "saturated_unit_weight": 20.5, "groups": {"example_strength": {"cohesion": 12.0, "friction_angle": 24.0}}}
@@ -153,6 +154,7 @@ Un ejemplo recortado. Los números son inventados.
   {"id": "p1", "name": "Terreno", "role": "terrain", "file": "f1"},
   {"id": "p2", "name": "Suelo", "role": "layer", "material": "m1"}
  ],
+ "gone": [],
  "groups": {"example_strength": {"version": 1, "is": {"cohesion": "…", "friction_angle": "…"}}},
  "programs": {"example_slope": {"version": 1, "needs": ["unit_weight", "example_strength"], "is": {"supports": "…"}, "data": {"supports": [
   {"where": {"pieces": ["p2"], "dip": [60.0, 90.0], "facing": "up"}}
@@ -164,7 +166,9 @@ Un ejemplo recortado. Los números son inventados.
 
 - **Un dato vacío no se escribe.** Nunca va como cero.
 - **El nombre de una copia dentro del ZIP** lleva delante su identidad y solo letras, cifras, puntos y guiones. El suyo de verdad va en `name`.
+- `gone` es lo que se ha quitado y todavía usa algo, con su último nombre. Lo pedía la tabla de arriba, y al ejemplo le faltaba: se añadió en la T8.
 - `is` dice qué es cada dato. `accepted`, los avisos dados por vistos. `assumed`, lo que se puso al abrir un proyecto antiguo.
+- En una copia, `unit` es la unidad de longitud en que está. Al hacer la T7 se le cambió el nombre: con el de antes, `length`, se confundía con una longitud de un programa.
 - Una cara suelta es `{"piece": "p2", "point": [x, y, z]}`.
 
 No hay proyectos antiguos. Para probar que se leen se usa un `format.json` inventado, con una versión 2.

@@ -1,6 +1,6 @@
 # Convenios
 
-> Aprobado por la propietaria el 2026-12-30.
+> Aprobado por la propietaria el 2026-12-30. El 2027-01-01 aprobó dos adiciones, con el plan de la 002: hacia dónde mira una cara (§2) y las unidades del archivo del modelo (§5).
 
 Los signos, las componentes, las unidades y los ejes del común y de los cuatro programas. Se escriben una vez, aquí; cada programa enlaza a este documento y no lo copia. Un cálculo con el signo cambiado no falla: da un número razonable y equivocado.
 
@@ -23,6 +23,7 @@ La conversión se hace en **un único módulo del común**, y en ningún otro si
 | Normal de un plano | Unitaria y hacia arriba: (sen β·sen α, sen β·cos α, cos β), con β el buzamiento y α su dirección | [Programas de bloques][blk-or] |
 | Línea | *Trend*, de 0° a 360° desde el Norte y en sentido horario, y *plunge*, positivo hacia abajo | [Programas de bloques][blk-or] |
 | Normal del terreno | Hacia el aire. Los vértices de cada triángulo van en sentido antihorario vistos desde el aire | Nuevo |
+| Hacia dónde mira una cara de una pieza | Hacia el aire o hacia el hueco. Si no los hay, hacia fuera de su pieza, y entre dos piezas, de la primera a la segunda. El techo de una excavación mira hacia abajo, y su suelo, hacia arriba | Nuevo |
 | Coordenadas grandes | El proyecto guarda un origen. El motor trabaja con *coordenada real − origen*. En pantalla y en lo que se exporta se ven las reales | Nuevo |
 
 ## 3. Tensión, deformación y agua, dentro del motor
@@ -72,6 +73,8 @@ Es lo que hace [FEM2D][conv]. Losas, pilotes y anclajes son extensión: allí ha
 | Una aceleración escrita en «g» | 1 g = 9,80665 m/s² | [FEM2D][g665] |
 
 Las dos últimas filas no se contradicen: 9,81 es la gravedad con la que se calcula, y 9,80665 lo que vale la unidad «g» de un registro sísmico.
+
+**En el archivo del modelo, las mismas que dentro del motor, salvo los ángulos, que van en grados.** Van escritas en él, y son siempre esas, se vea el proyecto en las unidades que se vea.
 
 Una roca de 500 kg entra en el motor como 0,5 t. Quien usa el programa la ve en kg.
 
