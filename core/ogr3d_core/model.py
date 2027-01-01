@@ -15,7 +15,7 @@ from typing import NamedTuple
 from .kinds import Kind, Record
 
 __all__ = ["Accepted", "AcceptedAbout", "Assumed", "File", "Gone", "Group", "Last", "Material", "Model", "Piece", "Program",
-           "Project", "find"]
+           "Project", "Weights", "find", "local", "real", "weights"]
 
 
 class Project(NamedTuple):
@@ -66,6 +66,21 @@ class Material(NamedTuple):
     unit_weight: float | None
     saturated_unit_weight: float | None
     groups: Record
+
+
+class Weights(NamedTuple):
+    """The unit weights that a material has above the water and below it, in kN/m³.
+    ``None`` is that it is missing."""
+
+    above: float | None
+    below: float | None
+
+
+def weights(material: Material) -> Weights:
+    """Which unit weight counts above the water and which one below it. With only the first
+    one, that one in both places. The saturated one is never used above the water."""
+    above, below = material.unit_weight, material.saturated_unit_weight
+    return Weights(above, above if below is None else below)
 
 
 class Piece(NamedTuple):
@@ -162,6 +177,17 @@ def empty() -> Model:
 def find(model: Model, identity: str) -> Piece | Material | File | None:
     """The piece, the material or the file with that identity, if it is there."""
     return next((one for one in getattr(model, _LISTS[identity[0]]) if one.id == identity), None)
+
+
+def local(origin: tuple[float, float] | None, point: tuple[float, ...]) -> tuple[float, ...]:
+    """A point as the engine is given it: its real coordinates less the origin of the
+    project, in metres. An elevation has no origin, and stays as it is."""
+    return tuple(one - less for one, less in zip(point, (*(origin or (0.0, 0.0)), 0.0)))
+
+
+def real(origin: tuple[float, float] | None, point: tuple[float, ...]) -> tuple[float, ...]:
+    """The real coordinates of a point that the engine has given."""
+    return tuple(one + more for one, more in zip(point, (*(origin or (0.0, 0.0)), 0.0)))
 
 
 def add[Thing: (File, Material, Piece)](model: Model, thing: Thing) -> tuple[Model, str]:

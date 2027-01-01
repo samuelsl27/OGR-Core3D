@@ -9,13 +9,22 @@ from collections.abc import Collection, Iterator
 
 from . import kinds, notices, written
 from .kinds import Where
-from .model import Model, find
-from .notices import Level, Notice
+from .model import Model, find, local
+from .notices import Level, Notice, Way, Wording
 
 __all__: list[str] = []  # for this repository only: not promised
 
 #: The lists whose things have a name of their own.
 _NAMED = ("files", "materials", "pieces")
+
+
+#: A place of a model, and the identity of what it is in, if it has one.
+type Place = tuple[Where, tuple[str, ...]]
+#: Of a long list, how many are said.
+FIRST = 12
+#: How far from the origin is far, in plan and in metres. Up to there two points 1 mm apart
+#: are still two in single precision, which is what the window draws with.
+FAR = 10000.0
 
 
 def same(name: str) -> str:
@@ -76,6 +85,38 @@ def _names(there: str, things: tuple) -> list[Notice]:
     return found
 
 
+def gather(few: Wording, many: Wording, places: tuple[Place, ...], where: Where = (), about: tuple[str, ...] = (),
+           **values: object) -> Notice:
+    """One notice for all of ``places``. If there are more than ``FIRST`` it is said how
+    many there are, and which ones are the first."""
+    about = (*about, *dict.fromkeys(one for _, those in places for one in those))
+    ways = tuple(Way(way) for way, _ in places[:FIRST])
+    if len(ways) == len(places):
+        return few.notice(where, about, places=ways, **values)
+    return many.notice(where, about, places=ways, count=len(places), **values)
+
+
+# ------------------------------------------------------- what is far away
+
+
+def far(model: Model) -> tuple[Place, ...]:
+    """The files that reach, and the points of a program that are, more than ``FAR`` from
+    the origin in plan. If there is no origin there are none."""
+    origin = model.project.origin
+    if origin is None:
+        return ()
+
+    def is_far(point: tuple[float, ...]) -> bool:
+        return any(abs(one) > FAR for one in local(origin, point[:2]))
+
+    found = [(((("files", called(one)),)), (one.id,)) for one in model.files
+             if any(corner and is_far(corner) for corner in (one.from_, one.to))]
+    for program, kept in model.programs.items():
+        found += [(where, ()) for where, point in kinds.points(kept.is_, kept.data, (("programs", program), ("data", None)))
+                  if is_far(point)]
+    return tuple(found)
+
+
 # ------------------------------------------------------------ who uses what
 
 
@@ -92,9 +133,15 @@ def _naming(model: Model) -> Iterator[tuple[Where, str, tuple[str, ...]]]:
             yield where, identity, ()
 
 
-def users(model: Model, identity: str) -> tuple[Where, ...]:
-    """Each place where that piece, material or file is used."""
-    return tuple(where for where, one, _ in _naming(model) if one == identity)
+def all_named(model: Model) -> set[str]:
+    """The identity of every piece, material and file that something names."""
+    return {identity for _, identity, _ in _naming(model)}
+
+
+def users(model: Model, identity: str) -> tuple[Place, ...]:
+    """Each place where that piece, material or file is used, with the identity of the
+    piece that it is in, if it is in one."""
+    return tuple((where, about) for where, one, about in _naming(model) if one == identity)
 
 
 def uses(model: Model, program: str) -> set[str]:

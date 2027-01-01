@@ -83,7 +83,7 @@ class TestTexts:
         asked = {one.value for one in Level} | words(Path(notices.__file__).parent) | {text for one in notices.WORDINGS for text in (one.what, one.how)}
         assert not asked - spanish.ES.keys(), asked - spanish.ES.keys()
         names = {kinds.label(name) for name in re.findall(r'"(\w+)": ', ogr3d_engine.model_format())}
-        left = spanish.ES.keys() - asked - names - {"item", "line", "x", "y", "z"}
+        left = spanish.ES.keys() - asked - names - {"item", "line", "order", "path", "x", "y", "z"}
         assert not left, left
 
     def test_one_without_its_spanish_or_with_a_gap_lost(self):

@@ -50,24 +50,31 @@ Lo que se vio al hacer el bloque, para las que siguen:
 
 ## 3. Las órdenes
 
-- [ ] **T14** El proyecto: dar una orden, deshacer y rehacer. La primera, `project.set`, con el título, el autor, la empresa y los comentarios. RF-17, RF-36, RF-37, RF-39, RF-41
+- [x] **T14** El proyecto: dar una orden, deshacer y rehacer. La primera, `project.set`, con el título, el autor, la empresa y los comentarios. RF-17, RF-36, RF-37, RF-39, RF-41
   - Hecho cuando: 1000 órdenes se deshacen y se rehacen y cada modelo es el que era; una que falla o que no cambia nada no deja paso; y el autor nunca sale del ordenador.
-- [ ] **T15** Los datos de una orden: nombres, coordenadas reales y unidades del archivo. RF-26, RF-38, RF-61
+- [x] **T15** Los datos de una orden: nombres, coordenadas reales y unidades del archivo. RF-26, RF-38, RF-61
   - Hecho cuando: un nombre vacío o repetido no entra, sin contar mayúsculas, espacios a los lados ni la ñ de un Mac; uno que no existe dice los que hay; y la misma orden hace lo mismo con el proyecto visto en libras.
-- [ ] **T16** Varias órdenes en un solo paso. RF-40
+- [x] **T16** Varias órdenes en un solo paso. RF-40
   - Hecho cuando: si falla la tercera de cinco, el modelo es el de antes de la primera; y si van bien, se deshacen de una vez.
-- [ ] **T17** Las unidades: `units.py`, `project.units` y las del proyecto nuevo. RF-18, RF-19, RF-20
+- [x] **T17** Las unidades: `units.py`, `project.units` y las del proyecto nuevo. RF-18, RF-19, RF-20
   - Hecho cuando: los seis sistemas salen de las definiciones con error relativo menor que 10⁻¹²; cambiar de sistema no toca ningún número guardado; y un proyecto nuevo dice en qué unidades está.
-- [ ] **T18** Los materiales: añadir, copiar, cambiar y quitar, y qué peso vale encima y debajo del agua. RF-27, RF-28, RF-32, RF-34, RF-35
+- [x] **T18** Los materiales: añadir, copiar, cambiar y quitar, y qué peso vale encima y debajo del agua. RF-27, RF-28, RF-32, RF-34, RF-35
   - Hecho cuando: copiar lleva también los grupos que no se conocen; cambiar el nombre no suelta ninguna pieza; y los cuatro casos de peso (ninguno, uno, dos y solo el saturado) dan lo que dice la especificación.
-- [ ] **T19** Las piezas: añadir, cambiar, mover y quitar. RF-24, RF-25, RF-27, RF-28, RF-60
+- [x] **T19** Las piezas: añadir, cambiar, mover y quitar. RF-24, RF-25, RF-27, RF-28, RF-60
   - Hecho cuando: entran los ocho papeles y ninguno más; moverla o cambiarle el nombre no suelta nada; y al quitar una que se usa, se dice en ese momento quién se ha quedado sin ella, con su último nombre.
-- [ ] **T20** Traer un archivo a la carpeta de trabajo, y compararlo con su copia. RF-13, RF-14
+- [x] **T20** Traer un archivo a la carpeta de trabajo, y compararlo con su copia. RF-13, RF-14
   - Hecho cuando: guarda lo que pide RF-13 y no la carpeta; uno vacío no entra; el mismo traído dos veces es una copia; y dos distintos con el mismo nombre se guardan los dos, y se dice cómo se llama el segundo.
-- [ ] **T21** Cambiar una copia por otro archivo, y quitarla. RF-15, RF-16, RF-28
+- [x] **T21** Cambiar una copia por otro archivo, y quitarla. RF-15, RF-16, RF-28
   - Hecho cuando: lo que venía de la antigua viene de la nueva; deshacerlo devuelve la antigua, byte a byte; y una copia que nadie usa sigue ahí hasta que se quita.
-- [ ] **T22** El origen. RF-21, RF-22, RF-23
+- [x] **T22** El origen. RF-21, RF-22, RF-23
   - Hecho cuando: sale (680 000; 4 160 000) del ejemplo; con 10 000 m justos no se pone; con coordenadas negativas baja al kilómetro; si lo primero estaba cerca del cero, se pone con lo que entre después; se deshace con la orden que lo puso; y cambiarlo no mueve nada.
+
+Lo que se vio al hacer el bloque, para las que siguen:
+
+- En la carpeta de trabajo, cada copia se llama como su huella. Así el mismo archivo está una sola vez, y deshacer un cambio devuelve la copia de antes sin hacer nada. En el proyecto guardado (T23) lleva el nombre de `inside`.
+- Una orden guarda de un archivo su nombre y no su carpeta, también para el guion (T35). Al repetirlo (T36), `file.bring` y `file.change` tendrán que admitir además el tamaño y la huella.
+- Lo que queda a más de 10 000 m del origen se dice ya al dar la orden. La T30 usa la misma cuenta, `review.far`.
+- Los avisos que juntan varios sitios los hace `review.gather`. También vale para la T30.
 
 ## 4. Guardar y abrir
 

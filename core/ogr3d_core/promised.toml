@@ -42,7 +42,8 @@ class(engine: Engine, problem: Problem | None, expected: str, found: str, detail
 "ogr3d_core.notices.Level.text" = "(self, language: str = 'en') -> str"
 "ogr3d_core.notices.Notice" = """
 class(name: str, level: Level, what: str, how: str, where: tuple[tuple[str, str | int | None], ...], about: tuple[str, ...], values: tuple[tuple[str, object], ...]) of tuple"""
-"ogr3d_core.notices.Notice.text" = "(self, language: str = 'en', spanish: Mapping[str, str] | None = None) -> str"
+"ogr3d_core.notices.Notice.text" = """
+(self, language: str = 'en', spanish: Mapping[str, str] | None = None, seen_in: str | None = None) -> str"""
 "ogr3d_core.notices.Refused" = "class(notice: Notice) -> None of ValueError"
 "ogr3d_core.notices.Words" = "class(text: str, **values: object) -> None"
 "ogr3d_core.notices.Wording" = "class(name: str, level: Level, what: str, how: str) of tuple"
@@ -100,6 +101,46 @@ class(project: Project, last: Last, files: tuple[File, ...], materials: tuple[Ma
 "ogr3d_core.model.Project" = """
 class(title: str, author: str, company: str, comments: str, seen_in: str, origin: tuple[float, float] | None) of tuple"""
 "ogr3d_core.model.find" = "(model: Model, identity: str) -> Piece | Material | File | None"
+"ogr3d_core.model.Weights" = "class(above: float | None, below: float | None) of tuple"
+"ogr3d_core.model.weights" = "(material: Material) -> Weights"
+"ogr3d_core.model.local" = "(origin: tuple[float, float] | None, point: tuple[float, ...]) -> tuple[float, ...]"
+"ogr3d_core.model.real" = "(origin: tuple[float, float] | None, point: tuple[float, ...]) -> tuple[float, ...]"
+
+# ---- the core: what a program adds
+
+"ogr3d_core.addon.Addon" = "class(name: str, version: str, extension: str) of tuple"
+
+# ---- the core: the project
+
+"ogr3d_core.project.Project" = "class(program: Addon, model: Model, told: tuple[Notice, ...] = ()) -> None"
+"ogr3d_core.project.Project.model" = "(self) -> Model"
+"ogr3d_core.project.Project.do" = '''
+(self, order: str, /, **data: object) -> tuple[Notice, ...]
+Raises ``Refused``, which says why, if it cannot be done: then nothing changes.
+'''
+"ogr3d_core.project.Project.step" = "(self) -> Iterator[None]"
+"ogr3d_core.project.Project.undo" = "(self) -> tuple[str, ...]"
+"ogr3d_core.project.Project.redo" = "(self) -> tuple[str, ...]"
+"ogr3d_core.project.Project.close" = "(self) -> None"
+"ogr3d_core.project.new" = '''
+(program: Addon, *, seen_in: str = 'metric_kpa', author: str = '', company: str = '') -> Project
+Raises ``Refused`` if one of them cannot be.
+'''
+"ogr3d_core.project.Project.copy_of" = '''
+(self, file: str) -> Path
+Raises ``Refused`` if there is none called like that.
+'''
+"ogr3d_core.project.Project.is_same" = '''
+(self, file: str, path: str | os.PathLike[str]) -> bool
+Raises ``Refused`` if it cannot be read, or if there is none called like that.
+'''
+
+# ---- the core: the units
+
+"ogr3d_core.units.SYSTEMS" = "tuple"
+"ogr3d_core.units.kept" = "(value: float, quantity: str, system: str) -> float"
+"ogr3d_core.units.label" = "(quantity: str, system: str) -> str"
+"ogr3d_core.units.seen" = "(value: float, quantity: str, system: str) -> float"
 
 # ---- the core: what each repository checks about itself
 

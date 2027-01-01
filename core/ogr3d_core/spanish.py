@@ -81,6 +81,57 @@ ES = {
         "El proyecto era de una versión anterior y no lo decía.",
     "It has been put as {value}. Look whether it is right.": "Se ha puesto {value}. Mira si es correcto.",
 
+    # an order that cannot be done
+    "There is no order called {name}.": "No hay ninguna orden que se llame {name}.",
+    "There are: {names}.": "Hay: {names}.",
+    "There is none called {name}.": "No hay ninguno que se llame {name}.",
+    "There are {count}. The first ones are: {names}.": "Hay {count}. Los primeros son: {names}.",
+    "There are none yet.": "Todavía no hay ninguno.",
+    "A name is missing.": "Falta el nombre.",
+    "Write one.": "Escribe uno.",
+    "There is already one called {name}.": "Ya hay uno que se llama {name}.",
+    "Choose another name.": "Elige otro nombre.",
+    "order": "orden",
+
+    # a file that is brought
+    "There is no file {path}.": "No hay ningún archivo {path}.",
+    "Look whether its name and its folder are right.": "Mira si el nombre y la carpeta son correctos.",
+    "{path} cannot be read.": "{path} no se puede leer.",
+    "Another program may have it open, or you may not have permission.":
+        "Puede que lo tenga abierto otro programa, o que no tengas permiso.",
+    "{path} is empty.": "{path} está vacío.",
+    "Save it again where it was made, and bring it.": "Vuelve a guardarlo donde se hizo, y tráelo.",
+    "There is no room in the disk to copy {path}.": "No queda sitio en el disco para copiar {path}.",
+    "Make some room, and try again.": "Haz sitio y vuelve a intentarlo.",
+    "It was already here.": "Ya estaba aquí.",
+    "It has not been copied again.": "No se ha vuelto a copiar.",
+    "It is already here, called {name}, in another unit or between other coordinates.":
+        "Ya está aquí, con el nombre {name}, en otra unidad o entre otras coordenadas.",
+    "Use that one, or take it out first.": "Usa ese, o quítalo antes.",
+    "There was already another one called {name}.": "Ya había otro que se llama {name}.",
+    "This one is called {new} here.": "Este se llama aquí {new}.",
+    "path": "ruta",
+
+    # what an order leaves to be done
+    "It was being used, and now it is missing in: {places}.": "Se estaba usando, y ahora falta en: {places}.",
+    "It was being used, and now it is missing in {count} places. The first ones are: {places}.":
+        "Se estaba usando, y ahora falta en {count} sitios. Los primeros son: {places}.",
+    "Choose what goes in its place, or undo it.": "Elige qué va en su lugar, o deshazlo.",
+
+    "The coordinates are large, so an origin has been put in x = {x}, y = {y}.":
+        "Las coordenadas son grandes, y se ha puesto un origen en x = {x}, y = {y}.",
+    "You go on seeing and writing the real ones.": "Sigues viendo y escribiendo las reales.",
+    "It is more than {far} away from the origin, and precision is lost there: {places}.":
+        "Está a más de {far} del origen, y allí se pierde precisión: {places}.",
+    "There are {count} places more than {far} away from the origin, and precision is lost there. The first ones are: {places}.":
+        "Hay {count} sitios a más de {far} del origen, y allí se pierde precisión. Los primeros son: {places}.",
+    "Look whether the coordinates and the unit are right, or change the origin.":
+        "Mira si las coordenadas y la unidad son correctas, o cambia el origen.",
+
+    # a new project
+    "It is seen in {length}, {force}, {stress} and {weight}.": "Se ve en {length}, {force}, {stress} y {weight}.",
+    "You can change it: its numbers stay as they are.": "Puedes cambiarlo: sus números se quedan como están.",
+
     # a model with something that no order would have admitted
     "It has no name.": "No tiene nombre.",
     "Give it one.": "Ponle uno.",

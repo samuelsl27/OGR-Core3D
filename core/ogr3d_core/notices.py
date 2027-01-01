@@ -8,11 +8,12 @@ written when it is asked for, in the language that is asked for.
 """
 from __future__ import annotations
 
+import math
 from collections.abc import Mapping
 from enum import Enum
 from typing import NamedTuple
 
-from . import form
+from . import form, units
 from .spanish import ES
 
 __all__ = ["Amount", "Level", "Notice", "Refused", "Words", "Wording"]
@@ -58,6 +59,12 @@ class Amount(NamedTuple):
     quantity: str
 
 
+class Way(NamedTuple):
+    """A place of a model, among the values of a notice: the way to it, as in its ``where``."""
+
+    way: tuple[tuple[str, str | int | None], ...]
+
+
 class Notice(NamedTuple):
     """Something that a model is told about. ``where`` is the way to it, from the outside
     in: pairs of what it is, and its name or its number. ``about`` are the identities of
@@ -71,15 +78,16 @@ class Notice(NamedTuple):
     about: tuple[str, ...]
     values: tuple[tuple[str, object], ...]
 
-    def text(self, language: str = "en", spanish: Mapping[str, str] | None = None) -> str:
+    def text(self, language: str = "en", spanish: Mapping[str, str] | None = None, seen_in: str | None = None) -> str:
         """Where, what happens and how to go on, in ``language``: ``"en"`` or ``"es"``.
         ``spanish`` are the texts of a program, ``{English: Spanish}``. One that has no
-        Spanish stays in English."""
+        Spanish stays in English. ``seen_in`` is the system of units for its numbers. If it
+        is not given they are in those of the file, with all their digits."""
         words = _in(language, spanish)
-        place = ", ".join(_place(words(kind), name) for kind, name in self.where)
-        values = {name: _written(value, words) for name, value in self.values}
+        place = _written(Way(self.where), words, seen_in)
+        values = {name: _written(value, words, seen_in) for name, value in self.values}
         said = f"{words(self.what)} {words(self.how)}".format(**values)
-        return f"{place[0].upper()}{place[1:]}: {said}" if place else said
+        return f"{place}: {said}" if place else said
 
 
 class Wording(NamedTuple):
@@ -104,12 +112,20 @@ class Refused(ValueError):
         self.notice = notice
 
 
-def said(value: float | Amount) -> str:
-    """A number as it is written in a script, with all its digits, and its unit."""
-    if isinstance(value, Amount):
-        unit = form.common()["quantities"][value.quantity]
-        return said(value.value) + (unit if unit in ("", "°") else f" {unit}")
-    return repr(value).removesuffix(".0")
+def said(value: float | Amount, seen_in: str | None = None) -> str:
+    """A number as it is written in a script, with all its digits, and its unit. If it has
+    to be converted to the units of ``seen_in``, with six digits, or two decimals."""
+    if not isinstance(value, Amount):
+        return repr(value).removesuffix(".0")
+    number, unit = value.value, form.common()["quantities"][value.quantity]
+    if seen_in:
+        other = units.seen(number, value.quantity, seen_in)
+        if other == number:
+            unit = units.label(value.quantity, seen_in)
+        elif other and math.isfinite(other):  # if not, it does not fit in a number there
+            unit = units.label(value.quantity, seen_in)
+            number = round(other, max(2, 5 - math.floor(math.log10(abs(other)))))
+    return said(number) + (unit if unit in ("", "°") else f" {unit}")
 
 
 def _in(language: str, more: Mapping[str, str] | None):
@@ -122,14 +138,19 @@ def _place(kind: str, name: str | int | None) -> str:
     return kind if name is None else f"{kind} {name}" if isinstance(name, int) else f"{kind} «{name}»"
 
 
-def _written(value: object, words) -> str:
+def _written(value: object, words, seen_in: str | None) -> str:
     if isinstance(value, Words):
-        return words(value.text).format(**{name: _written(one, words) for name, one in value.values})
+        return words(value.text).format(**{name: _written(one, words, seen_in) for name, one in value.values})
     if isinstance(value, str):
         return value
+    if isinstance(value, Way):
+        place = ", ".join(_place(words(kind), name) for kind, name in value.way)
+        return place[:1].upper() + place[1:]
+    if isinstance(value, tuple) and value and isinstance(value[0], Way):
+        return "; ".join(_written(one, words, seen_in) for one in value)
     if isinstance(value, tuple) and not isinstance(value, Amount):
-        return ", ".join(_written(one, words) for one in value)
-    return said(value)
+        return ", ".join(_written(one, words, seen_in) for one in value)
+    return said(value, seen_in)
 
 
 # -------------------------------------------------- what the core has to say
@@ -189,6 +210,49 @@ USED_IDENTITY = Wording("used_identity", Level.REFUSES, "It is {last}, and there
 
 ASSUMED = Wording("assumed", Level.TELLS, "The project was of an earlier version and did not say it.",
                   "It has been put as {value}. Look whether it is right.")
+
+# an order that cannot be done
+
+NO_SUCH_ORDER = Wording("no_such_order", Level.REFUSES, "There is no order called {name}.", "There are: {names}.")
+NO_SUCH = Wording("no_such", Level.REFUSES, "There is none called {name}.", "There are: {names}.")
+NO_SUCH_OF_MANY = Wording("no_such_of_many", Level.REFUSES, "There is none called {name}.",
+                          "There are {count}. The first ones are: {names}.")
+NONE_YET = Wording("none_yet", Level.REFUSES, "There is none called {name}.", "There are none yet.")
+NAME_EMPTY = Wording("name_empty", Level.REFUSES, "A name is missing.", "Write one.")
+NAME_TAKEN = Wording("name_taken", Level.REFUSES, "There is already one called {name}.", "Choose another name.")
+
+# a file that is brought
+
+NO_FILE = Wording("no_file", Level.REFUSES, "There is no file {path}.", "Look whether its name and its folder are right.")
+FILE_NOT_READ = Wording("file_not_read", Level.REFUSES, "{path} cannot be read.",
+                        "Another program may have it open, or you may not have permission.")
+EMPTY_FILE = Wording("empty_file", Level.REFUSES, "{path} is empty.", "Save it again where it was made, and bring it.")
+NO_ROOM = Wording("no_room", Level.REFUSES, "There is no room in the disk to copy {path}.", "Make some room, and try again.")
+ALREADY_HERE = Wording("already_here", Level.TELLS, "It was already here.", "It has not been copied again.")
+ALREADY_OTHERWISE = Wording("already_otherwise", Level.REFUSES,
+                            "It is already here, called {name}, in another unit or between other coordinates.",
+                            "Use that one, or take it out first.")
+RENAMED = Wording("renamed", Level.TELLS, "There was already another one called {name}.", "This one is called {new} here.")
+
+# what an order leaves to be done
+
+LEFT_WITHOUT = Wording("left_without", Level.WARNS, "It was being used, and now it is missing in: {places}.",
+                       "Choose what goes in its place, or undo it.")
+LEFT_WITHOUT_MANY = Wording("left_without_many", Level.WARNS, "It was being used, and now it is missing in {count} places. "
+                            "The first ones are: {places}.", "Choose what goes in its place, or undo it.")
+
+ORIGIN_PUT = Wording("origin_put", Level.TELLS, "The coordinates are large, so an origin has been put in x = {x}, y = {y}.",
+                     "You go on seeing and writing the real ones.")
+FAR = Wording("far_from_origin", Level.WARNS, "It is more than {far} away from the origin, and precision is lost there: {places}.",
+              "Look whether the coordinates and the unit are right, or change the origin.")
+FAR_MANY = Wording("far_from_origin_many", Level.WARNS, "There are {count} places more than {far} away from the origin, "
+                   "and precision is lost there. The first ones are: {places}.",
+                   "Look whether the coordinates and the unit are right, or change the origin.")
+
+# a new project
+
+UNITS = Wording("units", Level.TELLS, "It is seen in {length}, {force}, {stress} and {weight}.",
+                "You can change it: its numbers stay as they are.")
 
 # a model with something that no order would have admitted
 

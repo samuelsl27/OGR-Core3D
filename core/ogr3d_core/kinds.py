@@ -285,7 +285,7 @@ def record(of: Mapping[str, Kind], *, must: bool = False, counts: bool = True, s
 
 def label(name: str) -> str:
     """How the name of a datum is said. Its Spanish is looked for with this."""
-    return name.replace("_", " ")
+    return name.rstrip("_").replace("_", " ")
 
 
 # ---------------------------------------------------- whether a value can go in
@@ -545,6 +545,22 @@ def naming(kind: Kind, value: object, where: Where) -> Iterator[tuple[Where, str
     elif kind.kind == "record":
         for name, one in kind.fields:
             yield from naming(one, value[name], (*where, (label(name), None)))
+
+
+def points(kind: Kind, value: object, where: Where) -> Iterator[tuple[Where, tuple[float, ...]]]:
+    """Each point that ``value`` has, in real coordinates: the way to it and the point."""
+    if value is None:
+        return
+    if kind.kind == "point":
+        yield where, value
+    elif kind.kind == "faces" and isinstance(value, Face):
+        yield (*where, ("point", None)), value.point
+    elif kind.kind == "list":
+        for number, one in enumerate(value, 1):
+            yield from points(kind.of, one, one_of(where, number))
+    elif kind.kind == "record":
+        for name, one in kind.fields:
+            yield from points(one, value[name], (*where, (label(name), None)))
 
 
 def named(kind: Kind, value: object) -> set[str]:
