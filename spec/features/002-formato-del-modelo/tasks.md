@@ -138,12 +138,24 @@ Lo que se vio al hacer el bloque, para las que siguen:
 
 ## 7. El guion
 
-- [ ] **T35** Escribirlo. RF-42, RF-62
+- [x] **T35** Escribirlo. RF-42, RF-62
   - Hecho cuando: es Python que se entiende al leerlo, lleva las órdenes que siguen en pie aunque pasen de 200, también las de un programa, y dice las unidades, el autor, la empresa, el día, la huella de cada archivo y de qué proyecto partía.
-- [ ] **T36** Repetirlo. RF-43, RF-62
+- [x] **T36** Repetirlo. RF-43, RF-62
   - Hecho cuando: da el mismo modelo otro día y en otra carpeta; encuentra un archivo al que se le ha cambiado el nombre; y dice si un archivo o el proyecto de partida no son los mismos.
-- [ ] **T37** 500 modelos hechos con órdenes al azar, siempre los mismos, desde Python y con Qt prohibido. RF-2, RF-39, RF-42, RF-44
+- [x] **T37** 500 modelos hechos con órdenes al azar, siempre los mismos, desde Python y con Qt prohibido. RF-2, RF-39, RF-42, RF-44
   - Hecho cuando: guardar y abrir, deshacer hasta el principio y rehacer, y repetir el guion dan el mismo modelo en todos.
+
+Lo que se vio al hacer el bloque, para las que siguen:
+
+- El guion se ejecuta como cualquier programa de Python. Busca los archivos en su misma carpeta, o en las carpetas y proyectos que se pongan en `LOOK_IN`, sin entrar en las subcarpetas.
+- Cada programa dice en `Addon.python` dónde lo encuentra Python. Sin eso no hay guion, y los de los ejemplos (T39 a T42) lo necesitan.
+- Al repetirlo se guarda con otro nombre, y nunca encima de un archivo que ya esté. Si falta un archivo o no se puede seguir, para y dice por qué.
+- Si un archivo no es el que se trajo pero se llama igual, lo dice y sigue con él: así se repite lo mismo con otros datos.
+- El proyecto de partida se reconoce por la huella de su `model.json`, que ya lleva la de cada copia. Guardarlo otra vez con otra versión del programa la cambia, aunque el modelo sea el mismo.
+- Arreglar una copia dañada no cambia el modelo. Por eso no deja paso ni sale en el guion.
+- Si una orden de un programa toma algo de fuera, como el día, tiene que llevarlo entre sus datos. El común no puede saberlo.
+- Los avisos propios de un programa salen en inglés al repetir el guion, porque `Addon` no lleva su lista en español. Se mira con la ventana, en la 007.
+- Los 500 modelos están en `tests/_by_chance.py`: `made(número, carpeta)` los da uno a uno, también para comparar las huellas (T45).
 
 ## 8. Los ejemplos
 

@@ -110,7 +110,7 @@ class(title: str, author: str, company: str, comments: str, seen_in: str, origin
 # ---- the core: what a program adds
 
 "ogr3d_core.addon.Addon" = """
-class(name: str, version: str, extension: str, data: Shape | None = None, orders: tuple[Order, ...] = (), groups: Mapping[str, Shape] = mappingproxy({}), needs: tuple[str, ...] = (), check: Callable[[Model, Record], Iterable[Notice]] | None = None) -> None"""
+class(name: str, version: str, extension: str, data: Shape | None = None, orders: tuple[Order, ...] = (), groups: Mapping[str, Shape] = mappingproxy({}), needs: tuple[str, ...] = (), check: Callable[[Model, Record], Iterable[Notice]] | None = None, python: str = '') -> None"""
 "ogr3d_core.addon.Addon.kept" = "(self, model: Model) -> Record"
 "ogr3d_core.addon.Order" = """
 class(name: str, takes: Mapping[str, Kind], work: Callable[[Model, Record, dict[str, object]], Mapping[str, object]]) of tuple"""
@@ -130,8 +130,8 @@ Raises ``Refused``, which says why, if it cannot be done: then nothing changes.
 "ogr3d_core.project.Project.redo" = "(self) -> tuple[str, ...]"
 "ogr3d_core.project.Project.close" = "(self) -> None"
 "ogr3d_core.project.new" = '''
-(program: Addon, *, seen_in: str = 'metric_kpa', author: str = '', company: str = '') -> Project
-Raises ``Refused`` if one of them cannot be.
+(program: Addon, *, seen_in: str = 'metric_kpa', author: str = '', company: str = '', look_in: Places = (), tell: Callable[[Notice], None] | None = None) -> Project
+Raises ``Refused`` if something of this cannot be.
 '''
 "ogr3d_core.project.Project.copy_of" = '''
 (self, file: str) -> Path
@@ -147,13 +147,17 @@ Raises ``Refused`` if it cannot be read, or if there is none called like that.
 Raises ``Refused`` if it cannot be written, and also, unless it is confirmed with ``over``, if there is another file there, or its own has been changed since by something else.
 '''
 "ogr3d_core.project.open" = '''
-(program: Addon, path: str | os.PathLike[str]) -> Project
+(program: Addon, path: str | os.PathLike[str], *, stamp: str = '', look_in: Places = (), tell: Callable[[Notice], None] | None = None) -> Project
 Raises ``Refused``, which says what happens and how to go on, if it cannot be opened.
 '''
 "ogr3d_core.project.Check" = "class(notices: tuple[Notice, ...], accepted: tuple[Notice, ...]) of tuple"
 "ogr3d_core.project.Check.ready" = "(self) -> bool"
 "ogr3d_core.project.Project.check" = "(self) -> Check"
 "ogr3d_core.project.Project.data" = "(self) -> Record"
+"ogr3d_core.project.Project.script" = '''
+(self, language: str = 'en') -> str
+Raises ``ValueError`` if its program does not say where Python finds it.
+'''
 
 # ---- the core: the units
 

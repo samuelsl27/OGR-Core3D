@@ -8,6 +8,7 @@ versions can be compared.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import re
@@ -92,14 +93,15 @@ def _lay(value: object, indent: int, before: int) -> str:
 
 
 class Read(NamedTuple):
-    """What a text has: the model, the version of the format it was in, who saved it, and
-    what there is to tell."""
+    """What a text has: the model, the version of the format it was in, who saved it, what
+    there is to tell, and its stamp, to know if another one is the same."""
 
     model: Model
     format: int
     program: str
     version: str
     notices: tuple[Notice, ...]
+    stamp: str
 
 
 def read(text: str | bytes) -> Read:
@@ -129,7 +131,8 @@ def read(text: str | bytes) -> Read:
     _check_places(model)
     told = tuple(notices.ASSUMED.notice(tuple((kinds.label(name), None) for name in way), value=value)
                  for way, value in new.items())
-    return Read(model, found, given["saved_by"]["program"], given["saved_by"]["version"], told)
+    return Read(model, found, given["saved_by"]["program"], given["saved_by"]["version"], told,
+                hashlib.sha256(text.encode("utf-8") if isinstance(text, str) else text).hexdigest())
 
 
 def put(kind: Kind, said: object, found: int, way: tuple[str, ...]) -> Iterator[tuple[tuple[str, ...], str]]:

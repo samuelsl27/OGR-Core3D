@@ -69,7 +69,11 @@ class Addon:
     ``check`` is given the model and the data of the program, and gives what there is to
     say of them: what stops the calculation, and what is worth a look. The model may be
     half done, and name what is not there any more. The name of each notice begins with that
-    of the program and a point. Raises ``ValueError`` if something of this cannot be."""
+    of the program and a point.
+
+    ``python`` is where Python finds this same object, its module and its name there, like
+    ``example_slope.about.PROGRAM``. The scripts of its projects bring it from there, and
+    without it there are none. Raises ``ValueError`` if something of this cannot be."""
 
     name: str
     version: str
@@ -79,6 +83,7 @@ class Addon:
     groups: Mapping[str, Shape] = _NOTHING
     needs: tuple[str, ...] = ()
     check: Callable[[Model, Record], Iterable[Notice]] | None = None
+    python: str = ""
 
     def __post_init__(self) -> None:
         if not re.fullmatch(_NAME, self.name):
@@ -89,6 +94,9 @@ class Addon:
             raise ValueError("a program says its version")
         if not re.fullmatch(r"\.\w+", self.extension):
             raise ValueError(f"{self.extension!r} is not an extension, like .abc")
+        if self.python and ("." not in self.python or not all(
+                one.isascii() and one.isidentifier() and not keyword.iskeyword(one) for one in self.python.split("."))):
+            raise ValueError(f"{self.python!r} is not a module and a name in it, like example_slope.about.PROGRAM")
         if self.data is not None:
             _look_at(self.data)
             try:

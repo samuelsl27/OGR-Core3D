@@ -142,6 +142,19 @@ ES = {
     "This one is called {new} here.": "Este se llama aquí {new}.",
     "path": "ruta",
 
+    # a file of a script, or the project that it starts from, when it is done again
+    "There is no folder or project {path}.": "No hay ninguna carpeta ni proyecto {path}.",
+    "Say where the files of the script are.": "Di dónde están los archivos del guion.",
+    "{name} has not been found.": "No se ha encontrado {name}.",
+    "It has been looked for in: {places}.": "Se ha buscado en: {places}.",
+    "It has been found with another name: {name}.": "Se ha encontrado con otro nombre: {name}.",
+    "It is the same file, and here it keeps its name.": "Es el mismo archivo, y aquí conserva su nombre.",
+    "It is not the file that was brought then: it has the same name, and something else inside.":
+        "No es el archivo que se trajo entonces: se llama igual y lleva otra cosa dentro.",
+    "Look whether it is the one that you want.": "Mira si es el que quieres.",
+    "It is not the project that it started from, or it has been changed since.":
+        "No es el proyecto del que se partía, o se ha cambiado desde entonces.",
+
     # a project that is saved
     "It has not been said where to save it.": "No se ha dicho dónde guardarlo.",
     "Say in which folder, and with which name.": "Di en qué carpeta y con qué nombre.",
@@ -265,6 +278,19 @@ ES = {
     "more than {low} and less than {high}": "más de {low} y menos de {high}",
     "more than {low}, and {high} or less": "más de {low}, y {high} o menos",
     "{low} or more, and less than {high}": "{low} o más, y menos de {high}",
+
+    # what goes in a script, for who reads it
+    "What was done in a project, order by order, to do it again. Written with {program} {version}.":
+        "Lo que se hizo en un proyecto, orden por orden, para repetirlo. Escrito con {program} {version}.",
+    "Its numbers are in m, kN, kPa, s, t, kJ and degrees, and compression is positive, whatever the units it is seen in.":
+        "Los números van en m, kN, kPa, s, t, kJ y grados, y la compresión es positiva, se vea en las unidades que se vea.",
+    "The project that it starts from.": "El proyecto del que se parte.",
+    "Where its files are looked for: in folders, or in projects that have them. First by what they have inside, and then by "
+    "their name. To bring another file, change its «path», and take out «bytes» and «sha256».":
+        "Dónde se buscan sus archivos: en carpetas o en proyectos que los lleven. Primero por lo que tienen dentro, y después "
+        "por su nombre. Para traer otro archivo, cambia su «path» y quita «bytes» y «sha256».",
+    "Where it is saved. If there is a file there already, it is not lost.":
+        "Dónde se guarda. Si ya hay un archivo ahí, no se pisa.",
 
     # what each datum of a project is called
     "about": "a qué se refiere",

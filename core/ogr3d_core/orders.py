@@ -21,7 +21,7 @@ from typing import NamedTuple
 from . import addon, archive, kinds, notices, review, written
 from . import model as models
 from .addon import Addon
-from .archive import Desk
+from .archive import Copy, Desk
 from .kinds import Find, Kind, Record, Where
 from .model import Accepted, File, Group, Material, Model, Piece, Program
 from .notices import Amount, Level, Notice, Refused, Way
@@ -72,8 +72,8 @@ def perform(order: Order, model: Model, data: Mapping[str, object], desk: Desk) 
         raise Refused(error.notice._replace(where=(*where, *error.notice.where))) from None
     done = _with_origin(model, done, [point for name, one in given.items() for _, point in kinds.points(order.takes[name], one, ())])
     with_names = take(order.takes, data, where, by_name(model, gives_name=True))
-    said = {name: None if one is None else kinds.plain(order.takes[name], one) for name, one in with_names.items()}
-    return done._replace(model=_tidy(model, done.model)), Said(order.name, {**said, **done.taken})
+    said = {**{name: None if one is None else kinds.plain(order.takes[name], one) for name, one in with_names.items()}, **done.taken}
+    return done._replace(model=_tidy(model, done.model)), Said(order.name, {name: said[name] for name in order.takes if name in said})
 
 
 def take(takes: Mapping[str, Kind], data: Mapping[str, object], where: Where, find: Find) -> dict[str, object]:
@@ -255,35 +255,56 @@ def _project_origin(model: Model, given: dict[str, object], desk: Desk) -> Done:
 def _file_bring(model: Model, given: dict[str, object], desk: Desk) -> Done:
     from_, to = _corners(given)
     path, wrong = given["path"], desk.not_right(model.files)
-    copy = desk.bring(path, _PATH)
+    copy, found = _bring(given, desk)
     for one in model.files:
         if (one.bytes, one.sha256) == copy:
             if one.unit != given["unit"] or from_ and (from_, to) != (one.from_, one.to):
                 raise Refused(notices.ALREADY_OTHERWISE.notice(_PATH, (one.id,), name=one.name))
-            return Done(model, _already(one, wrong))
+            return Done(model, (*found, *_already(one, wrong)))
     name, told = _file_name(model, path)
     day = given.get("day") or _today()
     made, identity = models.add(model, File("", name, "", *copy, day, given["unit"], from_, to))
     made = models.put(made, models.find(made, identity)._replace(inside=archive.inside(identity, name)))
-    return Done(made, told, {"path": os.path.basename(path), "day": day})
+    return Done(made, (*found, *told), {**_brought(path, copy), "day": day})
 
 
 def _file_change(model: Model, given: dict[str, object], desk: Desk) -> Done:
     from_, to = _corners(given)
     path, old, wrong = given["path"], models.find(model, given["file"]), desk.not_right(model.files)
-    copy = desk.bring(path, _PATH)
+    copy, found = _bring(given, desk)
     if (old.bytes, old.sha256) == copy:
         new = old._replace(from_=from_, to=to) if from_ else old
         told = _already(old, wrong) if new == old or old.sha256 in wrong else ()
-        return Done(models.put(model, new), told, {"path": os.path.basename(path)})
+        return Done(models.put(model, new), (*found, *told), _brought(path, copy))
     name, told = _file_name(model, path, but=old.id)
     day = given.get("day") or _today()
     new = File(old.id, name, archive.inside(old.id, name), *copy, day, old.unit, from_, to)
-    return Done(models.put(model, new), told, {"path": os.path.basename(path), "day": day})
+    return Done(models.put(model, new), (*found, *told), {**_brought(path, copy), "day": day})
 
 
 def _file_remove(model: Model, given: dict[str, object], desk: Desk) -> Done:
     return _taken_out(model, "files", given["file"])
+
+
+def _bring(given: dict[str, object], desk: Desk) -> tuple[Copy, tuple[Notice, ...]]:
+    """Copy the file that an order says, and what there is to tell. If it is also said which
+    one it was, as in a script, it is looked for, and it is told if it is not that one."""
+    path, was = given["path"], Copy(given.get("bytes"), given.get("sha256"))
+    if was == (None, None):
+        return desk.bring(path, _PATH), ()
+    if None in was:
+        raise Refused(notices.MISSING_FIELD.notice((("bytes" if was.bytes is None else "sha256", None),)))
+    there, name = desk.places.find(path, was, _PATH)
+    copy, where = desk.bring(there, _PATH), (("files", os.path.basename(path)),)
+    if copy != was:
+        return copy, (notices.NOT_THAT_FILE.notice(where),)
+    return copy, () if name == os.path.basename(path) else (notices.FOUND_AS.notice(where, name=name),)
+
+
+def _brought(path: str, copy: Copy) -> dict[str, object]:
+    """What goes in the script of a file that has been brought: its name, and what is needed
+    to know it again wherever it is. Its folder is not said."""
+    return {"path": os.path.basename(path), **copy._asdict()}
 
 
 def _already(one: File, wrong: set[str]) -> tuple[Notice, ...]:
@@ -410,8 +431,8 @@ def common() -> Mapping[str, Order]:
     material, piece = kinds.material(must=True), kinds.piece(must=True)
     weighs = as_in("materials", "color", "unit_weight", "saturated_unit_weight")
     file, path = kinds.file(must=True), {"path": kinds.text(must=True)}
-    about_it = as_in("files", "from", "to", "day")
-    about_it["from_"] = about_it.pop("from")  # as in the model, for it cannot be written in Python
+    # as in the model, for from cannot be written in Python
+    about_it = {"from_": as_in("files", "from")["from"], **as_in("files", "to", "day", "bytes", "sha256")}
     every = (
         Order("project.set", as_in("project", "title", "author", "company", "comments"), _project_set),
         Order("project.units", as_in("project", "seen_in", must=True), _project_units),

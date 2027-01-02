@@ -138,6 +138,11 @@ def said(value: float | Amount, seen_in: str | None = None) -> str:
     return said(number) + (unit if unit in ("", "°") else f" {unit}")
 
 
+def in_words(text: Words, language: str) -> str:
+    """A text of ours that is not in a notice, in ``language``."""
+    return _written(text, _in(language, None), None)
+
+
 def _in(language: str, more: Mapping[str, str] | None):
     """What turns a text of ours into ``language``."""
     texts = {**ES, **(more or {})} if language == "es" else {}
@@ -280,6 +285,17 @@ ALREADY_OTHERWISE = Wording("already_otherwise", Level.REFUSES,
                             "It is already here, called {name}, in another unit or between other coordinates.",
                             "Use that one, or take it out first.")
 RENAMED = Wording("renamed", Level.TELLS, "There was already another one called {name}.", "This one is called {new} here.")
+
+# a file of a script, or the project that it starts from, when it is done again
+NO_SUCH_PLACE = Wording("no_such_place", Level.REFUSES, "There is no folder or project {path}.",
+                        "Say where the files of the script are.")
+NOT_FOUND = Wording("not_found", Level.REFUSES, "{name} has not been found.", "It has been looked for in: {places}.")
+FOUND_AS = Wording("found_as", Level.TELLS, "It has been found with another name: {name}.",
+                   "It is the same file, and here it keeps its name.")
+NOT_THAT_FILE = Wording("not_that_file", Level.WARNS, "It is not the file that was brought then: it has the same name, and "
+                        "something else inside.", "Look whether it is the one that you want.")
+NOT_THAT_PROJECT = Wording("not_that_project", Level.WARNS, "It is not the project that it started from, or it has been changed "
+                           "since.", "Look whether it is the one that you want.")
 
 # a project that is saved
 

@@ -26,9 +26,9 @@ from contextlib import suppress
 from pathlib import Path
 from typing import BinaryIO, NamedTuple
 
-from . import notices, written
+from . import notices, review, written
 from .kinds import Where, shown
-from .model import File
+from .model import File, Model
 from .notices import Refused
 from .written import Read
 
@@ -74,11 +74,75 @@ class Mark(NamedTuple):
     end: str
 
 
+class Places:
+    """Where the files of a script are looked for: folders, and projects that have them.
+    Raises ``Refused`` if one of them is not there."""
+
+    def __init__(self, places: str | os.PathLike[str] | Iterable[str | os.PathLike[str]]) -> None:
+        self._all = [os.path.abspath(one) for one in ([places] if isinstance(places, str | os.PathLike) else places)]
+        self._projects: dict[str, tuple[Model, Desk]] = {}
+        for one in self._all:
+            if not os.path.exists(reach(one)):
+                raise Refused(notices.NO_SUCH_PLACE.notice(path=one))
+
+    def find(self, path: str, as_this: Copy, where: Where) -> tuple[str, str]:
+        """The file that is ``as_this``, and if there is none, one that is called like
+        ``path``: where it is, and what it is called there. If ``path`` has a folder, it is
+        looked for there before. Raises ``Refused`` if there is none."""
+        folder, name = os.path.split(path)
+        places = [*([os.path.abspath(folder)] if folder or not self._all else []), *self._all]
+        for look in (self._same, self._called):
+            for place in places:
+                if found := look(place, name, as_this):
+                    return found
+        raise Refused(notices.NOT_FOUND.notice(where, name=name, places=tuple(places)))
+
+    def _same(self, place: str, name: str, as_this: Copy) -> tuple[str, str] | None:
+        """The one that has the same inside. Only those of its size are read."""
+        if os.path.isfile(reach(place)):
+            return self._in_project(place, lambda one: (one.bytes, one.sha256) == as_this)
+        try:
+            with os.scandir(reach(place)) as all_of_them:
+                there = sorted((one.name != name, one.name) for one in all_of_them
+                               if one.is_file() and one.stat().st_size == as_this.bytes)
+        except OSError:
+            return None
+        for _, one in there:
+            with suppress(Refused):  # it cannot be read
+                if is_same(os.path.join(place, one), as_this, ()):
+                    return os.path.join(place, one), one
+        return None
+
+    def _called(self, place: str, name: str, as_this: Copy) -> tuple[str, str] | None:
+        if os.path.isfile(reach(place)):
+            return self._in_project(place, lambda one: review.same(one.name) == review.same(name))
+        path = os.path.join(place, name)
+        return (path, name) if os.path.isfile(reach(path)) else None
+
+    def _in_project(self, place: str, right: Callable[[File], bool]) -> tuple[str, str] | None:
+        if place not in self._projects:
+            desk = Desk()
+            try:
+                self._projects[place] = load(place, desk)[0].model, desk
+            except BaseException:
+                desk.close()
+                raise
+        model, desk = self._projects[place]
+        return next(((str(desk.path(one.sha256)), one.name) for one in model.files if right(one) and desk.has(one.sha256)), None)
+
+    def close(self) -> None:
+        for _, desk in self._projects.values():
+            desk.close()
+        self._projects.clear()
+
+
 class Desk:
     """A folder of its own for the copies of a project. It is made with the first one, and
-    it is taken away when it is closed."""
+    it is taken away when it is closed. ``places`` is where the files of a script are looked
+    for: see :class:`Places`."""
 
-    def __init__(self) -> None:
+    def __init__(self, places: str | os.PathLike[str] | Iterable[str | os.PathLike[str]] = ()) -> None:
+        self.places = Places(places)
         self._folder: tempfile.TemporaryDirectory | None = None
         #: The SHA-256 that should have those that came damaged in their project.
         self.damaged: set[str] = set()
@@ -142,6 +206,7 @@ class Desk:
 
     def close(self) -> None:
         """Take the folder away, with what is in it."""
+        self.places.close()
         if self._folder is not None:
             self._folder.cleanup()
             self._folder = None

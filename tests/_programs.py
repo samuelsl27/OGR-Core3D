@@ -57,8 +57,8 @@ def _check(model, data):
 
 
 #: One that only has data and orders, and the same one with all that a program can add.
-PLAIN = Addon("example_anchors", "0.1.0", ".exa", data=Shape(DATA), orders=ORDERS)
-ANCHORS = replace(PLAIN, groups={"example_strength": Shape(STRENGTH)}, needs=("unit_weight", "example_strength"), check=_check)
+PLAIN = Addon("example_anchors", "0.1.0", ".exa", data=Shape(DATA), orders=ORDERS, python="_programs.PLAIN")
+ANCHORS = replace(PLAIN, python="_programs.ANCHORS", groups={"example_strength": Shape(STRENGTH)}, needs=("unit_weight", "example_strength"), check=_check)
 
 
 def _add_block(model, data, given):
@@ -68,4 +68,4 @@ def _add_block(model, data, given):
 _BLOCK = {"piece": kinds.piece(must=True), "volume": kinds.number("volume", above=0.0)}
 ROCKS = Addon("example_rocks", "2.0.0", ".exr", data=Shape(kinds.record({"blocks": kinds.many(kinds.record(_BLOCK), start=())})),
               orders=(Order("example_rocks.block.add", _BLOCK, _add_block),),
-              groups={"example_rock": Shape(kinds.record({"gsi": kinds.number("dimensionless", least=0.0, most=100.0)}))})
+              groups={"example_rock": Shape(kinds.record({"gsi": kinds.number("dimensionless", least=0.0, most=100.0)}))}, python="_programs.ROCKS")
