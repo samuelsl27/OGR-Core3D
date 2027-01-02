@@ -4,7 +4,7 @@ Una parte por versión, la más nueva arriba. Mientras no sale, lleva «en desar
 
 Lo que un programa puede usar de este repositorio está en [`promised.toml`](core/ogr3d_core/promised.toml). Hasta la 1.0, quitar o cambiar algo de esa lista sube el segundo número de la versión; lo demás, el tercero. Todo cambio de la lista se dice aquí con su nombre entero, y si se quita o se cambia algo, con «**Qué hay que hacer:**» y lo que le toca a cada programa. Una prueba lo comprueba contra la última etiqueta.
 
-## 0.1.2 (en desarrollo)
+## 0.1.2 (2027-01-02)
 
 - El núcleo pide OGR-Core, por su etiqueta, para las unidades. Hasta ahora solo lo usaban las pruebas. Llega con el núcleo a cada programa, también para sus pruebas, así que conviene que los programas **dejen de pedirlo por su cuenta**: si uno pide otra etiqueta, `pip` no lo instala. Para instalar los paquetes de una versión hace falta tener git.
 - Una pieza nueva de Rust, `ogr3d-model`, para el modelo escrito: `ogr3d_model::PIECE`. Lleva la descripción de lo que puede haber en un proyecto, `ogr3d_model::FORMAT`, y Python la recibe de ella con `ogr3d_engine.model_format`.
@@ -25,6 +25,10 @@ Lo que un programa puede usar de este repositorio está en [`promised.toml`](cor
 - Comprobar un modelo, con `ogr3d_core.project.Project.check`. Da lo que hay que resolver antes de calcular y lo que conviene mirar, `ogr3d_core.project.Check`, y `ogr3d_core.project.Check.ready` dice si ya se puede. Los avisos de la misma clase van en uno, con su cuenta. Un aviso de un programa puede llevar su texto para cuando son varios, y lo que ocupa un archivo se dice con `ogr3d_core.notices.Size`. Un aviso que no impide calcular se puede dar por visto, y vuelve a salir si se refiere a algo más o si cambia un valor.
 - Las órdenes comunes: `project.set`, `project.units`, `project.origin`, `file.bring`, `file.change`, `file.remove`, `material.add`, `material.copy`, `material.set`, `material.remove`, `piece.add`, `piece.set`, `piece.move`, `piece.remove`, `notice.accept` y `notice.restore`.
 - Las unidades en que se ve un proyecto, que son las seis de OGR-Core: `ogr3d_core.units.SYSTEMS`. Un número se convierte con `ogr3d_core.units.seen` y vuelve con `ogr3d_core.units.kept`; su etiqueta la da `ogr3d_core.units.label`. La masa, la velocidad y la energía se ven siempre en t, m/s y kJ.
+
+**Probado.** En Windows 11, todas las pruebas, también las de tiempo, que se midieron con el equipo ocupado en otro cálculo y cumplen. Un archivo de 4,6 GB, traído, guardado y vuelto a abrir. OGR Slip3D pasa las suyas con este común enlazado. En las máquinas de GitHub, todas menos las de tiempo, en Windows, en Linux (Ubuntu 22.04) y en Mac (macOS 15).
+
+**Sin probar.** Guardar en una carpeta de red o en una que se sincroniza con la nube. Dos programas de verdad sobre el mismo proyecto: se ha hecho con dos inventados.
 
 ## 0.1.1 (2026-12-31)
 
