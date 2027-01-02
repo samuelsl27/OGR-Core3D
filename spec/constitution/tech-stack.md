@@ -72,7 +72,7 @@ Con la especificación 001 quedaron cerrados los nombres de `base`, `terrain`, `
 
 ## 4. Lo que el común promete a los programas
 
-Cerrado con la especificación 001, y comprobado con OGR Slip3D el 2026-12-31. Falta solo el modelo de ejemplo de cada tipo de cálculo, que llega con la 002.
+Cerrado con la especificación 001, y comprobado con OGR Slip3D el 2026-12-31. El modelo de ejemplo de cada tipo de cálculo llegó con la 002.
 
 | Qué | Cómo |
 |---|---|
@@ -155,12 +155,12 @@ La versión de Python se vuelve a mirar una vez al año. Quien use un instalador
 
 ## 8. Los demás contratos
 
-Lo que una pieza promete a otra se escribe antes que el código, lleva número de versión, y una prueba comprueba que los dos lados cumplen. **Todo lo de este apartado es una propuesta**, que se cierra en su especificación.
+Lo que una pieza promete a otra se escribe antes que el código, lleva número de versión, y una prueba comprueba que los dos lados cumplen. El archivo del modelo y las órdenes están cerrados con la especificación 002. **Los otros tres son una propuesta**, que se cierra en la suya.
 
 | Contrato | En qué consiste | Dónde se cierra |
 |---|---|---|
-| Archivo del modelo | JSON legible, el mismo formato en los cuatro. Lleva la lista de piezas y, en cada material, un bloque por programa. Quien no entiende un bloque **lo conserva** | 002 |
-| Órdenes | Nombre y parámetros. Las comunes, en el núcleo; las de cada programa, con su nombre delante | 002 |
+| Archivo del modelo | Un ZIP con el modelo en JSON y una copia de cada archivo traído, [el mismo formato en los cuatro](../../docs/formato-del-proyecto.md). Las propiedades de un material van **por grupos, y no por programa**: cada grupo está una vez y lo usan todos los que lo necesiten. Los nombres ya cogidos están en [una lista](../../docs/grupos-de-propiedades.md). Lo que es de un programa que no está **se conserva** | Cerrado (002) |
+| Órdenes | Nombre y datos, y **no hay otra manera de cambiar el modelo**. Las comunes, en el núcleo; las de cada programa, con su nombre delante. Cada una se deshace, y juntas hacen un guion que repite el modelo | Cerrado (002) |
 | Archivo de resultados | HDF5, al lado del modelo. Dice con qué método y con qué modelo se calculó. Lo que se dibuja lo abre cualquier visor científico | 008 |
 | De un programa a otro | Archivos. Ninguno llama a otro. El que recibe avisa si el original ha cambiado | La especificación de cada paso |
 | Puertas del motor | «¿Qué hay aquí?», mallador, ecuaciones, ley, contacto entre suelo y estructura, y vista con reloj | La especificación de cada pieza |

@@ -207,19 +207,46 @@ Lo que se vio al hacer el bloque, para las que siguen:
 
 ## 10. Cerrar
 
-- [ ] **T49** Los seis [tiempos máximos](spec.md#tiempo-máximo), con el modelo de referencia hecho en el momento
+- [x] **T49** Los seis [tiempos máximos](spec.md#tiempo-máximo), con el modelo de referencia hecho en el momento
   - Hecho cuando: están medidos en el equipo de referencia sin nada más corriendo, cumplen, y en GitHub se saltan y lo dicen.
-- [ ] **T50** El documento del formato y la lista de nombres de grupos, en `docs/`. RF-34
+- [x] **T50** El documento del formato y la lista de nombres de grupos, en `docs/`. RF-34
   - Hecho cuando: explica cada parte del archivo y cómo se saca la huella, y una prueba falla si falta en él un dato de `format.json` o un grupo de los ejemplos.
-- [ ] **T51** [Tecnología §8](../../constitution/tech-stack.md#8-los-demás-contratos), sin «propuesta» en el modelo ni en las órdenes. Escrito, fuera de este repositorio, lo que hay que pedir a OGR-Core y a Slip3D
+- [x] **T51** [Tecnología §8](../../constitution/tech-stack.md#8-los-demás-contratos), sin «propuesta» en el modelo ni en las órdenes. Escrito, fuera de este repositorio, lo que hay que pedir a OGR-Core y a Slip3D
   - Hecho cuando: dice lo que hay hecho, y los dos pedidos están listos para pegar en una sesión de cada uno.
-- [ ] **T52** Un archivo de más de 4 GB, una vez. RF-1, RF-2
+- [x] **T52** Un archivo de más de 4 GB, una vez. RF-1, RF-2
   - Hecho cuando: va y vuelve igual, y está escrito cuánto ha tardado. Se mira antes que haya sitio en el disco, y después se borra.
-- [ ] **T53** Slip3D con este común, enlazado y sin cambiar nada allí
+- [x] **T53** Slip3D con este común, enlazado y sin cambiar nada allí
   - Hecho cuando: pasan sus pruebas, y al soltarlo su repositorio queda como estaba.
 - [ ] **T54** Todas las pruebas en Linux, en las máquinas de GitHub. **Pide permiso aparte** para guardar en git y subir
   - Hecho cuando: pasan todas menos las de tiempo, y la huella de los ejemplos es la misma que en Windows.
 - [ ] **T55** Validación final. Todos los requisitos
   - Hecho cuando: cada requisito tiene su prueba en verde, los tiempos están medidos, la lista de interfaz está marcada, pasan todas las pruebas y la especificación está en `spec/completed/`.
+
+Lo que se vio al hacer el bloque:
+
+Los tiempos de la T49, el 2027-01-02. Cumplen, pero **el equipo no estaba libre del todo**: había un cálculo largo de otra sesión, que no se podía parar. En la T55 se repiten si lo está:
+
+| Qué | Ha tardado | Como mucho |
+|---|---|---|
+| Abrirlo | 0,31 s | 1 s |
+| Guardarlo | 0,54 s | 2 s |
+| Traer un archivo de 64 MB | 0,11 s | 0,5 s |
+| Dar una orden | 0,04 s, la peor de 200 | 0,05 s |
+| Deshacer o rehacer un paso | Menos de 0,1 ms | 0,05 s |
+| Comprobarlo entero | 0,02 s | 0,1 s |
+| Leerlo desde la línea de órdenes | 0,04 s | 0,5 s |
+
+- **Dar una orden es lo que va más justo.** Casi todas tardan menos de 1 ms, y la que cambia un anclaje entre 200, 12 ms. La peor coincide con Python buscando memoria que ya no se usa, que son 33 ms y toca de vez en cuando. Con la ventana y muchos más datos en memoria esa pausa puede crecer: se mira en la 007.
+- El documento del formato no se queda atrás: una prueba compara cada tabla con `format.json`, abre su ejemplo con los dos lectores y saca a mano la huella que explica.
+- **El pedido a OGR-Core estaba escrito antes de la 002** y no habría funcionado al subirla: buscaba la etiqueta de OGR-Core donde la pedían las pruebas. Está corregido y vale antes y después. Los tres pedidos, a OGR-Core, a Slip3D y a la carpeta de la suite, esperan fuera de este repositorio.
+- **Un archivo de 4,6 GB va y vuelve igual**, `ogr3d model` abre el proyecto, y Python no pasa de 33 MB de memoria. Se ha probado con uno que no se puede comprimir y con otro que se queda en la mitad, y después se ha borrado todo:
+
+| Qué | Sin comprimir | Comprimido |
+|---|---|---|
+| Traerlo | 6,4 s | 6,4 s |
+| Guardarlo | 8,6 s | 32 s |
+| Abrirlo, con la copia comprobada | 6,4 s | 12 s |
+
+- Slip3D, enlazado con este común, pasa sus 65 pruebas. Al soltarlo quedó igual que estaba, con las mismas versiones instaladas, y las volvió a pasar. Su lanzador tiene que aprender a leer la etiqueta de OGR-Core del común, también cuando está enlazado: va en su pedido.
 
 La etiqueta v0.1.2 y sus paquetes no están en esta lista. Se hacen cuando la propietaria lo pida.

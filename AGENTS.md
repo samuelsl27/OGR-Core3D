@@ -19,6 +19,7 @@ Autor: Samuel Sáez López. Licencia: AGPL-3.0-or-later.
 | Capas, piezas, bibliotecas o licencias | [Tecnología](spec/constitution/tech-stack.md) |
 | Un signo, una unidad, un eje o una componente | [Convenios](spec/constitution/convenios.md) |
 | La ventana | [Guía de interfaz](spec/constitution/guia-de-interfaz.md) |
+| El archivo de un proyecto, o las propiedades de un material | [Cómo es el archivo](docs/formato-del-proyecto.md) y [los grupos de propiedades](docs/grupos-de-propiedades.md) |
 | Por qué se decidió algo | [Decisiones](docs/decisiones/) |
 | Una biblioteca que va dentro de lo compilado | [Obras de otros](THIRD_PARTY.md) |
 
@@ -33,6 +34,7 @@ Autor: Samuel Sáez López. Licencia: AGPL-3.0-or-later.
 | `tools/` | Hacer los paquetes, enlazar este repositorio con un programa y hacer capturas de su ventana |
 | `spec/constitution/` | Lo aprobado para todo el proyecto |
 | `spec/features/`, `spec/completed/` | Especificaciones en curso y terminadas, con una sola numeración |
+| `docs/` | El archivo de un proyecto, explicado, y los nombres de los grupos de propiedades |
 | `docs/decisiones/` | Decisiones de arquitectura |
 
 Qué pieza del motor puede usar a cuál está en [`engine/pieces.toml`](engine/pieces.toml), y lo prometido a los programas, en [`promised.toml`](core/ogr3d_core/promised.toml). Se escriben a mano, antes que el código.
