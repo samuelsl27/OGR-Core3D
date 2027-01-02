@@ -120,7 +120,8 @@ class TestLongFolders:
     def test_more_than_260_letters(self):
         for each in (nullcontext, _without_long_ones) if WINDOWS else (nullcontext,):
             with _folder() as top, each():
-                for folder in (top.joinpath(*["carpeta muy larga " + "ñ" * 40] * 6), top.joinpath(*["b" * 50] * 20)):
+                # a Mac does not admit more than 1024, with the folder where they are made
+                for folder in (top.joinpath(*["carpeta muy larga " + "ñ" * 40] * 6), top.joinpath(*["b" * 50] * 15)):
                     os.makedirs(archive.reach(str(folder)))
                     assert len(str(folder)) > 260
                     _there_and_back(folder, "Ladera norte", "Terreno.xyz")
