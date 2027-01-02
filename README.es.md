@@ -5,7 +5,9 @@ del terreno, los archivos, los resultados y la ventana.
 
 [English version](README.md)
 
-> **Estado: hecho el esqueleto.** Se compila, se prueba y abre una ventana. Todavía no calcula nada.
+> **Estado: hechos el esqueleto y el archivo del proyecto.** Se compila, se prueba y abre una ventana.
+> Desde Python, un proyecto se crea, se cambia con órdenes, se comprueba, se guarda y se abre. Todavía
+> no calcula nada.
 
 ## Qué es y qué no es
 

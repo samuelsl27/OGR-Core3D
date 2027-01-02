@@ -13,6 +13,16 @@ from _models import small, version_two
 from ogr3d_core import examples, fingerprint, form, project, written
 
 
+#: Those of the examples, which the engine and Python gave in Windows. They have to be the
+#: same in any system, and for ever: a result that is saved says which one it is of.
+EXAMPLES = {
+    "slope_stability": "67ea2867d825872a691f9aa0ea936cd6ba8fc0e4a66f2f4930aa059bd1f27b35",
+    "rockfall": "8d3aeade59a031f570fe6228e89c4097eacfb693542a9907dc07087433a9e6f7",
+    "runout": "1ab75e4f1fb962f87c87528e19a8c1d5dae864f8954d88729e38c8ac610bd05b",
+    "stress_strain": "d63b897c4e67921a9a23cd8193a8f4ee92c97ffad0fd07e3c936478ad899ceb2",
+}
+
+
 def _ours(text: str) -> dict[str, str]:
     one = written.read(text).model
     return {name: fingerprint.of(one, kept) for name, kept in sorted(one.programs.items())}
@@ -24,6 +34,8 @@ class TestTheSame:
             with project.open(one.program, one.project) as opened:
                 (theirs,) = engine([written.write(opened.model, one.program.name, "1")])
                 assert fingerprints(theirs) == {one.program.name: opened.fingerprint()}, one.name
+                assert opened.fingerprint() == EXAMPLES[one.name], one.name
+        assert [one.name for one in examples.ALL] == list(EXAMPLES)
 
     def test_two_programs_in_the_same_project(self):
         said = json.loads(written.write(small(), "example_slope", "1"))

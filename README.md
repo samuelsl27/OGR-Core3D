@@ -5,7 +5,8 @@ model, the files, the results and the window.
 
 [Versión en español](README.es.md)
 
-> **Status: the skeleton is done.** It compiles, tests itself and opens a window. It computes
+> **Status: the skeleton and the project file are done.** It compiles, tests itself and opens a
+> window. From Python, a project is made, changed with orders, checked, saved and opened. It computes
 > nothing yet.
 
 ## What it is, and what it is not

@@ -217,9 +217,9 @@ Lo que se vio al hacer el bloque, para las que siguen:
   - Hecho cuando: va y vuelve igual, y está escrito cuánto ha tardado. Se mira antes que haya sitio en el disco, y después se borra.
 - [x] **T53** Slip3D con este común, enlazado y sin cambiar nada allí
   - Hecho cuando: pasan sus pruebas, y al soltarlo su repositorio queda como estaba.
-- [ ] **T54** Todas las pruebas en Linux, en las máquinas de GitHub. **Pide permiso aparte** para guardar en git y subir
+- [x] **T54** Todas las pruebas en Linux, en las máquinas de GitHub. **Pide permiso aparte** para guardar en git y subir
   - Hecho cuando: pasan todas menos las de tiempo, y la huella de los ejemplos es la misma que en Windows.
-- [ ] **T55** Validación final. Todos los requisitos
+- [x] **T55** Validación final. Todos los requisitos
   - Hecho cuando: cada requisito tiene su prueba en verde, los tiempos están medidos, la lista de interfaz está marcada, pasan todas las pruebas y la especificación está en `spec/completed/`.
 
 Lo que se vio al hacer el bloque:
@@ -248,5 +248,6 @@ Los tiempos de la T49, el 2027-01-02. Cumplen, pero **el equipo no estaba libre 
 | Abrirlo, con la copia comprobada | 6,4 s | 12 s |
 
 - Slip3D, enlazado con este común, pasa sus 65 pruebas. Al soltarlo quedó igual que estaba, con las mismas versiones instaladas, y las volvió a pasar. Su lanzador tiene que aprender a leer la etiqueta de OGR-Core del común, también cuando está enlazado: va en su pedido.
+- **En Linux pasó todo a la primera**, en las máquinas de GitHub: 709 de 712 pruebas, y las otras tres son las de tiempo. La huella de cada ejemplo está ahora escrita en una prueba, para que sea la misma en cualquier sistema y no cambie nunca sin querer.
 
 La etiqueta v0.1.2 y sus paquetes no están en esta lista. Se hacen cuando la propietaria lo pida.

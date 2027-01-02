@@ -1,6 +1,6 @@
 # Especificación 002. Formato del modelo y lista de órdenes
 
-> Estado: aprobada por la propietaria el 2027-01-01, con la [clarificación](#aclaraciones). Un sí a las ocho dudas de la especificación, a las cinco de la revisión y a sus veinte aclaraciones. El mismo día aprobó tres cambios que pedía el [plan](plan.md#lo-que-hay-que-cambiar-en-la-especificación), y ya están escritos aquí. También la aclaración 21, que salió al programar
+> Estado: aprobada por la propietaria el 2027-01-01, con la [clarificación](#aclaraciones). Un sí a las ocho dudas de la especificación, a las cinco de la revisión y a sus veinte aclaraciones. El mismo día aprobó tres cambios que pedía el [plan](plan.md#lo-que-hay-que-cambiar-en-la-especificación), y ya están escritos aquí. También la aclaración 21, que salió al programar. **Hecha el 2027-01-02**: [validación](validacion.md)
 
 ## Dependencias
 
@@ -267,11 +267,11 @@ Casi todo entra como nuevo y nada se quita, así que basta con subir el tercer n
 
 No toca la ventana. Del §3 de la [guía de interfaz](../../constitution/guia-de-interfaz.md) aplica lo que no se ve en pantalla:
 
-- [ ] Toda acción se deshace y deja escrita su orden.
-- [ ] Un campo sin valor está vacío.
-- [ ] Un aviso dice qué pasa, dónde y qué se puede hacer.
-- [ ] Un valor que no vale dice por qué, y entre qué límites valdría.
-- [ ] Cada texto está en inglés y en español.
+- [x] Toda acción se deshace y deja escrita su orden.
+- [x] Un campo sin valor está vacío.
+- [x] Un aviso dice qué pasa, dónde y qué se puede hacer.
+- [x] Un valor que no vale dice por qué, y entre qué límites valdría.
+- [x] Cada texto está en inglés y en español.
 
 ## Casos límite
 

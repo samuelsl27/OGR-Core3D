@@ -2,7 +2,7 @@
 
 Lo que comparten los programas 3D de OpenGeoRock: el terreno, los archivos, los resultados y la ventana. **No es un programa.** Lo usan OGR Slip3D, que es el primero, OGR MoveBlock, OGR Move y OGR FEM3D, cada uno en su repositorio.
 
-> **Estado: hecha la especificación 001, el esqueleto.** Se compila, se prueba y abre una ventana; todavía no calcula nada.
+> **Estado: hechas las especificaciones 001, el esqueleto, y 002, el formato del modelo y la lista de órdenes.** Se compila, se prueba y abre una ventana. Un proyecto se crea, se cambia con órdenes, se comprueba, se guarda y se abre desde Python. Todavía no calcula nada.
 
 Autor: Samuel Sáez López. Licencia: AGPL-3.0-or-later.
 
