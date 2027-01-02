@@ -5,4 +5,4 @@
 __all__ = ["__version__"]
 
 #: The same version as ``ogr3d_core``.
-__version__ = "0.1.2"
+__version__ = "0.1.3.dev0"

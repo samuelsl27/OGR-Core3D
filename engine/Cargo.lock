@@ -169,11 +169,11 @@ dependencies = [
 
 [[package]]
 name = "ogr3d-base"
-version = "0.1.2"
+version = "0.1.3-dev.0"
 
 [[package]]
 name = "ogr3d-cli"
-version = "0.1.2"
+version = "0.1.3-dev.0"
 dependencies = [
  "miniz_oxide",
  "ogr3d-base",
@@ -183,7 +183,7 @@ dependencies = [
 
 [[package]]
 name = "ogr3d-door"
-version = "0.1.2"
+version = "0.1.3-dev.0"
 dependencies = [
  "numpy",
  "ogr3d-base",
@@ -192,7 +192,7 @@ dependencies = [
 
 [[package]]
 name = "ogr3d-model"
-version = "0.1.2"
+version = "0.1.3-dev.0"
 dependencies = [
  "ogr3d-base",
  "serde_core",
@@ -202,7 +202,7 @@ dependencies = [
 
 [[package]]
 name = "ogr3d-promised"
-version = "0.1.2"
+version = "0.1.3-dev.0"
 dependencies = [
  "proc-macro2",
  "syn 2.0.119",
@@ -210,7 +210,7 @@ dependencies = [
 
 [[package]]
 name = "ogr3d-python"
-version = "0.1.2"
+version = "0.1.3-dev.0"
 dependencies = [
  "ogr3d-base",
  "ogr3d-door",
@@ -221,7 +221,7 @@ dependencies = [
 
 [[package]]
 name = "ogr3d-terrain"
-version = "0.1.2"
+version = "0.1.3-dev.0"
 dependencies = [
  "ogr3d-base",
 ]
