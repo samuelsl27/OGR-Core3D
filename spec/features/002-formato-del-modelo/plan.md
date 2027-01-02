@@ -156,7 +156,7 @@ Un ejemplo recortado. Los números son inventados.
  ],
  "gone": [],
  "groups": {"example_strength": {"version": 1, "is": {"cohesion": "…", "friction_angle": "…"}}},
- "programs": {"example_slope": {"version": 1, "needs": ["unit_weight", "example_strength"], "is": {"supports": "…"}, "data": {"supports": [
+ "programs": {"example_slope": {"version": 1, "groups": ["example_strength"], "is": {"supports": "…"}, "data": {"supports": [
   {"where": {"pieces": ["p2"], "dip": [60.0, 90.0], "facing": "up"}}
  ]}}},
  "accepted": [],

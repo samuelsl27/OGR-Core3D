@@ -23,7 +23,7 @@ from . import model as models
 from .addon import Addon
 from .archive import Copy, Desk
 from .kinds import Find, Kind, Record, Where
-from .model import Accepted, File, Group, Material, Model, Piece, Program
+from .model import Accepted, File, Group, Material, Model, Piece
 from .notices import Amount, Level, Notice, Refused, Way
 
 __all__: list[str] = []  # for this repository only: not promised
@@ -385,8 +385,7 @@ def of_program(program: Addon) -> Mapping[str, Order]:
             after = _admitted(program.data.of, one.work(model, before, given), before)
             if after == before:
                 return Done(model)
-            mine = Program(program.data.version, program.needs, program.data.of, after)
-            return Done(model._replace(programs=Record({**model.programs, program.name: mine})))
+            return Done(model._replace(programs=Record({**model.programs, program.name: addon.keeps(program, after)})))
 
         return Order(one.name, one.takes, work)
 

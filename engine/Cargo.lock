@@ -195,6 +195,7 @@ name = "ogr3d-model"
 version = "0.1.2-dev.0"
 dependencies = [
  "ogr3d-base",
+ "serde_core",
  "serde_json",
  "sha2",
 ]

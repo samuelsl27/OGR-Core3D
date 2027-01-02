@@ -3,7 +3,7 @@
 
 [package]
 name = "ogr3d-model"
-description = "The model as it is written in a project: what it can hold, reading it, and its stamp"
+description = "The model as it is written in a project: what it can hold, reading it, and its fingerprint"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -19,6 +19,8 @@ workspace = true
 ogr3d-base.workspace = true
 # float_roundtrip: without it, more than one number in four is read as its neighbour
 serde_json = { version = "1.0.158", features = ["float_roundtrip"] }
+# what serde_json gives what it reads to. It brings it already
+serde_core = { version = "1.0.230", default-features = false, features = ["std"] }
 # without its names for certificates, that nothing here asks for
 sha2 = { version = "0.11.3", default-features = false }
 

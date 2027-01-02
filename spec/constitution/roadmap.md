@@ -12,7 +12,7 @@ Una fila por sesión, **antes de empezar**. Quien toque el formato del modelo, l
 
 | Qué | Pieza | ¿Toca algo de todos? | Desde |
 |---|---|---|---|
-| [002, formato del modelo y lista de órdenes](../features/002-formato-del-modelo/spec.md): especificación, plan y tareas aprobados. Hechos los bloques 1 a 8 de 10; sigue el 9, la huella y el motor | `core`, `engine/model` | **Sí**: el formato del modelo y la lista de órdenes | 2027-01-01 |
+| [002, formato del modelo y lista de órdenes](../features/002-formato-del-modelo/spec.md): especificación, plan y tareas aprobados. Hechos los bloques 1 a 9 de 10; sigue el 10, cerrar | `core`, `engine/model` | **Sí**: el formato del modelo y la lista de órdenes | 2027-01-01 |
 
 **Queda una medida de la 001**, que no frena nada: cuánto tarda en abrirse la ventana la primera vez tras encender el equipo de referencia. Se mide antes de abrir OGR Slip3D ese día.
 

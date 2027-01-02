@@ -75,4 +75,4 @@ class TestEarlier:
         with version_two():
             pass
         assert written.read(ONE).model == small() and form.common()["format"] == 1 and review.impossible(small()) == ()
-        assert kinds.read_kind(form.common()["model"], ()) == written.common()
+        assert kinds.read_kind(form.common()["model"], (), common=True) == written.common()

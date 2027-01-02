@@ -287,10 +287,10 @@ def users(model: Model, identity: str) -> tuple[Place, ...]:
 
 
 def uses(model: Model, program: str) -> set[str]:
-    """What ``program`` uses: the identities that its data name, and the properties and the
-    groups that it needs. It is known from what it left written, and it is not needed."""
+    """What ``program`` uses: the identities that its data name, and its groups of
+    properties. It is known from what it left written, and the program is not needed."""
     kept = model.programs[program]
-    return kinds.named(kept.is_, kept.data) | {need.partition(".")[0] for need in kept.needs}
+    return kinds.named(kept.is_, kept.data) | set(kept.groups)
 
 
 def strangers(model: Model, programs: Collection[str], groups: Collection[str]) -> tuple[Notice, ...]:

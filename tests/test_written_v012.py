@@ -68,7 +68,7 @@ SMALL = """{
  "programs": {
   "example_slope": {
    "version": 1,
-   "needs": ["unit_weight", "example_strength"],
+   "groups": ["example_drainage", "example_strength"],
    "is": {
     "supports": {
      "kind": "list",
@@ -217,6 +217,48 @@ class TestRead:
                 ('"piece": 2,', '"piece": 1,', "used_identity: Last, piece: "),
                 ('"id": "p2"', '"id": "p1"', "same_identity: Pieces 2, id: p1 is")):
             assert _not_read(_changed(before, after)).startswith(said), (after, _not_read(_changed(before, after)))
+
+    def test_what_a_datum_is_that_nobody_would_write(self):
+        # with any of these, what reads the model would stop with a mistake of its own
+        def said(is_: object, value: object = None) -> str:
+            one = json.loads(SMALL)
+            one["programs"]["example_slope"]["is"]["x"] = is_
+            if value is not None:
+                one["programs"]["example_slope"]["data"]["x"] = value
+            return json.dumps(one)
+
+        assert written.read(said({"kind": "point", "axes": 2}, [1, 2])).model.programs["example_slope"].data["x"] == (1.0, 2.0)
+        for is_ in ({"kind": "groups"}, {"kind": "map", "of": {"kind": "text"}}, {"kind": "is"}, {"kind": "data"}, {"kind": "sha256"},
+                    {"kind": "fixed", "value": "a"}, {"kind": "identity", "letter": "q"}, {"kind": "list", "of": {"kind": "data"}},
+                    {"kind": "record", "fields": {"a": {"kind": "map", "of": {"kind": "text"}}}},  # they are only for what all projects have
+                    {"kind": "point", "axes": 2.0}, {"kind": "point", "axes": None}, {"kind": "number", "quantity": None},
+                    {"kind": "number"}, {"kind": "choice", "options": "abc"}, {"kind": "choice", "options": ["\ud800"]}, {"kind": "choice"},
+                    [["kind", "text"]], "text", None, {"kind": ["text"]}, {"kind": "text", "axes": 3}, {"kind": "text", "since": 10**40},
+                    {"kind": "whole", "least": -10**40}, {"kind": "whole", "least": 1.0}, {"kind": "list"}, {"kind": "text", "must": None}):
+            assert _not_read(said(is_)).startswith("unknown_kind: Programs «example_slope», is, x: "), is_
+
+    def test_one_inside_another_too_many_times(self):
+        def deep(times: int) -> str:
+            is_, value = {"kind": "text"}, "a"
+            for _ in range(times):
+                is_, value = {"kind": "list", "of": is_}, [value]
+            one = json.loads(SMALL)
+            one["programs"]["example_slope"]["is"]["x"] = is_
+            one["programs"]["example_slope"]["data"]["x"] = value
+            return json.dumps(one)
+
+        # up to 127, which is what the engine reads: the outermost one, programs, the program, is, and x with what it has inside
+        assert written.read(deep(122)).model.programs["example_slope"].data["x"] != ()
+        for times in (123, 400):
+            assert _not_read(deep(times)).startswith("not_well_written: "), times
+
+    def test_an_identity_of_too_many_figures(self):
+        for before, number in (('"id": "p2"', "1" * 17), ('"id": "p2"', "1" * 5000), ('"material": "m1"}', "1" * 17)):
+            assert _not_read(_changed(before, f'{before[:-2].rstrip("1")}{number}"{before[len(before.rstrip("}")):]}')).startswith("not_an_identity: ")
+
+    def test_a_zero_with_a_sign_is_not_a_whole_number(self):
+        for text in ("-0", "-0.0"):
+            assert _not_read(_changed('"bytes": 48213', f'"bytes": {text}')).startswith("not_whole: "), text
 
     def test_what_is_not_a_model(self):
         for text in ("[]", "5", '"a"', "{}", '{"format": "1"}', '{"format": 0}', '{"format": true}', '{"format": null}',

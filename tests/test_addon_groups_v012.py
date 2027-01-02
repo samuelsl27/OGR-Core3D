@@ -130,16 +130,16 @@ class TestNeeds:
             assert one.check().ready
 
     def test_they_are_those_of_the_program_that_is_open(self):
-        # and not what an earlier version of it left written
-        with tempfile.TemporaryDirectory(prefix="ogr3d_test_") as folder, _with_ground(replace(ANCHORS, needs=())) as one:
+        # and not those of an earlier version of it, which left written the groups that it used
+        with tempfile.TemporaryDirectory(prefix="ogr3d_test_") as folder, _with_ground(replace(ANCHORS, needs=(), groups={})) as one:
             one.do("example_anchors.method", method="refined")
-            assert one.check().ready and one.model.programs["example_anchors"].needs == ()
+            assert one.check().ready and one.model.programs["example_anchors"].groups == ()
             one.save(Path(folder, "a"))
             with project.open(ANCHORS, one.path) as two:
                 assert _names(two) == ["empty_property"]
-                assert two.model.programs["example_anchors"].needs == ANCHORS.needs  # and now they are written
+                assert two.model.programs["example_anchors"].groups == ("example_strength",)  # and now they are written
                 two.do("example_anchors.method", method="simple")
-                assert two.model.programs["example_anchors"].needs == ANCHORS.needs
+                assert two.model.programs["example_anchors"].groups == ("example_strength",)
 
 
 class TestItsNotices:

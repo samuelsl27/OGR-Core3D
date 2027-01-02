@@ -98,7 +98,7 @@ class(id: str, name: str, color: str, unit_weight: float | None, saturated_unit_
 "ogr3d_core.model.Model" = """
 class(project: Project, last: Last, files: tuple[File, ...], materials: tuple[Material, ...], pieces: tuple[Piece, ...], gone: tuple[Gone, ...], groups: Record, programs: Record, accepted: tuple[Accepted, ...], assumed: tuple[Assumed, ...]) of tuple"""
 "ogr3d_core.model.Piece" = "class(id: str, name: str, role: str, material: str | None, file: str | None) of tuple"
-"ogr3d_core.model.Program" = "class(version: int, needs: tuple[str, ...], is_: Kind, data: Record) of tuple"
+"ogr3d_core.model.Program" = "class(version: int, groups: tuple[str, ...], is_: Kind, data: Record) of tuple"
 "ogr3d_core.model.Project" = """
 class(title: str, author: str, company: str, comments: str, seen_in: str, origin: tuple[float, float] | None) of tuple"""
 "ogr3d_core.model.find" = "(model: Model, identity: str) -> Piece | Material | File | None"
@@ -158,6 +158,7 @@ Raises ``Refused``, which says what happens and how to go on, if it cannot be op
 (self, language: str = 'en') -> str
 Raises ``ValueError`` if its program does not say where Python finds it.
 '''
+"ogr3d_core.project.Project.fingerprint" = "(self) -> str"
 
 # ---- the core: the units
 
@@ -225,6 +226,22 @@ Errors: If one of its files cannot be read.
 
 "ogr3d_model::PIECE" = "const Piece"
 "ogr3d_model::FORMAT" = "const &str"
+"ogr3d_model::Model" = "struct { .. }"
+"ogr3d_model::Model::fingerprint" = "fn(&self, program: &str) -> Option<String>"
+"ogr3d_model::Model::notices" = "fn(&self) -> &[Notice]"
+"ogr3d_model::Model::programs" = "fn(&self) -> impl Iterator<Item = &str>"
+"ogr3d_model::Model::value" = "fn(&self) -> &Value"
+"ogr3d_model::Notice" = """
+struct { name: &'static str, at: String, what: String, stops: bool } is Clone, Debug, Eq, PartialEq"""
+"ogr3d_model::Value" = """
+enum { Empty, YesNo(bool), Whole(i64), Number(f64), Text(String), List(Vec<Value>), Record(BTreeMap<String, Value>) } is Clone, Debug, PartialEq"""
+"ogr3d_model::Value::get" = "fn(&self, name: &str) -> &Value"
+"ogr3d_model::Value::list" = "fn(&self) -> &[Value]"
+"ogr3d_model::Value::text" = "fn(&self) -> Option<&str>"
+"ogr3d_model::read" = '''
+fn(text: &[u8]) -> Result<Model, Error>
+Errors: If it is not a model, it is not well written, it is of a later version of the format or it has something that is not known. It says what and where.
+'''
 
 # ---- the terrain
 

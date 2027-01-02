@@ -11,7 +11,7 @@ from ogr3d_core.notices import Amount, Level, Refused, Wording
 
 NO_ANCHOR = Wording("example_anchors.no_anchor", Level.REFUSES, "There is no anchor called {name}.", "Look at its name.")
 
-_ONE = {"name": kinds.text(must=True), "head": kinds.point(must=True), "where": kinds.faces(), "steel": kinds.material(),
+_ONE = {"name": kinds.text(must=True, counts=False), "head": kinds.point(must=True), "where": kinds.faces(), "steel": kinds.material(),
         "length": kinds.number("length", above=0.0)}
 _CHANGES = {"head": kinds.point(), **{name: _ONE[name] for name in ("where", "steel", "length")}}
 DATA = kinds.record({"method": kinds.choice("simple", "refined", start="simple"), "anchors": kinds.many(kinds.record(_ONE), start=())})

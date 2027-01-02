@@ -134,9 +134,19 @@ class Addon:
         return mine.data if mine else kinds.admit(self.data.of, {}, ())
 
 
+def keeps(program: Addon, data: Record) -> Program:
+    """``data``, which are of ``program``, as they go in a model, with what each one is."""
+    shape = program.data or Shape(Kind("record"))
+    return Program(shape.version, tuple(sorted(program.groups)), shape.of, data)
+
+
 def _look_at(shape: object) -> None:
     if not isinstance(shape, Shape) or not isinstance(shape.of, Kind) or shape.of.kind != "record":
         raise ValueError("its data are a Shape of a record")
+    try:
+        kinds.read_kind(kinds.write_kind(shape.of), ())
+    except Refused as error:
+        raise ValueError(f"its data are described with something that only a project has: {error}") from None
     if type(shape.version) is not int or shape.version < 1:
         raise ValueError("the version of some data is 1, 2...")
 
@@ -199,7 +209,7 @@ def fitted(program: Addon, model: Model, who: str) -> tuple[Model, tuple[Notice,
         if passed(shape, mine.version, mine.is_, where):
             where = (*where, ("data", None))
             data = converted(shape, mine.version, mine.is_, data, where, where)
-        programs[program.name] = Program(shape.version, program.needs, shape.of, data)
+        programs[program.name] = keeps(program, data)
     for name, shape in program.groups.items():
         version, is_ = groups.get(name) or (shape.version, shape.of)  # if no material has it there is nothing to look at
         if passed(shape, version, is_, (("groups", name),)):

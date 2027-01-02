@@ -35,6 +35,8 @@ _SAYS = {
     "identity": "letter*", "fixed": "value*", "sha256": "", "map": "of*", "groups": "", "is": "", "data": "",
 }
 _ALL_SAY = ("must", "start", "counts", "since")
+#: The last ones of ``_SAYS``, which a program cannot use.
+_ONLY_COMMON = ("identity", "fixed", "sha256", "map", "groups", "is", "data")
 
 #: Up to here, a number of 64 bits has every whole number.
 _MOST_WHOLE = 2**53
@@ -130,13 +132,13 @@ class Kind:
         for name in ("must", "counts", "round"):
             if type(getattr(self, name)) is not bool:
                 raise ValueError(f"{name} is True or False")
-        if type(self.since) is not int or self.since < 1:
+        if type(self.since) is not int or not 1 <= self.since <= _MOST_WHOLE:
             raise ValueError("since is a version: 1, 2...")
-        if self.quantity and self.quantity not in form.common()["quantities"]:
+        if type(self.quantity) is not str or self.quantity and self.quantity not in form.common()["quantities"]:
             raise ValueError(f"there is no quantity {self.quantity!r}")
         if self.lines not in ("one", "many"):
             raise ValueError("lines is one or many")
-        if self.axes not in (2, 3):
+        if type(self.axes) is not int or self.axes not in (2, 3):
             raise ValueError("axes is 2 or 3")
         if len(set(self.options)) != len(self.options) or not all(type(one) is str for one in self.options):
             raise ValueError("options are different texts")
@@ -157,7 +159,7 @@ class Kind:
         for name in ("least", "most", "above", "below"):
             limit = getattr(self, name)
             if limit is not None:
-                if type(limit) not in (int, plain) or not math.isfinite(limit):
+                if type(limit) not in (int, plain) or not math.isfinite(limit) or plain is int and abs(limit) > _MOST_WHOLE:
                     raise ValueError(f"{name} is not a number that it can have")
                 object.__setattr__(self, name, plain(limit))
         if None not in (self.least, self.above) or None not in (self.most, self.below):
@@ -185,20 +187,27 @@ def write_kind(kind: Kind) -> dict[str, object]:
     return said
 
 
-def read_kind(said: object, where: Where) -> Kind:
-    """What :func:`write_kind` gives, back. Raises ``Refused`` if it is not understood."""
+def read_kind(said: object, where: Where, common: bool = False) -> Kind:
+    """What :func:`write_kind` gives, back. Raises ``Refused`` if it is not understood.
+    ``common`` is that it is of what every project has, and not of a program."""
     try:
-        given = dict(said)
+        given = {**said}
+        known = _SAYS[given["kind"]].replace("*", "").split()
+        if not given.keys() <= {"kind", *known, *_ALL_SAY} or not common and given["kind"] in _ONLY_COMMON:
+            raise ValueError("it says what it is not")
         if "options" in given:
+            if type(given["options"]) is not list:
+                raise ValueError("the options are not a list")
             given["options"] = tuple(given["options"])
+            "".join(given["options"]).encode("utf-8")
         if "of" in given:
-            given["of"] = read_kind(given["of"], where)
+            given["of"] = read_kind(given["of"], where, common)
         if "fields" in given:
-            given["fields"] = tuple((name, read_kind(one, where)) for name, one in given["fields"].items())
+            given["fields"] = tuple((name, read_kind(one, where, common)) for name, one in given["fields"].items())
         return Kind(**given)
     except Refused:
         raise
-    except (TypeError, ValueError, AttributeError):
+    except (TypeError, ValueError, AttributeError, LookupError):
         raise Refused(notices.UNKNOWN_KIND.notice(where, value=shown(said))) from None
 
 
@@ -293,7 +302,7 @@ def label(name: str) -> str:
 
 def _identity(what: str, value: object, where: Where) -> str:
     """In a project, what names something is its identity: a letter and a number."""
-    if not isinstance(value, str) or not re.fullmatch(f"{_LETTER[what]}[1-9][0-9]*", value):
+    if not isinstance(value, str) or not re.fullmatch(f"{_LETTER[what]}[1-9][0-9]{{0,15}}", value):  # up to _MOST_WHOLE
         raise Refused(notices.NOT_AN_IDENTITY.notice(where, value=shown(value)))
     return value
 
@@ -426,12 +435,12 @@ def _list(kind: Kind, value: object, where: Where, how: _How) -> tuple[object, .
 
 
 def _record(kind: Kind, value: object, where: Where, how: _How) -> Record:
-    names = tuple(name for name, _ in kind.fields)
+    names = dict(kind.fields)
     if not isinstance(value, Mapping):
-        raise Refused(notices.NOT_A_RECORD.notice(where, value=shown(value), names=names))
+        raise Refused(notices.NOT_A_RECORD.notice(where, value=shown(value), names=tuple(names)))
     for name in value:
         if name not in names:
-            raise Refused(notices.UNKNOWN_FIELD.notice(where, name=str(name), names=names))
+            raise Refused(notices.UNKNOWN_FIELD.notice(where, name=str(name), names=tuple(names)))
     found = {}
     for name, one in kind.fields:
         given, way = value.get(name), (*where, (label(name), None))
@@ -504,7 +513,7 @@ _ADMIT = {"number": _number, "whole": _whole, "yes_no": _yes_no, "text": _text, 
 
 @cache
 def _place(name: str) -> Kind:
-    return read_kind(form.common()["places"][name], ())
+    return read_kind(form.common()["places"][name], (), common=True)
 
 
 def one_of(where: Where, name: int | str) -> Where:

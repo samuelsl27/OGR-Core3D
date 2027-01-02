@@ -87,7 +87,7 @@ class TestOneAfterTheOther:
     def test_what_the_other_one_uses_is_known(self):
         # RF-58: from what it left written
         with _of_anchors() as one, project.open(ROCKS, one.path) as two:
-            assert review.uses(two.model, "example_anchors") == {"p2", "m2", "unit_weight", "example_strength"}
+            assert review.uses(two.model, "example_anchors") == {"p2", "m2", "example_strength"}
             said, = two.do("piece.remove", piece="Muro")
             assert said.name == "left_without" and "Programs «example_anchors», data, anchors 1, where, pieces 1" in said.text()
             # and a material that only the other one uses is not one too many

@@ -116,7 +116,7 @@
     "programs": {"kind": "map", "must": true, "start": null, "counts": true, "since": 1, "of":
       {"kind": "record", "must": true, "start": null, "counts": true, "since": 1, "fields": {
         "version": {"kind": "whole", "least": 1, "most": null, "must": true, "start": null, "counts": false, "since": 1},
-        "needs": {"kind": "list", "least": 0, "most": null, "must": true, "start": null, "counts": false, "since": 1, "of":
+        "groups": {"kind": "list", "least": 0, "most": null, "must": true, "start": null, "counts": false, "since": 1, "of":
           {"kind": "text", "lines": "one", "must": true, "start": null, "counts": false, "since": 1}},
         "is": {"kind": "is", "must": true, "start": null, "counts": false, "since": 1},
         "data": {"kind": "data", "must": true, "start": null, "counts": true, "since": 1}

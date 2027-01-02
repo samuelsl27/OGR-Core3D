@@ -27,12 +27,14 @@ __all__: list[str] = []  # for this repository only: not promised
 _WIDTH = 120
 #: How the copy of a file is called inside a project: its identity, and letters that any system can write.
 _INSIDE = re.compile(r"files/(f\d+)_[A-Za-z0-9.-]*")
+#: How many lists and records can be one inside another, which is what the engine reads.
+_DEEPEST = 127
 
 
 @cache
 def common() -> Kind:
     """What every project has."""
-    return kinds.read_kind(form.common()["model"], ())
+    return kinds.read_kind(form.common()["model"], (), common=True)
 
 
 def write(model: Model, program: str, version: str) -> str:
@@ -53,7 +55,7 @@ def parts(model: Model) -> dict[str, object]:
 def _plain(kind: Kind, value: object, model: Model) -> object:
     """A part of the model with only what JSON has. What is empty is not there."""
     if kind.kind == "record":
-        said = {name: _plain(one, getattr(value, _attribute(value, name)), model) for name, one in kind.fields
+        said = {name: _plain(one, datum(value, name), model) for name, one in kind.fields
                 if one.kind != "data"}
         if dict(kind.fields).keys() >= {"is", "data"}:
             said["data"] = kinds.plain(value.is_, value.data)
@@ -69,9 +71,12 @@ def _plain(kind: Kind, value: object, model: Model) -> object:
     return None if value is None else kinds.plain(kind, value)
 
 
-def _attribute(thing: object, name: str) -> str:
-    """``from`` and ``is`` are words of Python: there they end in ``_``."""
-    return name if hasattr(thing, name) else f"{name}_"
+def datum(thing: object, name: str) -> object:
+    """What ``thing`` has with that name. ``from`` and ``is`` are words of Python: in a thing
+    of the model they end in ``_``."""
+    if isinstance(thing, Record):
+        return thing[name]
+    return getattr(thing, name if hasattr(thing, name) else f"{name}_")
 
 
 def _lay(value: object, indent: int, before: int) -> str:
@@ -214,7 +219,7 @@ def _json(text: str) -> object:
     number and a name that is twice, of which it keeps the last one: here they are not."""
     try:
         try:
-            return json.loads(text, parse_float=_number, parse_int=_whole, parse_constant=_number, object_pairs_hook=_once)
+            said = json.loads(text, parse_float=_number, parse_int=_whole, parse_constant=_number, object_pairs_hook=_once)
         except _NotRead:  # what comes after it has not been looked at yet, and may be badly written
             json.loads(text, parse_float=len, parse_int=len, parse_constant=len)
             raise
@@ -224,6 +229,12 @@ def _json(text: str) -> object:
         raise Refused(notices.NOT_WELL_WRITTEN.notice((("line", 1),))) from None
     except _NotRead:
         raise Refused(_what_is_not_read(text)) from None
+    inside = [said]
+    for _ in range(_DEEPEST + 1):
+        inside = [each for one in inside if isinstance(one, (list, dict)) for each in (one.values() if isinstance(one, dict) else one)]
+        if not inside:
+            return said
+    raise Refused(notices.NOT_WELL_WRITTEN.notice((("line", 1),)))
 
 
 def _number(said: str) -> float:
@@ -233,10 +244,10 @@ def _number(said: str) -> float:
     return number
 
 
-def _whole(said: str) -> int:
+def _whole(said: str) -> int | float:
     if len(said) > 300:  # the greatest number that fits has 309
         _number(said)
-    return int(said)
+    return int(said) if said != "-0" else -0.0
 
 
 def _once(pairs: list[tuple[str, object]]) -> dict[str, object]:

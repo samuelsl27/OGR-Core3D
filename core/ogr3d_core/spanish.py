@@ -327,7 +327,6 @@ ES = {
     "material": "material",
     "materials": "materiales",
     "name": "nombre",
-    "needs": "lo que necesita",
     "notice": "aviso",
     "origin": "origen",
     "piece": "pieza",

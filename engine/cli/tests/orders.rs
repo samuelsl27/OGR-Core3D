@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Samuel Sáez López
 
-//! Spec 001, T12 (RF-2, RF-3, RF-5, RF-6): the program itself, as whoever uses
-//! it runs it.
+//! Spec 001, T12 (RF-2, RF-3, RF-5, RF-6), and spec 002, T47 (RF-11, RF-52): the
+//! program itself, as whoever uses it runs it.
 
 use std::ffi::OsStr;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::{env, fs};
 
@@ -88,12 +88,68 @@ fn a_file_that_is_not_there_is_explained() {
     assert_eq!(error, "ogr3d: no está.txt: there is no such file\n");
 }
 
+/// The examples that the programs have, which are made with Python.
+fn example(name: &str) -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../core/ogr3d_core/examples/made").join(name)
+}
+
+/// What `model` says of a project, line by line, and its fingerprint apart.
+fn model(file: &Path) -> (Vec<String>, String) {
+    let (code, said, error) = run(&[OsStr::new("model"), file.as_os_str()]);
+    assert_eq!((code, error.as_str()), (0, ""));
+    let (prints, rest): (Vec<_>, Vec<_>) = said.lines().partition(|line| line.starts_with("fingerprint for "));
+    assert_eq!(prints.len(), 1, "{said}");
+    (rest.into_iter().map(Into::into).collect(), prints[0].into())
+}
+
+#[test]
+fn model_says_what_each_example_has() {
+    let mut all = Vec::new();
+    // as the script of each one says
+    for (name, program, origin, pieces, materials, copies) in [
+        ("slope_stability.exs", "example_slope", "680000.0;4160000.0", 6, 3, 1),
+        ("rockfall.exr", "example_rockfall", "none", 3, 2, 1),
+        ("runout.exm", "example_runout", "none", 2, 1, 1),
+        ("stress_strain.exd", "example_stress", "none", 3, 3, 0),
+    ] {
+        let (said, print) = model(&example(name));
+        let wanted = [
+            "format: 1".to_string(),
+            format!("saved by: {program} 0.1.0"),
+            format!("origin: {origin}"),
+            format!("pieces: {pieces}"),
+            format!("materials: {materials}"),
+            format!("copies of files: {copies}"),
+            "not looked at: whether a copy is damaged, and whether two things have the same name".to_string(),
+        ];
+        assert_eq!(said, wanted, "{name}");
+        let print = print.strip_prefix(&format!("fingerprint for {program}: ")).unwrap().to_string();
+        assert!(print.len() == 64 && print.bytes().all(|one| one.is_ascii_hexdigit()), "{print}");
+        all.push(print);
+    }
+    all.dedup();
+    assert_eq!(all.len(), 4);
+}
+
+#[test]
+fn what_is_not_a_project_says_why() {
+    for (file, why) in [
+        (example("slope_stability.py"), "it is not a project of these programs"),
+        (example("no está.exs"), "there is no such file"),
+        (example(""), "there is no such file"),
+    ] {
+        let (code, said, error) = run(&[OsStr::new("model"), file.as_os_str()]);
+        assert_eq!((code, said.as_str()), (1, ""));
+        assert_eq!(error, format!("ogr3d: {}: {why}\n", file.display()));
+    }
+}
+
 #[test]
 fn an_order_that_does_not_exist_teaches_the_ones_that_do() {
-    for orders in [&[][..], &["fly"], &["probe"], &["probe", "a", "b"], &["version", "x"]] {
+    for orders in [&[][..], &["fly"], &["probe"], &["probe", "a", "b"], &["model"], &["version", "x"]] {
         let (code, said, error) = run(orders);
         assert_eq!((code, said.as_str()), (2, ""), "{orders:?}");
-        assert!(error.contains("ogr3d probe <file>"), "{error}");
+        assert!(error.contains("ogr3d probe <file>") && error.contains("ogr3d model <file>"), "{error}");
     }
     let (code, said, _) = run(&["--help"]);
     assert!(code == 0 && said.contains("ogr3d version"), "{said}");

@@ -181,18 +181,29 @@ Lo que se vio al hacer el bloque, para las que siguen:
 
 ## 9. La huella y el motor
 
-- [ ] **T43** La huella del modelo, en Python. RF-51
+- [x] **T43** La huella del modelo, en Python. RF-51
   - Hecho cuando: cambiando uno a uno todos los datos de los cuatro ejemplos, cambia solo con los que cuentan; y no cambia por un nombre, un color, las unidades en que se ve, los datos de otro programa ni un formato posterior.
-- [ ] **T44** El motor lee el modelo. RF-52, RF-53
+- [x] **T44** El motor lee el modelo. RF-52, RF-53
   - Hecho cuando: lee los cuatro ejemplos, y una prueba compara con Python dato a dato y dice en qué se diferencian.
-- [ ] **T45** El motor aplica los límites, y lee los datos de los programas y las versiones anteriores. RF-6, RF-53, RF-57, RF-58
+- [x] **T45** El motor aplica los límites, y lee los datos de los programas y las versiones anteriores. RF-6, RF-53, RF-57, RF-58
   - Hecho cuando: con los casos de T11, T12 y T13 dice lo mismo que Python.
-- [ ] **T46** La huella, en el motor. RF-51, RF-53
+- [x] **T46** La huella, en el motor. RF-51, RF-53
   - Hecho cuando: es la misma que la de Python en los cuatro ejemplos y en los 500 modelos de T37, y SHA-256 da los ejemplos publicados con su norma.
-- [ ] **T47** `ogr3d model`. RF-11, RF-52
+- [x] **T47** `ogr3d model`. RF-11, RF-52
   - Hecho cuando: sin Python a la vista, abre los cuatro ejemplos, dice qué llevan y la huella de cada programa, y avisa de que no ha mirado si las copias están dañadas.
-- [ ] **T48** Unos treinta archivos malos, iguales para los dos lectores. RF-7, RF-11, RF-53
+- [x] **T48** Unos treinta archivos malos, iguales para los dos lectores. RF-7, RF-11, RF-53
   - Hecho cuando: los dos aceptan y rechazan los mismos, y ninguno se cuelga ni acaba sin decir por qué.
+
+Lo que se vio al hacer el bloque, para las que siguen:
+
+- **Un cambio en el archivo.** De cada programa se guardaba qué propiedades *necesita* para calcular (`needs`). Ahora se guarda qué grupos *usa* (`groups`). Una propiedad puede llegar al cálculo sin ser obligatoria, como la resistencia del ejemplo de tensión y deformación, y con `needs` la huella no notaba que cambiaba. Lo que dice la nota de la T33 sobre `needs` queda superado. `Addon.needs` sigue igual.
+- **El valor de partida de un dato que cuenta no se puede cambiar nunca**, ni su nombre, ni su sitio: cambiaría la huella de modelos que no han cambiado, o daría la misma a dos distintos. Si hace falta, es un dato nuevo. Va en el documento del formato (T50).
+- El nombre de un apoyo, de una fuente o de un anclaje no cuenta para la huella. El programa lo dice con `counts=False` al describir el dato.
+- Cómo se saca la huella, letra a letra, está al principio de `engine/model/src/fingerprint.rs`. De ahí sale lo que pide la T50.
+- El motor pide ahora `serde_core` directamente. Ya venía dentro con `serde_json` y está en `THIRD_PARTY.md`: no entra nada nuevo.
+- **Preparar el lector del motor sacó fallos del de Python**, ya corregidos. Con algunos proyectos escritos a mano acababa con un error suyo, sin decir qué pasaba: una clase de dato que un programa no puede usar, los ejes de un punto con decimales, media letra en una opción, una identidad de miles de cifras, cientos de listas una dentro de otra, o una copia que dice estar en un sitio imposible.
+- Los dos lectores se han comparado, además, con unos 28 000 modelos y 31 000 archivos estropeados al azar. Quedan tres diferencias, a propósito. Python no abre un proyecto si una copia trae más de lo que dice, ni si no cabe en el disco; el motor no saca las copias, y lo dice. Y que dos cosas se llamen igual solo lo mira Python, que es donde está la regla de las mayúsculas y los acentos.
+- Los archivos malos están en `tests/test_engine_opens_v012.py`, hechos byte a byte: 45 que no se abren y 11 que sí.
 
 ## 10. Cerrar
 

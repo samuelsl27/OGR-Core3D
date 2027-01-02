@@ -284,7 +284,7 @@ def _unpack(whole: zipfile.ZipFile, entry: zipfile.ZipInfo | None, one: File, de
         return
     try:
         source = _unpacked(whole, entry)
-    except zipfile.BadZipFile:  # what is written just before it is spoilt
+    except (zipfile.BadZipFile, ValueError):  # what is written just before it is spoilt, or where it is
         desk.damaged.add(one.sha256)
         return
     with source:

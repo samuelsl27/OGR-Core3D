@@ -114,11 +114,11 @@ class Group(NamedTuple):
 
 
 class Program(NamedTuple):
-    """What a program keeps in the project. ``needs`` are the properties and the groups
-    that it asks each material for, ``is_``, what each datum is, and ``data``, the data."""
+    """What a program keeps in the project. ``groups`` are the names of the groups of
+    properties that it uses, ``is_``, what each datum is, and ``data``, the data."""
 
     version: int
-    needs: tuple[str, ...]
+    groups: tuple[str, ...]
     is_: Kind
     data: Record
 

@@ -38,7 +38,7 @@ def small(backwards: bool = False) -> Model:
     one, _ = model.add(one, second)
     data = kinds.admit(SLOPE, {"supports": [{"where": {"pieces": ["p2"], "dip": (60, 90), "facing": "up"}}]}, ())
     return one._replace(groups=Record(described), programs=Record({
-        "example_slope": Program(1, ("unit_weight", "example_strength"), SLOPE, data)}))
+        "example_slope": Program(1, ("example_drainage", "example_strength"), SLOPE, data)}))
 
 
 #: The program that the data of :func:`small` are of.

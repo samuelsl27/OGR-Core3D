@@ -141,7 +141,7 @@ class TestKind:
         assert kinds.write_kind(kinds.number("angle", least=0.0)) == {"kind": "number", "quantity": "angle", "least": 0.0}
 
     def test_all_that_is_in_the_format_is_known(self):
-        model = kinds.read_kind(form.common()["model"], ())
+        model = kinds.read_kind(form.common()["model"], (), common=True)
         weight = dict(dict(model.fields)["materials"].of.fields)["unit_weight"]
         assert weight == kinds.number("unit_weight", least=0.0)
 

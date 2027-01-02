@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 Samuel Sáez López
-"""0.1.2 (spec 002, T37; RF-2, RF-39, RF-42, RF-44): 500 projects that are made with orders
-given by chance, always the same ones, from Python and with nothing of the window. To save
-and open them, to undo them to the beginning and do them again, and to repeat their script
-in another folder give the same model, and the same steps."""
+"""0.1.2 (spec 002, T37 and T46; RF-2, RF-39, RF-42, RF-44, RF-51 to RF-53): 500 projects
+that are made with orders given by chance, always the same ones, from Python and with nothing
+of the window. To save and open them, to undo them to the beginning and do them again, and to
+repeat their script in another folder give the same model, and the same steps. The engine
+reads the same in all of them, and gives the same fingerprint."""
 from __future__ import annotations
 
 import json
@@ -13,15 +14,17 @@ import tempfile
 import unittest.mock
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from functools import cache
 from pathlib import Path
 
 import _by_chance
+from _engine_model import data, differences, engine, fingerprints, python
 from _notices import caught
-from ogr3d_core import orders, project
+from ogr3d_core import fingerprint, orders, project, written
 from ogr3d_core.orders import of_notices, of_program
 
 
-def _a_hundred(first: int) -> Counter:
+def _a_hundred(first: int) -> tuple[Counter, list[str]]:
     done = subprocess.run([sys.executable, _by_chance.__file__, str(first), str(first + 100)], capture_output=True,
                           encoding="utf-8", stdin=subprocess.DEVNULL, timeout=300)
     assert done.returncode == 0, done.stderr
@@ -33,15 +36,33 @@ def _a_hundred(first: int) -> Counter:
     every = {*orders.common(), *of_program(_by_chance.ANCHORS), *of_notices(lambda model: ())}
     assert count["projects"] == 100 and every <= count.keys(), every - count.keys()
     assert count["steps"] > 500 and count["together"] > 50 and count["files"] > 50, count
-    return count
+    return count, found["models"]
+
+
+@cache
+def _five_hundred() -> tuple[Counter, list[str]]:
+    # five processes at once: the runner does not split a file, and one after the other is half a minute
+    with ThreadPoolExecutor(5) as several:
+        found = list(several.map(_a_hundred, range(0, 500, 100)))
+    return sum((count for count, _ in found), Counter()), [one for _, models in found for one in models]
 
 
 class TestFiveHundred:
     def test_all_of_them(self):
-        # five processes at once: the runner does not split a file, and one after the other is half a minute
-        with ThreadPoolExecutor(5) as several:
-            count = sum(several.map(_a_hundred, range(0, 500, 100)), Counter())
+        count, _ = _five_hundred()
         assert count["projects"] == 500
+
+    def test_the_engine_reads_the_same_and_gives_the_same_fingerprint(self):
+        _, texts = _five_hundred()
+        different = set()
+        for number, (text, theirs) in enumerate(zip(texts, engine(texts), strict=True)):
+            ours = python(text)
+            assert ours == data(theirs), f"{number}:\n{differences(ours, data(theirs))}"
+            one = written.read(text).model
+            assert fingerprints(theirs) == {name: fingerprint.of(one, kept) for name, kept in one.programs.items()}, number
+            different.update(fingerprints(theirs).values())
+        # not all of them have something of the program, and those that have are not the same
+        assert len(texts) == 500 and len(different) > 250, len(different)
 
 
 class TestThatItSeesIt:

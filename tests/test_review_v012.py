@@ -102,7 +102,7 @@ class TestStrangers:
 
     def test_it_is_known_what_they_use(self):
         one = small()
-        assert review.uses(one, "example_slope") == {"p2", "unit_weight", "example_strength"}
+        assert review.uses(one, "example_slope") == {"p2", "example_drainage", "example_strength"}
         assert review.users(one, "p2") == (((("programs", "example_slope"), ("data", None), ("supports", 1), ("where", None), ("pieces", 1)), ()),)
         assert review.users(one, "m1") == (((("pieces", "Suelo"), ("material", None)), ("p2",)),)
         assert review.users(one, "f1") == (((("pieces", "Terreno"), ("file", None)), ("p1",)),)

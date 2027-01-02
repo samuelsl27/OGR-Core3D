@@ -17,7 +17,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import NamedTuple
 
-from . import addon, archive, form, kinds, notices, orders, review, script, units, written
+from . import addon, archive, fingerprint, form, kinds, notices, orders, review, script, units, written
 from . import model as models
 from .addon import Addon
 from .archive import Desk, Mark
@@ -145,6 +145,13 @@ class Project:
         not stop the calculation can be accepted by its name, with ``notice.accept``, and told
         again with ``notice.restore``. It comes back by itself if it is about something else."""
         return Check(*(review.together(those) for those in review.accepted(self._model, self._look(self._model))))
+
+    def fingerprint(self) -> str:
+        """A text of 64 letters that changes if anything changes that reaches the calculation
+        of its program, like the origin or the order of the pieces. It is the same whatever the
+        names, the colors, the comments, the units it is seen in and what is of other programs.
+        The engine gives the same one from the file, without Python."""
+        return fingerprint.of(self._model, addon.keeps(self._program, self.data))
 
     def script(self, language: str = "en") -> str:
         """What has been done since it was made or opened, and has not been undone, as a

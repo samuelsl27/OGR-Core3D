@@ -36,14 +36,14 @@ def _sets(program: str, one: str, each: dict[str, Kind]) -> Order:
 _STRENGTH = Shape(kinds.record({"cohesion": kinds.number("pressure", least=0.0),
                                 "friction_angle": kinds.number("angle", least=0.0, below=90.0)}))
 
-_SUPPORT = {"name": kinds.text(must=True), "where": kinds.faces(must=True), "length": kinds.number("length", above=0.0, must=True)}
+_SUPPORT = {"name": kinds.text(must=True, counts=False), "where": kinds.faces(must=True), "length": kinds.number("length", above=0.0, must=True)}
 SLOPE = Addon(
     "example_slope", "0.1.0", ".exs", python="ogr3d_core.examples.programs.SLOPE",
     data=Shape(kinds.record({"supports": _list_of(_SUPPORT)})),
     orders=(_adds("example_slope", "support", "supports", _SUPPORT),),
     groups={"example_strength": _STRENGTH}, needs=("unit_weight", "example_strength"))
 
-_SOURCE = {"name": kinds.text(must=True), "line": kinds.many(kinds.point(must=True), least=2, must=True),
+_SOURCE = {"name": kinds.text(must=True, counts=False), "line": kinds.many(kinds.point(must=True), least=2, must=True),
            "rocks": kinds.whole(least=1, must=True)}
 ROCKFALL = Addon(
     "example_rockfall", "0.1.0", ".exr", python="ogr3d_core.examples.programs.ROCKFALL",
