@@ -11,7 +11,7 @@ from collections.abc import Collection, Iterable, Iterator, Sequence
 
 from . import kinds, notices, written
 from .kinds import Where
-from .model import AcceptedAbout, Material, Model, find, local, weights
+from .model import WEIGHTS, AcceptedAbout, Material, Model, find, local, weights
 from .notices import Amount, Level, Notice, Size, Way, Words, said
 
 __all__: list[str] = []  # for this repository only: not promised
@@ -20,8 +20,6 @@ __all__: list[str] = []  # for this repository only: not promised
 _NAMED = ("files", "materials", "pieces")
 #: The roles of the pieces that are made of a material.
 _OF_A_MATERIAL = ("body", "layer")
-#: The properties that are in no group, in the order in which :func:`model.weights` gives them.
-_WEIGHTS = ("unit_weight", "saturated_unit_weight")
 
 #: A place of a model, and the identity of what it is in, if it has one.
 type Place = tuple[Where, tuple[str, ...]]
@@ -71,6 +69,19 @@ def impossible(model: Model) -> tuple[Notice, ...]:
     return tuple(found)
 
 
+def apart(found: Iterable[Notice], program: str, groups: Collection[str]) -> tuple[Notice, ...]:
+    """``found``, where what is wrong in the data of another program, or in a group that is
+    not among ``groups``, only warns: it does not get to the calculation of ``program``, and
+    cannot be put right with it."""
+    def is_of_another(where: Where) -> bool:
+        (kind, name), *more = where or ((None, None),)
+        return kind == "programs" and name != program or bool(more) and more[0][0] == "groups" and more[0][1] not in groups
+
+    other = notices.WRONG_IN_ANOTHER
+    return tuple(one._replace(name=other.name, level=other.level, how=other.how, several="") if is_of_another(one.where) else one
+                 for one in found)
+
+
 def damaged(model: Model, those: Collection[str]) -> tuple[Notice, ...]:
     """The files of ``model`` whose copy is damaged: ``those`` are the SHA-256 of what should
     be there and is not. With any of them it is not calculated."""
@@ -80,7 +91,7 @@ def damaged(model: Model, those: Collection[str]) -> tuple[Notice, ...]:
 def unfinished(model: Model, needs: Collection[str]) -> tuple[Notice, ...]:
     """What is still to be said before calculating: the material of a piece that has to have
     one, and what the calculation ``needs`` of each material that a piece uses. They are
-    properties, or whole groups of them."""
+    properties, or whole groups of them, as :class:`addon.Addon` says."""
     found = [notices.NO_MATERIAL.notice((("pieces", called(one)),), (one.id,)) for one in model.pieces
              if one.role in _OF_A_MATERIAL and one.material is None]
     used = {one.material for one in model.pieces}
@@ -93,13 +104,17 @@ def unfinished(model: Model, needs: Collection[str]) -> tuple[Notice, ...]:
 
 def _empty(one: Material, need: str) -> Iterator[Where]:
     """Where it is empty what is needed of a material."""
-    if need in _WEIGHTS:
-        if weights(one)[_WEIGHTS.index(need)] is None:
+    group, _, each = need.partition(".")
+    if need in WEIGHTS:
+        if weights(one)[WEIGHTS.index(need)] is None:
             yield ((kinds.label(need), None),)
-    elif need not in one.groups:
-        yield (("groups", need),)
+    elif each:
+        if group not in one.groups or one.groups[group][each] is None:
+            yield (("groups", group), (kinds.label(each), None))
+    elif group not in one.groups:
+        yield (("groups", group),)
     else:
-        yield from ((("groups", need), (kinds.label(name), None)) for name, value in one.groups[need].items() if value is None)
+        yield from ((("groups", group), (kinds.label(name), None)) for name, value in one.groups[group].items() if value is None)
 
 
 def called(thing: object) -> str:
@@ -151,7 +166,9 @@ def _one_of(those: list[Notice]) -> Notice:
             values[name] = value
     what, how, places = first.several, first.how, _ways(those)
     if not what or not places or not set(_GAP.findall(what + how)) <= {*values, "places"}:
-        what, how, places = notices.IN_SEVERAL.what, notices.IN_SEVERAL.how, those
+        what, places = notices.IN_SEVERAL.what, those
+        if first.name != notices.WRONG_IN_ANOTHER.name:  # of which there are several things to say, and only one way to go on
+            how = notices.IN_SEVERAL.how
     values["places"] = first_ones(places)
     return first._replace(what=what, how=how, where=(), about=tuple(dict.fromkeys(one for each in those for one in each.about)),
                           values=tuple(sorted(values.items())))
@@ -173,9 +190,11 @@ def about_what(one: Notice) -> tuple[AcceptedAbout, ...]:
     """What ``one`` is about and with which values, as it is kept when it is accepted. It has
     neither its name, which can change, nor a place in a list, nor the text of the notice.
     What is of a program, and has no identity, goes by the name of the program."""
+    program, those = one.name.rpartition(".")[0], one.about or (str(one.where[0][1]) if one.where else "",)
     way = [f"{kind} {name}" if isinstance(name, str) else kind for kind, name in one.where[1:]]
+    if program and not one.about:  # one that the program has given
+        way, those = [*(kind for kind, _ in one.where[:1]), *way], (program,)
     values = ", ".join([*way, *(f"{name} = {_exact(value)}" for name, value in one.values)])
-    those = one.about or (str(one.where[0][1]) if one.where else "",)
     return tuple(AcceptedAbout(_plain(each), _plain(values)) for each in those)
 
 
@@ -217,7 +236,7 @@ def doubtful(model: Model) -> tuple[Notice, ...]:
     found = []
     for one in model.materials:
         where, above, below = ("materials", called(one)), one.unit_weight, one.saturated_unit_weight
-        found += [notices.ZERO_WEIGHT.notice((where, (kinds.label(name), None)), (one.id,)) for name in _WEIGHTS
+        found += [notices.ZERO_WEIGHT.notice((where, (kinds.label(name), None)), (one.id,)) for name in WEIGHTS
                   if getattr(one, name) == 0.0]
         if above is not None and below is not None and 0.0 < below < above:
             found.append(notices.LIGHTER_BELOW.notice((where,), (one.id,), above=Amount(above, "unit_weight"),
@@ -268,10 +287,10 @@ def users(model: Model, identity: str) -> tuple[Place, ...]:
 
 
 def uses(model: Model, program: str) -> set[str]:
-    """What the data of ``program`` use: identities, properties and groups. It is known
-    from what it left written, and the program is not needed."""
+    """What ``program`` uses: the identities that its data name, and the properties and the
+    groups that it needs. It is known from what it left written, and it is not needed."""
     kept = model.programs[program]
-    return kinds.named(kept.is_, kept.data) | set(kept.needs)
+    return kinds.named(kept.is_, kept.data) | {need.partition(".")[0] for need in kept.needs}
 
 
 def strangers(model: Model, programs: Collection[str], groups: Collection[str]) -> tuple[Notice, ...]:

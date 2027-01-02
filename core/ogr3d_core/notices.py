@@ -311,6 +311,17 @@ OLDER_FORMAT = Wording("older_format", Level.TELLS, "It is in version {found} of
 FORMAT_PASSED = Wording("format_passed", Level.TELLS, "It has gone from version {found} of the format to version {known}, and the "
                         "programs that only read earlier ones will not open it.", "They need a later version of the program.")
 
+# what a program keeps in a project that comes from another version of it
+
+LATER_SHAPE = Wording("later_shape", Level.REFUSES, "It is in version {found}, and this program reads up to version {known}.",
+                      "Open it with a later version of the program.")
+ANOTHER_SHAPE = Wording("another_shape", Level.REFUSES, "It is called like something of this program, in the same version, and it is "
+                        "not the same.", "It was saved with {who}: open it with that one.")
+NOT_CONVERTED = Wording("not_converted", Level.REFUSES, "It is in version {found}, and it could not be put in version {known}.",
+                        "It was saved with {who}: open it with that one, or look for an earlier copy.")
+CONVERTED = Wording("converted", Level.TELLS, "It was in version {found}, and here it has been put in version {known}. When it is "
+                    "saved, what only reads earlier ones will not open it.", "To keep it also as it is, save it with another name.")
+
 # what an order leaves to be done
 
 LEFT_WITHOUT = Wording("left_without", Level.WARNS, "It was being used, and now it is missing in: {places}.",
@@ -335,6 +346,10 @@ DAMAGED_COPY = Wording("damaged_copy", Level.STOPS, "Its copy is damaged, and is
                        "Bring the same file again in its place. If you do not have it, look for an earlier copy of the project.",
                        "{count} copies are damaged, and are not the files that were brought: {places}.")
 NOT_THERE = Wording("not_there", Level.STOPS, "{name} is not in the project.", "Choose another one, or take this out.")
+
+# this one stands for any of them, and says what that one says
+WRONG_IN_ANOTHER = Wording("wrong_in_another", Level.WARNS, "{what}", "It does not get to this calculation. It is put right "
+                           "with the program that it is of.")
 
 # a model that is not finished
 

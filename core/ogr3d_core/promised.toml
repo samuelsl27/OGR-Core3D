@@ -109,7 +109,13 @@ class(title: str, author: str, company: str, comments: str, seen_in: str, origin
 
 # ---- the core: what a program adds
 
-"ogr3d_core.addon.Addon" = "class(name: str, version: str, extension: str) of tuple"
+"ogr3d_core.addon.Addon" = """
+class(name: str, version: str, extension: str, data: Shape | None = None, orders: tuple[Order, ...] = (), groups: Mapping[str, Shape] = mappingproxy({}), needs: tuple[str, ...] = (), check: Callable[[Model, Record], Iterable[Notice]] | None = None) -> None"""
+"ogr3d_core.addon.Addon.kept" = "(self, model: Model) -> Record"
+"ogr3d_core.addon.Order" = """
+class(name: str, takes: Mapping[str, Kind], work: Callable[[Model, Record, dict[str, object]], Mapping[str, object]]) of tuple"""
+"ogr3d_core.addon.Shape" = """
+class(of: Kind, version: int = 1, convert: Callable[[int, dict[str, object]], Mapping[str, object]] | None = None) of tuple"""
 
 # ---- the core: the project
 
@@ -147,6 +153,7 @@ Raises ``Refused``, which says what happens and how to go on, if it cannot be op
 "ogr3d_core.project.Check" = "class(notices: tuple[Notice, ...], accepted: tuple[Notice, ...]) of tuple"
 "ogr3d_core.project.Check.ready" = "(self) -> bool"
 "ogr3d_core.project.Project.check" = "(self) -> Check"
+"ogr3d_core.project.Project.data" = "(self) -> Record"
 
 # ---- the core: the units
 

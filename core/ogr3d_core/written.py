@@ -122,30 +122,30 @@ def read(text: str | bytes) -> Read:
     made["materials"] = tuple(one._replace(groups=_with_its_groups(number, one.groups, made["groups"]))
                               for number, one in enumerate(made["materials"], 1))
     made["accepted"] = tuple(one._replace(about=_made(AcceptedAbout, one.about)) for one in made["accepted"])
-    put = dict(_put(common(), said, found, ())) if found < known else {}
-    made["assumed"] += tuple(Assumed(known, ".".join(way), value) for way, value in put.items())
+    new = dict(put(common(), said, found, ())) if found < known else {}
+    made["assumed"] += tuple(Assumed(known, ".".join(way), value) for way, value in new.items())
     model = Model(**made)
     _check_identities(model)
     _check_places(model)
     told = tuple(notices.ASSUMED.notice(tuple((kinds.label(name), None) for name in way), value=value)
-                 for way, value in put.items())
+                 for way, value in new.items())
     return Read(model, found, given["saved_by"]["program"], given["saved_by"]["version"], told)
 
 
-def _put(kind: Kind, said: object, found: int, way: tuple[str, ...]) -> Iterator[tuple[tuple[str, ...], str]]:
+def put(kind: Kind, said: object, found: int, way: tuple[str, ...]) -> Iterator[tuple[tuple[str, ...], str]]:
     """What a text in version ``found`` of the format does not say and has a value to start
     with: the way to it, without saying which one of a list, and that value. What starts
     empty has not been put."""
     if kind.kind == "record":
         for name, one in kind.fields:
             if said.get(name) is not None:
-                yield from _put(one, said[name], found, (*way, name))
+                yield from put(one, said[name], found, (*way, name))
             elif one.since > found and one.start not in (None, "", ()):
                 value = kinds.plain(one, one.start)
                 yield (*way, name), value if isinstance(value, str) else json.dumps(value)
     elif kind.kind in ("list", "map"):
         for one in said.values() if kind.kind == "map" else said:
-            yield from _put(kind.of, one, found, way)
+            yield from put(kind.of, one, found, way)
 
 
 def _saved_by(said: dict) -> str | Words:

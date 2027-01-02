@@ -194,6 +194,9 @@ class TestWhatIsKept:
 
     def test_it_can_always_be_written(self):
         # a text of a program with a line break, or with half a letter, would spoil the project
-        for where in ((("loads", "a\nb"),), ()):
-            about, = review.about_what(HEAVY.notice(where, what=("x\ud800", 1.5, None)))
-            assert about.id.isprintable() and about.with_ == "what = (x , 1.5, None)"
+        what = ("x\ud800", 1.5, None)
+        assert review.about_what(HEAVY._replace(name="heavy").notice((("loads", "a\nb"),), what=what)) == (
+            AcceptedAbout("a b", "what = (x , 1.5, None)"),)
+        # one of a program goes by its name, and not by that of what it is about, which can change
+        for where, said in (((("loads", "a\nb"),), "loads, what = (x , 1.5, None)"), ((), "what = (x , 1.5, None)")):
+            assert review.about_what(HEAVY.notice(where, what=what)) == (AcceptedAbout("made_up", said),)

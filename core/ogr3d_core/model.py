@@ -76,6 +76,10 @@ class Weights(NamedTuple):
     below: float | None
 
 
+#: The properties that are in no group, in the order in which :func:`weights` gives them.
+WEIGHTS = ("unit_weight", "saturated_unit_weight")
+
+
 def weights(material: Material) -> Weights:
     """Which unit weight counts above the water and which one below it. With only the first
     one, that one in both places. The saturated one is never used above the water."""

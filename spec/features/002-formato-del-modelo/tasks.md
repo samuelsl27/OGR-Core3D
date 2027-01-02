@@ -110,21 +110,31 @@ Lo que se vio al hacer el bloque, para las que siguen:
 
 Lo que se vio al hacer el bloque, para las que siguen:
 
-- **Sin decidir, para la T34.** RF-31 dice que una regla que nombra una pieza que ya no está impide calcular, y no distingue de quién es. Si es de un programa que no está, tampoco deja calcular al que sí está, que no puede arreglarla. Lo mismo pasa con un dato imposible suyo. Está hecho como dice el requisito. Recomendación: que en ese caso avise y deje calcular, porque esos datos no llegan a su cálculo.
+- **Decidido el 2027-01-01, y se hace en la T34.** Si una regla que nombra una pieza que ya no está, o un dato imposible, es de un programa que no está abierto, avisa y deja calcular: no llega al cálculo del que sí lo está. Es la aclaración 21 de la especificación.
 - Los avisos de un programa (T33) entran en `Project._look`. Con eso se juntan y se dan por vistos como los comunes.
-- Necesitar un grupo es necesitar todos sus datos. Si un programa necesita solo alguno, hay que poder decirlo: se decide en la T33.
+- Necesitar un grupo es necesitar todos sus datos. Para pedir solo uno se escribe el grupo, un punto y el dato, como `example_strength.cohesion` (T33).
 - Si no hay origen, lo lejos que está una coordenada se mide desde el cero, porque es lo que recibiría el cálculo.
 - Una pieza que nombra un material que ya no está impide calcular, tenga el papel que tenga. Si solo no tiene material, impide en una capa y en un cuerpo; en los demás papeles lo dirá la 004.
 - Comprobar el modelo de referencia tarda 10 ms, y el máximo son 100. Se mide en serio en la T49.
 
 ## 6. Lo que añade un programa
 
-- [ ] **T32** `Addon`, con los datos y las órdenes de un programa. RF-12, RF-21, RF-49, RF-50, RF-63
+- [x] **T32** `Addon`, con los datos y las órdenes de un programa. RF-12, RF-21, RF-49, RF-50, RF-63
   - Hecho cuando: los de un programa inventado se guardan, se deshacen y siguen a una pieza que cambia de nombre, igual que los comunes; y un punto suyo con coordenadas grandes pone el origen.
-- [ ] **T33** Sus grupos, sus avisos, qué propiedades necesita y su propia versión. RF-34, RF-46, RF-49, RF-58
+- [x] **T33** Sus grupos, sus avisos, qué propiedades necesita y su propia versión. RF-34, RF-46, RF-49, RF-58
   - Hecho cuando: falta una propiedad que necesita y no se puede calcular; sus avisos salen con los demás; un dato suyo de una versión anterior se convierte; y de una posterior, no se abre y se dice.
-- [ ] **T34** Dos programas inventados sobre el mismo proyecto. RF-8, RF-12, RF-58, RF-59
-  - Hecho cuando: cada uno abre y guarda el del otro en el mismo archivo sin perder nada, y se ve si dos grupos tienen el mismo nombre y distinto contenido.
+- [x] **T34** Dos programas inventados sobre el mismo proyecto. RF-8, RF-12, RF-31, RF-57, RF-58, RF-59
+  - Hecho cuando: cada uno abre y guarda el del otro en el mismo archivo sin perder nada, se ve si dos grupos tienen el mismo nombre y distinto contenido, y lo que está mal en los datos del otro avisa y deja calcular.
+
+Lo que se vio al hacer el bloque, para las que siguen:
+
+- Las propiedades de un grupo se escriben con una orden por grupo, `material.` y su nombre, que hace el común. Solo cambia lo que se le da. Si se quedan todas vacías, el material deja de llevar el grupo.
+- Una orden de un programa solo cambia los datos de ese programa. Si tiene que hacer algo más, se dan varias en un solo paso. El origen se pone si entre lo que se le da hay un punto, y no si el programa lo calcula con números sueltos.
+- Una propiedad de un grupo no puede empezar con un valor, ni nombrar una pieza, un material, una copia o un punto. Si un programa lo necesita, se añade entonces.
+- En `needs` puede ir un grupo entero o un solo dato suyo. La huella (T43) y el motor (T45) tienen que entender las dos cosas.
+- Al abrir, lo que dice el programa de sí mismo sustituye a lo que dejó escrito: su versión, qué necesita y qué es cada dato.
+- Los datos de un programa, o un grupo, que dicen la misma versión y no son iguales no se abren. Basta con que cambie un límite, así que quien cambie algo tiene que subir la versión.
+- Para repetir un guion (T36) hay que darle el mismo programa: sin él, sus órdenes no existen.
 
 ## 7. El guion
 

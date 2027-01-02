@@ -8,8 +8,10 @@ from __future__ import annotations
 import tempfile
 from collections.abc import Iterator
 from contextlib import contextmanager
+from dataclasses import replace
 from pathlib import Path
 
+from _models import PROGRAM as OF_SMALL
 from _models import small
 from _packed import remade
 from ogr3d_core import kinds, model, project
@@ -41,9 +43,10 @@ def _stops(one: project.Project) -> tuple[Notice, ...]:
     return stops
 
 
-def _of(made: Model) -> tuple[Notice, ...]:
-    """What stops a model that is given already made. Its file is not there, and is not looked at."""
-    one = project.Project(PROGRAM, made._replace(files=(), pieces=tuple(each._replace(file=None) for each in made.pieces)))
+def _of(made: Model, *needs: str) -> tuple[Notice, ...]:
+    """What stops a model that is given already made, for its program, which needs the unit weight and the strength, or
+    these other properties. Its file is not there, and is not looked at."""
+    one = project.Project(replace(OF_SMALL, needs=needs or OF_SMALL.needs), made._replace(files=(), pieces=tuple(each._replace(file=None) for each in made.pieces)))
     return _stops(one)
 
 
@@ -94,7 +97,6 @@ class TestWithoutMaterial:
 
 class TestEmptyProperty:
     def test_one_that_the_program_needs(self):
-        # the one of the tests needs the unit weight and the strength
         said, = _of(_with(small(), unit_weight=None))
         assert (said.name, said.about) == ("empty_property", ("m1",))
         assert said.text() == ("Materials «Arcilla», unit weight: It has no value, and it is needed to calculate. "
@@ -107,11 +109,10 @@ class TestEmptyProperty:
 
     def test_one_that_the_program_does_not_need(self):
         made = small()
-        needs = made.programs["example_slope"]._replace(needs=("example_strength",))
-        assert _of(_with(made, unit_weight=None)._replace(programs=Record({"example_slope": needs}))) == ()
-        # nor what another program needs
-        other = made.programs["example_slope"]
-        assert _of(_with(made, unit_weight=None)._replace(programs=Record({"example_rocks": other}))) == ()
+        assert _of(_with(made, unit_weight=None), "example_strength") == ()
+        # nor what another program needs, which is what it left written
+        assert _of(_with(made, unit_weight=None)._replace(programs=Record({"example_rocks": made.programs["example_slope"]})),
+                   "example_strength") == ()
 
     def test_in_a_material_that_no_piece_uses(self):
         made = small()
@@ -132,10 +133,9 @@ class TestEmptyProperty:
     def test_the_weight_below_the_water(self):
         # RF-35: with only the first one, that one counts in both places. With only the saturated one, the first one is missing
         made = small()
-        both = made.programs["example_slope"]._replace(needs=("unit_weight", "saturated_unit_weight"))
-        made = made._replace(programs=Record({"example_slope": both}))
-        assert _of(_with(made, unit_weight=19.0, saturated_unit_weight=None)) == ()
-        said, = _of(_with(made, unit_weight=None, saturated_unit_weight=20.0))
+        both = ("unit_weight", "saturated_unit_weight")
+        assert _of(_with(made, unit_weight=19.0, saturated_unit_weight=None), *both) == ()
+        said, = _of(_with(made, unit_weight=None, saturated_unit_weight=20.0), *both)
         assert said.where[-1] == ("unit weight", None)
 
 

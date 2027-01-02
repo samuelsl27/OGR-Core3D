@@ -11,17 +11,19 @@ import datetime
 import math
 import os
 import unicodedata
+from collections import Counter
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import replace
 from functools import cache
 from types import MappingProxyType
 from typing import NamedTuple
 
-from . import archive, kinds, notices, review, written
+from . import addon, archive, kinds, notices, review, written
 from . import model as models
+from .addon import Addon
 from .archive import Desk
-from .kinds import Find, Kind, Where
-from .model import Accepted, File, Material, Model, Piece
+from .kinds import Find, Kind, Record, Where
+from .model import Accepted, File, Group, Material, Model, Piece, Program
 from .notices import Amount, Level, Notice, Refused, Way
 
 __all__: list[str] = []  # for this repository only: not promised
@@ -71,7 +73,7 @@ def perform(order: Order, model: Model, data: Mapping[str, object], desk: Desk) 
     done = _with_origin(model, done, [point for name, one in given.items() for _, point in kinds.points(order.takes[name], one, ())])
     with_names = take(order.takes, data, where, by_name(model, gives_name=True))
     said = {name: None if one is None else kinds.plain(order.takes[name], one) for name, one in with_names.items()}
-    return done._replace(model=_tidy(done.model)), Said(order.name, {**said, **done.taken})
+    return done._replace(model=_tidy(model, done.model)), Said(order.name, {**said, **done.taken})
 
 
 def take(takes: Mapping[str, Kind], data: Mapping[str, object], where: Where, find: Find) -> dict[str, object]:
@@ -144,12 +146,17 @@ def _with_origin(before: Model, done: Done, points: list[tuple[float, ...]]) -> 
     return done
 
 
-def _tidy(model: Model) -> Model:
-    """What was taken out is only remembered while something names it."""
-    if not model.gone:
-        return model
-    named = review.all_named(model)
-    return model._replace(gone=tuple(one for one in model.gone if one.id in named))
+def _tidy(before: Model, model: Model) -> Model:
+    """What was taken out is only remembered while something names it, and what a group has,
+    while there is a material with it."""
+    if model.materials is not before.materials:
+        were, are = ({name for one in each.materials for name in one.groups} for each in (before, model))
+        if were - are:
+            model = model._replace(groups=Record({name: one for name, one in model.groups.items() if name not in were - are}))
+    if model.gone:
+        named = review.all_named(model)
+        model = model._replace(gone=tuple(one for one in model.gone if one.id in named))
+    return model
 
 
 # ------------------------------------------------------------------- the orders
@@ -347,9 +354,59 @@ def of_notices(look: Callable[[Model], Iterable[Notice]]) -> Mapping[str, Order]
     return {"notice.accept": Order("notice.accept", takes, accept), "notice.restore": Order("notice.restore", takes, restore)}
 
 
+def of_program(program: Addon) -> Mapping[str, Order]:
+    """Those that ``program`` adds, and the one of each of its groups of properties. Its own
+    only change what it keeps, which has to be like it says that it is."""
+
+    def made(one: addon.Order) -> Order:
+        def work(model: Model, given: dict[str, object], desk: Desk) -> Done:
+            before = program.kept(model)
+            after = _admitted(program.data.of, one.work(model, before, given), before)
+            if after == before:
+                return Done(model)
+            mine = Program(program.data.version, program.needs, program.data.of, after)
+            return Done(model._replace(programs=Record({**model.programs, program.name: mine})))
+
+        return Order(one.name, one.takes, work)
+
+    return {**{one.name: made(one) for one in program.orders},
+            **{f"material.{name}": _of_group(name, shape) for name, shape in program.groups.items()}}
+
+
+def _of_group(name: str, shape: addon.Shape) -> Order:
+    """The order that gives a material its properties of that group."""
+    def work(model: Model, given: dict[str, object], desk: Desk) -> Done:
+        one = models.find(model, given.pop("material"))
+        values = {**{each: None for each, _ in shape.of.fields}, **one.groups.get(name, {}), **given}
+        groups = {each: kept for each, kept in one.groups.items() if each != name}
+        if any(value is not None for value in values.values()):
+            groups[name] = Record(values)
+            model = model._replace(groups=Record({**model.groups, name: Group(shape.version, shape.of)}))
+        return Done(models.put(model, one._replace(groups=Record(groups))))
+
+    return Order(f"material.{name}", {"material": kinds.material(must=True), **dict(shape.of.fields)}, work)
+
+
+def _admitted(kind: Kind, after: object, before: Record) -> Record:
+    """``after`` as the model keeps it. What is beyond its limits is refused, unless it was
+    already like that: then it can be put right little by little."""
+    beyond: list[Notice] = []
+    after = kinds.admit(kind, after, (), beyond=beyond)
+    if beyond:
+        were: list[Notice] = []
+        kinds.admit(kind, before, (), beyond=were)
+        left = Counter((one.name, one.values) for one in were)
+        for one in beyond:
+            if left[one.name, one.values] == 0:
+                raise Refused(one)
+            left[one.name, one.values] -= 1
+    return after
+
+
 @cache
 def common() -> Mapping[str, Order]:
-    """The orders of every project, by their name. Those of the notices are in :func:`of_notices`."""
+    """The orders of every project, by their name. Those of the notices are in
+    :func:`of_notices`, and those of a program, in :func:`of_program`."""
     material, piece = kinds.material(must=True), kinds.piece(must=True)
     weighs = as_in("materials", "color", "unit_weight", "saturated_unit_weight")
     file, path = kinds.file(must=True), {"path": kinds.text(must=True)}

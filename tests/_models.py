@@ -10,6 +10,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 
 from ogr3d_core import form, kinds, model, written
+from ogr3d_core.addon import Addon, Shape
 from ogr3d_core.kinds import Record
 from ogr3d_core.model import File, Group, Material, Model, Piece, Program
 
@@ -39,6 +40,10 @@ def small(backwards: bool = False) -> Model:
     return one._replace(groups=Record(described), programs=Record({
         "example_slope": Program(1, ("unit_weight", "example_strength"), SLOPE, data)}))
 
+
+#: The program that the data of :func:`small` are of.
+PROGRAM = Addon("example_slope", "0.1.0", ".exs", data=Shape(SLOPE), needs=("unit_weight", "example_strength"),
+                groups={"example_strength": Shape(STRENGTH), "example_drainage": Shape(DRAINAGE, 2)})
 
 _NEW = {"must": False, "counts": True, "since": 2}
 

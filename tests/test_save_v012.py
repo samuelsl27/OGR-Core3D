@@ -13,6 +13,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
+from _models import PROGRAM as OF_SMALL
 from _models import small
 from _notices import caught, refused
 from ogr3d_core import project, written
@@ -156,15 +157,15 @@ class TestWhere:
 
     def test_what_another_program_left_is_said_and_kept(self):
         with _folder() as folder:
-            one = project.Project(PROGRAM, small()._replace(files=(), pieces=small().pieces[1:]))
+            one = project.Project(OF_SMALL, small()._replace(files=(), pieces=small().pieces[1:]))
             one.save(folder / "a.exs")
-            with project.open(PROGRAM, folder / "a.exs") as two:
-                assert [said.name for said in two.told] == ["other_groups"]  # one that it does not ask for
+            with project.open(OF_SMALL, folder / "a.exs") as two:
+                assert two.told == ()
             with project.open(OTHER, folder / "a.exs") as three:
                 assert [said.name for said in three.told] == ["other_programs", "other_groups"]
                 three.do("project.set", title="Otra")
                 three.save()
-            with project.open(PROGRAM, folder / "a.exs") as four:
+            with project.open(OF_SMALL, folder / "a.exs") as four:
                 assert (four.model.programs, four.model.groups) == (one.model.programs, one.model.groups)
 
     def test_a_place_where_it_cannot_go(self):

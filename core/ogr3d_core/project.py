@@ -17,10 +17,11 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import NamedTuple
 
-from . import archive, form, kinds, notices, orders, review, units, written
+from . import addon, archive, form, kinds, notices, orders, review, units, written
 from . import model as models
 from .addon import Addon
 from .archive import Desk, Mark
+from .kinds import Record
 from .model import Model
 from .notices import Level, Notice, Refused
 from .orders import Said
@@ -69,11 +70,17 @@ class Project:
         self._done: list[_Step] = []
         self._undone: list[_Step] = []
         self._inside: list[list[Said]] = []
+        self._orders = {**orders.common(), **orders.of_program(program)}
 
     @property
     def model(self) -> Model:
         """What it describes now. It is never changed: after an order there is another one."""
         return self._model
+
+    @property
+    def data(self) -> Record:
+        """What its program keeps in it now. If it keeps nothing yet, what it starts with."""
+        return self._program.kept(self._model)
 
     @property
     def path(self) -> Path | None:
@@ -83,7 +90,7 @@ class Project:
     def do(self, order: str, /, **data: object) -> tuple[Notice, ...]:
         """Give an order, by its name and with its data, and get what there is to tell.
         Raises ``Refused``, which says why, if it cannot be done: then nothing changes."""
-        known = {**orders.common(), **orders.of_notices(self._look)}
+        known = {**self._orders, **orders.of_notices(self._look)}
         if order not in known:
             raise Refused(notices.NO_SUCH_ORDER.notice(name=str(order), names=tuple(known)))
         before = self._model
@@ -177,9 +184,11 @@ class Project:
 
     def _look(self, model: Model) -> tuple[Notice, ...]:
         """All that there is to say of ``model``, one by one: first what stops it."""
-        mine = model.programs.get(self._program.name)
-        return (*review.impossible(model), *review.damaged(model, self._desk.not_right(model.files)),
-                *review.unfinished(model, mine.needs if mine else ()), *review.doubtful(model))
+        mine = self._program
+        found = (*review.apart(review.impossible(model), mine.name, mine.groups),
+                 *review.damaged(model, self._desk.not_right(model.files)), *review.unfinished(model, mine.needs),
+                 *addon.looked(mine, model), *review.doubtful(model))
+        return tuple(sorted(found, key=lambda one: one.level is not Level.STOPS))
 
     def _file(self, name: str) -> models.File:
         return models.find(self._model, orders.by_name(self._model)("file", name, ()))
@@ -241,13 +250,14 @@ def open(program: Addon, path: str | os.PathLike[str]) -> Project:
     path, desk = os.path.abspath(path), Desk()
     try:
         read, mark = archive.load(path, desk)
+        model, passed = addon.fitted(program, read.model, f"{read.program} {read.version}")
     except BaseException:
         desk.close()
         raise
-    model, known = read.model, form.common()["format"]
+    known = form.common()["format"]
     older = (notices.OLDER_FORMAT.notice(found=read.format, known=known),) if read.format < known else ()
-    used = review.uses(model, program.name) if program.name in model.programs else ()
-    wrong = review.together((*review.impossible(model), *review.damaged(model, desk.damaged)))
-    one = Project(program, model, (*older, *read.notices, *wrong, *review.strangers(model, (program.name,), used)))
+    wrong = review.apart(review.impossible(model), program.name, program.groups)
+    one = Project(program, model, (*older, *read.notices, *passed, *review.together((*wrong, *review.damaged(model, desk.damaged))),
+                                   *review.strangers(model, (program.name,), program.groups)))
     one._desk, one._path, one._mark, one._format = desk, path, mark, read.format
     return one

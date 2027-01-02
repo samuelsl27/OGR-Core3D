@@ -101,6 +101,22 @@ ES = {
     "Write one.": "Escribe uno.",
     "There is already one called {name}.": "Ya hay uno que se llama {name}.",
     "Choose another name.": "Elige otro nombre.",
+    "It is in version {found}, and this program reads up to version {known}.":
+        "Está en la versión {found}, y este programa lee hasta la {known}.",
+    "Open it with a later version of the program.": "Ábrelo con una versión posterior del programa.",
+    "It is called like something of this program, in the same version, and it is not the same.":
+        "Se llama igual que algo de este programa, en la misma versión, y no es lo mismo.",
+    "It was saved with {who}: open it with that one.": "Se guardó con {who}: ábrelo con ese.",
+    "It is in version {found}, and it could not be put in version {known}.":
+        "Está en la versión {found}, y no se ha podido pasar a la {known}.",
+    "It was saved with {who}: open it with that one, or look for an earlier copy.":
+        "Se guardó con {who}: ábrelo con ese, o busca una copia anterior.",
+    "It was in version {found}, and here it has been put in version {known}. When it is saved, what only reads earlier ones "
+    "will not open it.": "Estaba en la versión {found}, y aquí se ha pasado a la {known}. Cuando se guarde, lo que solo lee las anteriores "
+                         "no lo abrirá.",
+    "{what}": "{what}",
+    "It does not get to this calculation. It is put right with the program that it is of.":
+        "No llega a este cálculo. Se arregla con el programa al que pertenece.",
     "{name} stops the calculation, and cannot be accepted.": "{name} impide calcular, y no se puede dar por visto.",
     "It has to be solved.": "Hay que resolverlo.",
     "order": "orden",

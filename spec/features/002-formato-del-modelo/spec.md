@@ -1,6 +1,6 @@
 # Especificación 002. Formato del modelo y lista de órdenes
 
-> Estado: aprobada por la propietaria el 2027-01-01, con la [clarificación](#aclaraciones). Un sí a las ocho dudas de la especificación, a las cinco de la revisión y a sus veinte aclaraciones. El mismo día aprobó tres cambios que pedía el [plan](plan.md#lo-que-hay-que-cambiar-en-la-especificación), y ya están escritos aquí
+> Estado: aprobada por la propietaria el 2027-01-01, con la [clarificación](#aclaraciones). Un sí a las ocho dudas de la especificación, a las cinco de la revisión y a sus veinte aclaraciones. El mismo día aprobó tres cambios que pedía el [plan](plan.md#lo-que-hay-que-cambiar-en-la-especificación), y ya están escritos aquí. También la aclaración 21, que salió al programar
 
 ## Dependencias
 
@@ -62,7 +62,7 @@ Los números del 56 en adelante salen de la clarificación.
 - **RF-6** (evento): CUANDO abra un proyecto de una versión anterior del formato, EL SISTEMA lo leerá entero, dirá qué ha puesto donde el archivo no decía nada y lo dejará escrito en el proyecto.
 - **RF-56** (evento): CUANDO se vaya a guardar un proyecto que venía de una versión anterior, EL SISTEMA dirá que pasa a la nueva y que los programas más antiguos ya no lo abrirán.
 - **RF-7** (no deseado): SI el archivo no es un proyecto, no se puede leer, es de una versión posterior o lleva en la parte común algo que no se conoce, ENTONCES EL SISTEMA no lo abrirá y dirá qué pasa, dónde y qué se puede hacer.
-- **RF-57** (no deseado): SI el proyecto se puede leer pero una copia está dañada, o lleva un dato que una orden no habría admitido, ENTONCES EL SISTEMA lo abrirá, dirá cuál es y no dejará calcular.
+- **RF-57** (no deseado): SI el proyecto se puede leer pero una copia está dañada, o lleva un dato que una orden no habría admitido, ENTONCES EL SISTEMA lo abrirá, dirá cuál es y no dejará calcular. Si es un dato de otro programa, o de un grupo que el que está abierto no conoce, solo avisará.
 - **RF-8** (ubicuo): EL SISTEMA conservará sin tocarlos los datos de un programa que no está presente y los grupos que no conozca, también después de cambiar el modelo y volver a guardarlo, y dirá que los lleva.
 - **RF-58** (ubicuo): EL SISTEMA guardará, con los datos de cada programa y con cada grupo, su versión y qué es cada dato. De ahí sabrá qué piezas, materiales, copias y grupos usan, también cuando ese programa no está.
 - **RF-9** (no deseado): SI guardar falla a medias, ENTONCES EL SISTEMA dejará el archivo anterior como estaba.
@@ -113,7 +113,7 @@ El orden y los papeles **se guardan** aquí. Qué terreno sale de ellos, y lo qu
 
 - **RF-29** (ubicuo): EL SISTEMA guardará el sitio como una regla, que dice de qué pieza son las caras, o entre qué dos piezas, y, si hace falta, entre qué valores están su buzamiento, su dirección de buzamiento y su cota, y si miran hacia arriba o hacia abajo.
 - **RF-30** (ubicuo): EL SISTEMA admitirá también una cara suelta, guardada como la pieza y un punto de esa cara, y nunca como un número de cara.
-- **RF-31** (no deseado): SI una regla o una cara suelta nombra una pieza que ya no está, ENTONCES EL SISTEMA lo dirá, con el último nombre que tuvo, y el modelo no se podrá calcular.
+- **RF-31** (no deseado): SI una regla o una cara suelta nombra una pieza que ya no está, ENTONCES EL SISTEMA lo dirá, con el último nombre que tuvo, y el modelo no se podrá calcular. Si es un dato de otro programa, solo avisará.
 
 Cómo se lee una regla:
 
@@ -175,6 +175,7 @@ Un grupo no dice de qué programa es. Así, el día que otro programa lo necesit
 | Una regla o una cara suelta que nombra una pieza que ya no está | **Impide** | Al comprobar |
 | Una pieza que venía de una copia que ya no está | **Impide** | Al comprobar |
 | Una copia dañada, o un dato que una orden no habría admitido | **Impide** | Al abrir y al comprobar |
+| Un dato de otro programa, o de un grupo que no se conoce, que nombra algo que ya no está o que una orden no habría admitido. No llega al cálculo del que está abierto, y desde él no se puede arreglar | Avisa | Al abrir y al comprobar |
 | Un peso específico que es cero | Avisa | Al comprobar |
 | Un peso saturado menor que el otro: llenar de agua los huecos no puede aligerar el terreno | Avisa | Al comprobar |
 | Un material que no usa ninguna pieza | Avisa | Al comprobar |
@@ -354,3 +355,4 @@ Lo que encontró la revisión del 2027-01-01. Se propuso una respuesta a cada pu
 | 18 | ¿Dónde se eligen las unidades y el autor de los proyectos nuevos, si el núcleo no tiene ventana ni preferencias? | En la ventana, con la 007. El núcleo usa los que le den | RF-18 |
 | 19 | El mismo texto siempre, ¿también si lo guarda otra versión del programa? | Sí, menos donde dice quién lo guardó | RF-3 |
 | 20 | Si solo se deshacen 200 pasos, ¿el guion se corta ahí? | No, los lleva todos | RF-42 |
+| 21 | Si lo que está mal es un dato de un programa que no está abierto, ¿impide calcular al que sí lo está? Salió al programar la comprobación, y la propietaria lo decidió el 2027-01-01 | No: avisa y deja calcular. El programa al que pertenece no calcula hasta que se arregle | RF-31, RF-57 |
