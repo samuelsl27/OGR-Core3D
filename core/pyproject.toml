@@ -26,4 +26,4 @@ version = {attr = "ogr3d_core.__version__"}
 include = ["ogr3d_core*"]
 
 [tool.setuptools.package-data]
-ogr3d_core = ["promised.toml", "checks/forbidden.txt"]
+ogr3d_core = ["promised.toml", "checks/forbidden.txt", "examples/made/*"]

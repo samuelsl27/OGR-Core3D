@@ -166,6 +166,11 @@ Raises ``ValueError`` if its program does not say where Python finds it.
 "ogr3d_core.units.label" = "(quantity: str, system: str) -> str"
 "ogr3d_core.units.seen" = "(value: float, quantity: str, system: str) -> float"
 
+# ---- the core: the examples
+
+"ogr3d_core.examples.ALL" = "tuple"
+"ogr3d_core.examples.Example" = "class(name: str, program: Addon, project: Path, script: Path) of tuple"
+
 # ---- the core: what each repository checks about itself
 
 "ogr3d_core.checks.licence.problems" = "(root: Path) -> list[str]"

@@ -51,16 +51,27 @@ def _in_line(line: str) -> tuple[tuple[str, str], ...]:
 
 def in_file(name: str, data: bytes) -> tuple[list[str], list[str]]:
     """What is found in a file and what could not be looked at, one line each."""
-    found = [f"{name}: {kind} in its name: {said}" for _, kind, said in in_text(name)]
+    found, unread = _inside(name, data)
+    return [*(f"{name}: {kind} in its name: {said}" for _, kind, said in in_text(name)), *found], unread
+
+
+def _inside(name: str, data: bytes) -> tuple[list[str], list[str]]:
+    """What is in a file, and not in its name. The copies of a project are files too."""
     try:
-        fields = hidden.look(data)
+        packed = hidden.project(data)
+        fields, copies = packed or (hidden.look(data), [])
     except hidden.Unreadable as reason:
-        return found, [f"{name}: {reason}"]
+        return [], [f"{name}: {reason}"]
     if fields is None:
-        found += [f"{name}:{number}: {kind}: {said}" for number, kind, said in in_text(_decode(data))]
-    else:
-        found += [f"{name} ({field}): {kind}: {said}" for field, text in fields for _, kind, said in in_text(text)]
-    return found, []
+        return [f"{name}:{number}: {kind}: {said}" for number, kind, said in in_text(_decode(data))], []
+    found, unread = [f"{name} ({field}): {kind}: {said}" for field, text in fields for _, kind, said in in_text(text)], []
+    for copy, body in copies:
+        where = f"{name} ({copy})"
+        found += [f"{where}: {kind} in its name: {said}" for _, kind, said in in_text(copy)]
+        more, not_read = _inside(where, body)
+        found += more
+        unread += not_read
+    return found, unread
 
 
 def _decode(data: bytes) -> str:

@@ -10,3 +10,8 @@
 *.ico binary
 *.h5  binary
 *.stl binary
+# the projects of the examples
+*.ex[a-z] binary
+
+# The terrains of the examples: a project knows them by each one of their bytes.
+*.xyz -text

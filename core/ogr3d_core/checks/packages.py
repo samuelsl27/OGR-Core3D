@@ -47,6 +47,9 @@ def _in_file(name: str, data: bytes) -> list[str]:
     """The same as in a file of the repository. What is compiled is not skipped:
     the texts that can be read in it are looked at."""
     try:
+        if hidden.project(data):
+            found, unread = public.in_file(name, data)
+            return [*found, *unread]
         hidden.look(data)
     except hidden.Unreadable:
         texts = [run.decode("latin-1") for run in _ONE_BYTE.findall(data)]

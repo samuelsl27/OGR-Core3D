@@ -97,7 +97,8 @@ def imports(root: Path) -> list[str]:
 
 
 #: Loads each module in a Python where nothing of the window can be loaded, and
-#: writes who tried. A ``try`` around the import does not hide it.
+#: writes who tried. A ``try`` around the import does not hide it. What is in a folder
+#: that is not a package is not a module: loading a script would run it.
 _LOADER = """
 import importlib, json, sys
 from pathlib import Path
@@ -109,8 +110,10 @@ class Nothing:
             tried.append(f"{now} loads {name.split('.')[0]}")
             raise ModuleNotFoundError(f"no {name} here", name=name)
 sys.meta_path.insert(0, Nothing())
-sys.path.insert(0, str(folder))
+sys.path[:0] = [str(folder), *sys.argv[4:]]
 for file in sorted((folder / package).rglob("*.py")):
+    if not file.with_name("__init__.py").exists():
+        continue
     now = ".".join(file.relative_to(folder).with_suffix("").parts).removesuffix(".__init__")
     try:
         importlib.import_module(now)
@@ -121,10 +124,11 @@ print(json.dumps(list(dict.fromkeys(tried))))
 """
 
 
-def loads(folder: Path, package: str) -> list[str]:
+def loads(folder: Path, package: str, *besides: Path) -> list[str]:
     """What is only noted when it runs: ``package``, which is in ``folder``, does not
-    load anything of the window, not even through another library."""
-    done = subprocess.run([sys.executable, "-c", _LOADER, str(folder), package, json.dumps(_WINDOW)],
+    load anything of the window, not even through another library. ``besides`` are other
+    folders that it can load from."""
+    done = subprocess.run([sys.executable, "-c", _LOADER, str(folder), package, json.dumps(_WINDOW), *map(str, besides)],
                           capture_output=True, encoding="utf-8", stdin=subprocess.DEVNULL)
     return json.loads(done.stdout) if done.returncode == 0 else [f"{package} could not be loaded: {done.stderr}"]
 

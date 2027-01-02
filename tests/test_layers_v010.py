@@ -26,8 +26,19 @@ class TestCore:
         assert not found, found
 
     def test_this_repository_as_it_loads(self):
-        found = _layers.loads(ROOT / "core", "ogr3d_core")
+        found = _layers.loads(ROOT / "core", "ogr3d_core", ROOT / "engine" / "python")
         assert not found, found
+
+    def test_only_the_examples_need_the_engine_to_load(self):
+        """A window has to open to say that the engine is missing. The examples are made when
+        they are loaded, of kinds that the engine describes, and nothing else loads them."""
+        found = _layers.loads(ROOT / "core", "ogr3d_core")
+        assert found and all(one.startswith("ogr3d_core.examples") and "No module named 'ogr3d_engine'" in one for one in found), found
+
+    def test_a_script_that_is_kept_there_is_not_run(self):
+        with tree({"core/small/__init__.py": "", "core/small/made/a.py": f"import {QT}\n"}) as root:
+            assert _layers.loads(root / "core", "small") == []
+            assert _layers.imports(root) == [f"core/small/made/a.py:1: it uses {QT}"]
 
     def test_a_good_one(self):
         assert _core("from . import __name__\nimport small.inside\n") == ([], [])

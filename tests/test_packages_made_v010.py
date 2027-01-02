@@ -21,6 +21,7 @@ import ogr3d_core
 import ogr_core
 import pytest
 from _trees import tree
+from ogr3d_core import examples
 from ogr3d_core.checks import names
 from ogr3d_core.checks import packages as check
 
@@ -108,7 +109,11 @@ class TestClean:
 
     def test_the_core_carries_what_it_reads(self):
         wheel = next(packages().glob("ogr3d_core-*.whl"))
-        assert {"ogr3d_core/promised.toml", "ogr3d_core/checks/forbidden.txt"} <= set(zipfile.ZipFile(wheel).namelist())
+        carried = zipfile.ZipFile(wheel)
+        assert {"ogr3d_core/promised.toml", "ogr3d_core/checks/forbidden.txt"} <= set(carried.namelist())
+        made = Path(examples.__file__).with_name("made")
+        files = {f"ogr3d_core/examples/made/{one.name}": one.read_bytes() for one in made.iterdir() if one.is_file()}
+        assert files == {name: carried.read(name) for name in carried.namelist() if "/made/" in name} and len(files) > 4
 
     def test_the_engine_carries_the_notices_of_what_is_inside(self):
         wheel = zipfile.ZipFile(next(packages().glob("ogr3d_engine-*.whl")))
@@ -183,6 +188,19 @@ class TestInstalled:
         assert done.returncode == 0, done.stderr
         assert "(2, (4.0, 1.5))" in done.stdout and "Programas de año ñ" in done.stdout, done.stdout
         assert done.stdout.split()[-1] == "str", done.stdout
+
+    def test_the_examples_open_and_their_script_makes_them(self):
+        python, _ = _installed()
+        code = ("import runpy, shutil, sys; from pathlib import Path; from ogr3d_core import examples, project\n"
+                "for one in examples.ALL:\n"
+                "    here = Path(sys.argv[1], one.name); shutil.copytree(one.script.parent, here); (here / one.project.name).unlink()\n"
+                "    with project.open(one.program, one.project) as kept:\n"
+                "        made = runpy.run_path(str(here / one.script.name))['one']\n"
+                "        print(one.name, kept.check().ready, made.model == kept.model)")
+        with tree({}) as folder:
+            done = _run(python, "-c", code, folder, env=_without_rust(), cwd=python.parent)
+        assert done.returncode == 0, done.stderr
+        assert done.stdout.splitlines() == [f"{one.name} True True" for one in examples.ALL], done.stdout
 
     def test_the_core_brings_the_units_of_the_suite(self):
         """Without the libraries that OGR Core asks for, which are not in this Python."""

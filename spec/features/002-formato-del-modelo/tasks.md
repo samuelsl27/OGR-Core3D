@@ -159,16 +159,25 @@ Lo que se vio al hacer el bloque, para las que siguen:
 
 ## 8. Los ejemplos
 
-- [ ] **T38** La búsqueda de lo que no puede ser público mira dentro de un proyecto. RF-55
+- [x] **T38** La búsqueda de lo que no puede ser público mira dentro de un proyecto. RF-55
   - Hecho cuando: encuentra una ruta inventada en el modelo, en una copia y en el nombre de una copia, y dice dónde. **Va antes que los ejemplos**, para que entren ya mirados.
-- [ ] **T39** Ejemplo de estabilidad de un talud. RF-54
+- [x] **T39** Ejemplo de estabilidad de un talud. RF-54
   - Hecho cuando: su guion lo rehace igual, y lleva lo que dice la [tabla](spec.md#los-ejemplos): un archivo, tres capas, límite, agua, los dos tipos de peso y coordenadas grandes.
-- [ ] **T40** Ejemplo de caída de rocas. RF-54
+- [x] **T40** Ejemplo de caída de rocas. RF-54
   - Hecho cuando: lo mismo, con dos zonas, materiales sin peso y desde dónde salen las rocas.
-- [ ] **T41** Ejemplo de alcance de una masa. RF-54
+- [x] **T41** Ejemplo de alcance de una masa. RF-54
   - Hecho cuando: lo mismo, con un cuerpo y un grupo que no usa nadie más.
-- [ ] **T42** Ejemplo de tensión y deformación. RF-54
+- [x] **T42** Ejemplo de tensión y deformación. RF-54
   - Hecho cuando: lo mismo, con apoyos puestos con una regla, una carga en una cara suelta y la misma resistencia que el primero. Si algún ejemplo no cabe en el formato, **se para y se cuenta**.
+
+Lo que se vio al hacer el bloque, para las que siguen:
+
+- Los cuatro caben en el formato, sin cambiarle nada. Están en `core/ogr3d_core/examples/made/`, y los da `ogr3d_core.examples.ALL`. Sus programas son inventados y están en `examples/programs.py`.
+- Entre los cuatro llevan coordenadas grandes, pequeñas y negativas, un proyecto sin archivos y otro que se ve en MPa. No llevan avisos dados por vistos, piezas quitadas ni datos de dos programas: para eso están los 500 modelos de la T37.
+- Para rehacer uno, se ejecuta su guion en una carpeta donde solo estén el guion y el terreno. Las fórmulas de los terrenos están en `tests/_terrains.py`, hechas solo con sumas y productos para que den las mismas cifras en cualquier equipo.
+- **Lo que le puede faltar a OGR Move.** La lista de magnitudes de `format.json` no tiene aceleración (m/s²) ni viscosidad (kPa·s), y algunas resistencias de una masa en movimiento se dan así. El ejemplo no las necesita. Se añaden cuando una especificación las pida.
+- **Un programa que describe sus datos necesita el motor solo con cargarse**, porque es el motor quien dice qué magnitudes hay. Su ventana tiene que comprobar el motor antes de cargar el módulo donde está su `Addon`, o no podrá avisar de que falta. Afecta a Slip3D y a la 007.
+- De un proyecto, la búsqueda de lo publicable dice el dato del modelo, o la copia y su línea. Si el archivo lleva algo que ningún dato explica, no lo da por mirado.
 
 ## 9. La huella y el motor
 

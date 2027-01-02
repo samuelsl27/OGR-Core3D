@@ -1,17 +1,23 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 Samuel Sáez López
-"""What an image or a PDF says without showing it: author, program, comments.
+"""What an image or a PDF says without showing it: author, program, comments. And what a
+project has inside.
 
 PNG and JPEG, their fields of text, their EXIF and their colour profile. PDF, its
 strings and its metadata, also inside packed objects; what is drawn on the page
-is not looked at. Any other binary file cannot be looked at, and it is said.
+is not looked at. A project, all the texts of its model, and its copies, which are files
+like any other. Any other binary file cannot be looked at, and it is said.
 Standard library only.
 """
 from __future__ import annotations
 
+import io
+import json
 import re
 import struct
+import zipfile
 import zlib
+from collections.abc import Iterator
 
 __all__: list[str] = []  # for this repository only: not promised
 
@@ -19,8 +25,49 @@ __all__: list[str] = []  # for this repository only: not promised
 _READABLE = re.compile(r"[^\x00-\x1f\x7f-\x9f]{3,}")
 
 
+#: What a project is called inside, and how long is what a ZIP says before each thing that
+#: it has, of each one at its end, and at its very end.
+_MODEL, _BEFORE, _EACH, _END = "model.json", 30, 46, 22
+
+
 class Unreadable(Exception):
     """The file holds data that cannot be looked at."""
+
+
+class _Pairs(list):
+    """A record of a model, with all that is written in it, also what is twice."""
+
+
+def project(data: bytes) -> tuple[list[tuple[str, str]], list[tuple[str, bytes]]] | None:
+    """What there is in a project: ``(where, text)`` for each text of its model, and
+    ``(name, data)`` for each copy. Or None if ``data`` is not one. Raises
+    :class:`Unreadable` if it has something else, or cannot be read."""
+    if not data.startswith(b"PK\3\4") or data[_BEFORE:_BEFORE + len(_MODEL)] != _MODEL.encode():
+        return None
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as whole:
+            entries = whole.infolist()
+            packed = sum(_BEFORE + len(one.orig_filename) + one.compress_size for one in entries)
+            if len(data) != packed + sum(_EACH + len(one.orig_filename) for one in entries) + _END:
+                raise Unreadable("a project with something more than its model and its copies")
+            inside = [(one.orig_filename, whole.read(one)) for one in entries]
+        said = json.loads(inside[0][1].decode("utf-8"), object_pairs_hook=_Pairs)
+    except (zipfile.BadZipFile, zlib.error, ValueError, NotImplementedError, RuntimeError, EOFError) as error:
+        raise Unreadable("a project that is broken") from error
+    return [(" ".join([f"{_MODEL},", *way]), text) for way, text in _texts(said, ())], inside[1:]
+
+
+def _texts(said: object, way: tuple[str, ...]) -> Iterator[tuple[tuple[str, ...], str]]:
+    """Each text of a model, with the way to it. The names of its data are texts too."""
+    if isinstance(said, str):
+        yield way, said
+    elif isinstance(said, _Pairs):
+        for name, one in said:
+            yield way, name
+            yield from _texts(one, (*way, name))
+    elif isinstance(said, list):
+        for number, one in enumerate(said, 1):
+            yield from _texts(one, (*way, str(number)))
 
 
 def look(data: bytes) -> list[tuple[str, str]] | None:
